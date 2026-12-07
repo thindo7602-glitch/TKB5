@@ -4025,7 +4025,7 @@ select option { background: #0c1c20; color: var(--text); }
       <button type="button" class="kh-btn" id="khBtnOnlyAdj">✨ Chỉ bài Tích hợp</button>
       <input type="search" class="kh-input" id="khSearchInput" placeholder="Tìm tên bài, tiết PL2a, tích hợp…" style="flex:2;min-width:170px">
       <label style="display:inline-flex;align-items:center;gap:5px;font-size:.70rem;font-weight:700;color:#cbd5e1;cursor:pointer">
-        <input type="checkbox" id="khSearchAllWeeks" style="accent-color:#22d3ee"> Tìm cả 14 tuần
+        <input type="checkbox" id="khSearchAllWeeks" style="accent-color:#22d3ee"> <span id="khSearchAllLabel">Tìm tất cả tuần</span>
       </label>
     </div>
 
@@ -7874,10 +7874,10 @@ function khRenderContent(){
       });
     });
     if(!hits.length){
-      cont.innerHTML = `<div class="kh-card" style="padding:28px;text-align:center;color:var(--muted)">Không tìm thấy bài học nào khớp bộ lọc trong 14 tuần.</div>`;
+      cont.innerHTML = `<div class="kh-card" style="padding:28px;text-align:center;color:var(--muted)">Không tìm thấy bài học nào khớp bộ lọc trong ${KEHOACH_WEEKS.length} tuần.</div>`;
       return;
     }
-    cont.innerHTML = `<div class="kh-session-hdr">🔎 Kết quả tìm trên cả 14 tuần (${hits.length} tiết)</div>
+    cont.innerHTML = `<div class="kh-session-hdr">🔎 Kết quả tìm trên cả ${KEHOACH_WEEKS.length} tuần (${hits.length} tiết)</div>
       <div class="kh-timeline">${hits.map(({wk,l})=>`
         <div style="font-size:.66rem;font-weight:800;color:var(--teal2);margin:6px 4px -4px">Tuần ${wk.w} · ${KH_DAY_NAMES[l.d]} (${khFmtDateVN(l.date)})</div>
         ${khLessonCardHtml(wk.w, l, now, evalR, notes)}
@@ -7994,6 +7994,8 @@ function khRenderAll(){
   const now = khGetNowState();
   const todayBtn = khEl('khTodayWeek');
   if(todayBtn) todayBtn.style.display = (wk && wk.w !== now.liveWeek) ? 'inline-flex' : 'none';
+  const searchAllLbl = khEl('khSearchAllLabel');
+  if(searchAllLbl) searchAllLbl.textContent = `Tìm cả ${KEHOACH_WEEKS.length} tuần`;
 
   const gvcnLessons = khMergeWeekLessons(wk, 'gvcn');
   const allLessons = khMergeWeekLessons(wk, 'all');
