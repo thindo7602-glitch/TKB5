@@ -1665,14 +1665,14 @@ body{
 </div>
 
 <div class="maintabs">
-  <button type="button" class="maintab active" data-target="tabpane-dashboard">📋 Dashboard lớp</button>
+  <button type="button" class="maintab active" data-target="tabpane-kehoach">📖 Kế hoạch<span class="kh-tab-dot" id="khTabDot" aria-hidden="true"></span></button>
+  <button type="button" class="maintab" data-target="tabpane-dashboard">📋 Dashboard lớp</button>
   <button type="button" class="maintab" data-target="tabpane-tkb">📅 TKB lớp 5D2</button>
-  <button type="button" class="maintab" data-target="tabpane-kehoach">📖 Kế hoạch<span class="kh-tab-dot" id="khTabDot" aria-hidden="true"></span></button>
   <button type="button" class="maintab" data-target="tabpane-phulai">🏫 Ma trận</button>
   <button type="button" class="maintab" data-target="tabpane-settings">⚙️ Cài đặt</button>
 </div>
 
-<div id="tabpane-dashboard" class="tabpane active">
+<div id="tabpane-dashboard" class="tabpane">
 
 <div id="scrollProgress"></div>
 
@@ -1900,7 +1900,7 @@ body{
     </div>
     <div class="note-box">
       <b>CN ×4:</b> tiết chủ nhiệm được miễn, không tính vào các ô TKB dạy môn.<br>
-      <b>HĐTN:</b> tiết 4 Thứ 3 &amp; Thứ 6 do GVCN phụ trách (T2 tiết 1: toàn trường).<br>
+      <b>HĐTN:</b> tiết 4 Thứ 3 &amp; Thứ 6 do GVCN phụ trách (T2 tiết 1 SHDC: GV Tổng phụ trách Đội).<br>
       Ô <b style="color:#67e8f9">xanh ngọc</b> = tiết GVCN · Ô <b style="color:#c084fc">tím</b> = GV bộ môn · Chiều sáng hơn.
     </div>
   </div>
@@ -1973,11 +1973,11 @@ body{
   <div class="sec-title">GV bộ môn (cố định Excel)</div>
   <div class="legend" style="gap:8px">
     <span class="leg-item">TA — Bùi Thị Mai Lan</span>
-    <span class="leg-item">GDTC — Đinh Ngọc Huyền</span>
+    <span class="leg-item">GDTC / ĐTV — Đinh Thị Ngọc Huyền</span>
     <span class="leg-item">TIN / CN / ĐĐ — Trần Thị Hồng Huế</span>
     <span class="leg-item">ÂN — Bùi Anh Ngọc</span>
     <span class="leg-item">MT — Bùi Thanh Bắc</span>
-    <span class="leg-item">ĐTV — Tạ Thị Thu Hường</span>
+    <span class="leg-item">SHDC (T2-T1) — GV Tổng phụ trách Đội</span>
   </div>
 </section>
 
@@ -4125,6 +4125,119 @@ select option { background: #0c1c20; color: var(--text); }
 #tabpane-kehoach .kh-tbl tr.kh-row-clickable{ cursor: pointer; }
 #tabpane-kehoach .kh-tbl tr.kh-row-clickable:hover td{ background: rgba(255,255,255,0.06); }
 
+/* Gentle distinct card tints (subtle, calm visual separation) */
+#tabpane-kehoach .kh-kpi.t-cyan{ background: linear-gradient(155deg, rgba(34,211,238,0.12), rgba(15,23,42,0.55)); border-color: rgba(34,211,238,0.28); }
+#tabpane-kehoach .kh-kpi.t-violet{ background: linear-gradient(155deg, rgba(167,139,250,0.12), rgba(15,23,42,0.55)); border-color: rgba(167,139,250,0.28); }
+#tabpane-kehoach .kh-kpi.t-coral{ background: linear-gradient(155deg, rgba(251,113,133,0.12), rgba(15,23,42,0.55)); border-color: rgba(251,113,133,0.28); }
+#tabpane-kehoach .kh-kpi.t-emerald{ background: linear-gradient(155deg, rgba(52,211,153,0.12), rgba(15,23,42,0.55)); border-color: rgba(52,211,153,0.28); }
+
+#tabpane-kehoach .kh-item.kh-tint-toan{ background: linear-gradient(145deg, rgba(34,211,238,0.10) 0%, rgba(15,23,42,0.55) 100%); border-color: rgba(34,211,238,0.24); border-left: 3px solid rgba(34,211,238,0.72); }
+#tabpane-kehoach .kh-item.kh-tint-tv{ background: linear-gradient(145deg, rgba(96,165,250,0.10) 0%, rgba(15,23,42,0.55) 100%); border-color: rgba(96,165,250,0.24); border-left: 3px solid rgba(96,165,250,0.72); }
+#tabpane-kehoach .kh-item.kh-tint-kh{ background: linear-gradient(145deg, rgba(163,230,53,0.09) 0%, rgba(15,23,42,0.55) 100%); border-color: rgba(163,230,53,0.24); border-left: 3px solid rgba(163,230,53,0.70); }
+#tabpane-kehoach .kh-item.kh-tint-lsdl{ background: linear-gradient(145deg, rgba(251,191,36,0.09) 0%, rgba(15,23,42,0.55) 100%); border-color: rgba(251,191,36,0.24); border-left: 3px solid rgba(251,191,36,0.72); }
+#tabpane-kehoach .kh-item.kh-tint-hdtn{ background: linear-gradient(145deg, rgba(250,204,21,0.09) 0%, rgba(15,23,42,0.55) 100%); border-color: rgba(250,204,21,0.24); border-left: 3px solid rgba(250,204,21,0.72); }
+#tabpane-kehoach .kh-item.kh-tint-tpt{ background: linear-gradient(145deg, rgba(251,113,133,0.11) 0%, rgba(251,191,36,0.07) 55%, rgba(15,23,42,0.55) 100%); border-color: rgba(251,146,60,0.34); border-left: 3px solid #fb923c; }
+#tabpane-kehoach .kh-item.kh-tint-tc{ background: linear-gradient(145deg, rgba(129,140,248,0.10) 0%, rgba(15,23,42,0.55) 100%); border-color: rgba(129,140,248,0.25); border-left: 3px solid rgba(129,140,248,0.70); }
+#tabpane-kehoach .kh-item.kh-tint-bom{ background: linear-gradient(145deg, rgba(192,132,252,0.09) 0%, rgba(15,23,42,0.50) 100%); border-style: dashed; border-color: rgba(192,132,252,0.28); border-left: 3px solid rgba(192,132,252,0.68); }
+#tabpane-kehoach .kh-tpt-badge{
+  font-size: 0.66rem; font-weight: 800; color: #fed7aa;
+  padding: 3px 8px; border-radius: 9px;
+  background: rgba(251,146,60,0.18); border: 1px solid rgba(251,146,60,0.42);
+}
+
+/* Unified Control Dock */
+#tabpane-kehoach .kh-dock{ padding: 13px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+#tabpane-kehoach .kh-dock-sep{ height: 1px; background: rgba(255,255,255,0.09); margin: 2px 0; }
+
+/* Charts Analytics Stage */
+#tabpane-kehoach .kh-charts-grid{
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  animation: khFadeUp 0.24s ease-out;
+}
+@media (max-width: 780px){
+  #tabpane-kehoach .kh-charts-grid{ grid-template-columns: 1fr; }
+}
+#tabpane-kehoach .kh-chart-card{
+  padding: 15px; border-radius: 18px;
+  background: linear-gradient(155deg, rgba(255,255,255,0.08) 0%, rgba(15,23,42,0.62) 100%);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(20px);
+}
+#tabpane-kehoach .kh-chart-card h4{
+  font-size: 0.82rem; font-weight: 850; color: #e0f2fe; margin-bottom: 3px;
+}
+#tabpane-kehoach .kh-chart-sub{
+  font-size: 0.66rem; color: var(--muted); font-weight: 600; margin-bottom: 10px;
+}
+#tabpane-kehoach .kh-chart-box{
+  position: relative; height: 225px; width: 100%;
+}
+
+/* IT Engineering Telemetry Footer */
+#tabpane-kehoach .kh-tech-footer{
+  margin-top: 18px; padding: 16px; border-radius: 20px;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(34,211,238,0.10) 0%, transparent 45%),
+    radial-gradient(circle at 92% 85%, rgba(52,211,153,0.08) 0%, transparent 45%),
+    linear-gradient(160deg, rgba(6,11,22,0.92) 0%, rgba(11,18,34,0.90) 100%);
+  border: 1px solid rgba(34,211,238,0.22);
+  box-shadow: 0 14px 36px -10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+#tabpane-kehoach .kh-it-top{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.68rem; color: #94a3b8;
+}
+#tabpane-kehoach .kh-it-led{
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #6ee7b7; font-weight: 800; letter-spacing: 0.04em;
+}
+#tabpane-kehoach .kh-it-led::before{
+  content:''; width: 7px; height: 7px; border-radius: 50%;
+  background: #34d399; box-shadow: 0 0 10px #34d399;
+  animation: khTabPulse 1.8s ease-in-out infinite;
+}
+#tabpane-kehoach .kh-it-grid{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+@media (max-width: 780px){
+  #tabpane-kehoach .kh-it-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+#tabpane-kehoach .kh-it-cell{
+  padding: 9px 11px; border-radius: 12px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+#tabpane-kehoach .kh-it-k{
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.58rem; font-weight: 800; color: var(--teal2);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px;
+}
+#tabpane-kehoach .kh-it-v{
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.72rem; font-weight: 700; color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+#tabpane-kehoach .kh-it-s{
+  font-size: 0.60rem; color: #94a3b8; margin-top: 2px;
+}
+#tabpane-kehoach .kh-it-author{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12);
+  font-size: 0.70rem; color: #cbd5e1;
+}
+#tabpane-kehoach .kh-it-author strong{ color: #f8fafc; }
+#tabpane-kehoach .kh-it-badges{
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+#tabpane-kehoach .kh-it-tag{
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.60rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+  background: rgba(34,211,238,0.10); border: 1px solid rgba(34,211,238,0.26); color: #a5f3fc;
+}
+
 /* Modal */
 #khModalOverlay{
   position: fixed; inset: 0; z-index: 900;
@@ -4157,7 +4270,7 @@ select option { background: #0c1c20; color: var(--text); }
 #khModalOverlay textarea:focus{ border-color: var(--teal); }
 </style>
 
-<div id="tabpane-kehoach" class="tabpane">
+<div id="tabpane-kehoach" class="tabpane active">
   <div class="kh-card kh-hero" id="khLiveHero">
     <div class="kh-hero-top">
       <div class="kh-status-pill is-off" id="khStatusPill">
@@ -4279,9 +4392,12 @@ select option { background: #0c1c20; color: var(--text); }
     </div>
   </div>
 
-  <!-- Week Navigation -->
-  <div class="kh-card kh-week-card">
-    <div class="kh-week-head">
+  <!-- Bento KPIs (4 non-duplicated tinted metrics) -->
+  <div class="kh-kpis" id="khKpiGrid"></div>
+
+  <!-- Unified Smart Control Dock (Week + Views + Filters + Day Strip) -->
+  <div class="kh-card kh-dock" id="khControlDock">
+    <div class="kh-week-head" style="margin-bottom:0">
       <div>
         <div class="kh-week-title" id="khWeekTitle">TUẦN —</div>
         <div class="kh-week-range" id="khWeekRange">—</div>
@@ -4293,25 +4409,26 @@ select option { background: #0c1c20; color: var(--text); }
       </div>
     </div>
     <div class="kh-week-strip" id="khWeekStrip"></div>
-  </div>
 
-  <!-- Bento KPIs -->
-  <div class="kh-kpis" id="khKpiGrid"></div>
+    <div class="kh-dock-sep"></div>
 
-  <!-- Controls & Day Tabs -->
-  <div class="kh-card kh-controls">
     <div class="kh-ctrl-row">
       <div class="kh-seg" id="khViewSeg">
-        <button type="button" class="kh-seg-btn active" data-view="timeline">🕒 Dòng thời gian</button>
+        <button type="button" class="kh-seg-btn active" data-view="timeline">🕒 Theo ngày</button>
         <button type="button" class="kh-seg-btn" data-view="table">📋 Bảng tuần (7 cột)</button>
+        <button type="button" class="kh-seg-btn" data-view="charts">📊 Biểu đồ &amp; Phân tích</button>
       </div>
-      <div class="kh-seg" id="khScopeSeg">
-        <button type="button" class="kh-seg-btn" data-scope="gvcn">👩‍🏫 20 tiết GVCN</button>
-        <button type="button" class="kh-seg-btn active" data-scope="all">📚 Đầy đủ 32 tiết TKB</button>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+        <div class="kh-seg" id="khScopeSeg">
+          <button type="button" class="kh-seg-btn" data-scope="gvcn">👩‍🏫 Kế hoạch lớp (20t)</button>
+          <button type="button" class="kh-seg-btn active" data-scope="all">📚 Đầy đủ 32 tiết</button>
+        </div>
+        <button type="button" class="kh-btn" id="khBtnCompactPast" title="Thu gọn các tiết đã dạy">👁 Thu gọn đã dạy</button>
+        <button type="button" class="kh-btn" id="khBtnExportXlsx" title="Xuất kế hoạch tuần ra Excel">📥 Excel tuần</button>
       </div>
     </div>
 
-    <div class="kh-ctrl-row">
+    <div class="kh-ctrl-row" id="khFilterRow">
       <select class="kh-input" id="khFilterSubj" style="flex:1;min-width:135px">
         <option value="all">Tất cả môn học</option>
       </select>
@@ -4325,8 +4442,74 @@ select option { background: #0c1c20; color: var(--text); }
     <div class="kh-day-pills" id="khDayPills"></div>
   </div>
 
-  <!-- Main Content -->
+  <!-- Main Content (Timeline / Table) -->
   <div id="khContent"></div>
+
+  <!-- Charts Analytics Stage -->
+  <div id="khChartsStage" style="display:none">
+    <div class="kh-charts-grid">
+      <div class="kh-chart-card">
+        <h4>🎯 Tỷ trọng phân công giảng dạy (32 tiết/tuần)</h4>
+        <div class="kh-chart-sub" id="khChartRoleSub">GVCN Đỗ Văn Thìn · GV TPT Đội · GV Bộ môn</div>
+        <div class="kh-chart-box"><canvas id="khChartRole"></canvas></div>
+      </div>
+      <div class="kh-chart-card">
+        <h4>📚 Phân bổ số tiết theo môn học</h4>
+        <div class="kh-chart-sub" id="khChartSubjSub">Thống kê chi tiết trong tuần đang chọn</div>
+        <div class="kh-chart-box"><canvas id="khChartSubj"></canvas></div>
+      </div>
+      <div class="kh-chart-card">
+        <h4>📅 Cường độ giảng dạy theo Thứ (T2 – T6)</h4>
+        <div class="kh-chart-sub">Chồng lớp GVCN · GV TPT Đội · Bộ môn theo từng ngày</div>
+        <div class="kh-chart-box"><canvas id="khChartDay"></canvas></div>
+      </div>
+      <div class="kh-chart-card">
+        <h4>✨ Xu hướng Tích hợp liên môn qua các tuần</h4>
+        <div class="kh-chart-sub" id="khChartAdjSub">NLS · AI · QPAN · QCN · GDĐP · ĐĐLS · STEM</div>
+        <div class="kh-chart-box"><canvas id="khChartAdj"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IT Engineering Telemetry Footer -->
+  <footer class="kh-tech-footer" id="khTechFooter">
+    <div class="kh-it-top">
+      <span class="kh-it-led">SYSTEM ONLINE · 5D2-RT-SCHEDULER v2.6</span>
+      <span id="khItMetaTop">UTC+07:00 · Asia/Ho_Chi_Minh · 1Hz Sync Engine</span>
+    </div>
+    <div class="kh-it-grid">
+      <div class="kh-it-cell">
+        <div class="kh-it-k">DATASET PIPELINE</div>
+        <div class="kh-it-v" id="khItDataset">14 Tuần · 280 Tiết</div>
+        <div class="kh-it-s">Kế hoạch lớp + 32t TKB</div>
+      </div>
+      <div class="kh-it-cell">
+        <div class="kh-it-k">RUNTIME ENGINE</div>
+        <div class="kh-it-v" id="khItUptime">Uptime 00:00</div>
+        <div class="kh-it-s">Client-Side · Offline-First</div>
+      </div>
+      <div class="kh-it-cell">
+        <div class="kh-it-k">TECH STACK</div>
+        <div class="kh-it-v">ES6+ · Chart.js · XLSX</div>
+        <div class="kh-it-s">Aurora Liquid Glass UI</div>
+      </div>
+      <div class="kh-it-cell">
+        <div class="kh-it-k">CLIENT TELEMETRY</div>
+        <div class="kh-it-v" id="khItViewport">—</div>
+        <div class="kh-it-s" id="khItNotes">0 ghi chú cục bộ</div>
+      </div>
+    </div>
+    <div class="kh-it-author">
+      <div>
+        <strong>Tác giả &amp; Kiến trúc hệ thống:</strong> Đỗ Văn Thìn · GVCN Lớp 5D2 · Trường TH Yên Thủy (Điểm trường Phú Lai, Hòa Bình) · SĐT: <a href="tel:0888819957" style="color:var(--teal2);text-decoration:none;font-weight:700">0888819957</a>
+      </div>
+      <div class="kh-it-badges">
+        <span class="kh-it-tag">GitHub Pages · thindo7602-glitch/TKB5</span>
+        <span class="kh-it-tag">GDPT 2018 · KNTT</span>
+        <span class="kh-it-tag">Auto-Sync T6–CN 19:00</span>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <div id="khModalOverlay" role="dialog" aria-modal="true" aria-labelledby="khModalTitle">
@@ -6377,7 +6560,7 @@ function toMin(hm){return hm[0]*60+hm[1]}
 /* TKB: cập nhật theo ảnh Excel mới; T6 chỉ 4 tiết sáng; CN×4 không xếp ô */
 const TKB = [
   [ // T2 — Từ tuần 2
-    {m:'HĐTN',g:'Toàn trường',cls:'s-hdtn',fixed:true},
+    {m:'HĐTN',g:'GV TPT Đội',cls:'s-hdtn',fixed:true},
     {m:'Tin học',g:'Hồng Huế',cls:'s-tin',fixed:true},
     {m:'Toán',g:'GVCN',cls:'s-toan'},
     {m:'Tiếng Việt',g:'GVCN',cls:'s-tv'},
@@ -6391,7 +6574,7 @@ const TKB = [
     {m:'Tiếng Việt',g:'GVCN',cls:'s-tv'},
     {m:'HĐTN',g:'GVCN',cls:'s-hdtn'},
     {m:'Tiếng Anh',g:'Mai Lan',cls:'s-ta',fixed:true},
-    {m:'Đọc TV',g:'T.Hường',cls:'s-hdtv',fixed:true},
+    {m:'Đọc TV',g:'N.Huyền',cls:'s-hdtv',fixed:true},
     {m:'Khoa học',g:'GVCN',cls:'s-kh'},
   ],
   [ // T4
@@ -7013,7 +7196,7 @@ window.renderKPI = typeof renderKPI === 'function' ? renderKPI : null;
     window.scrollTo(0, 0);
     setTimeout(function(){
       try {
-        var map = { 'tabpane-dashboard': window.__chartsDashboard, 'tabpane-tkb': window.__chartsTkb };
+        var map = { 'tabpane-dashboard': window.__chartsDashboard, 'tabpane-tkb': window.__chartsTkb, 'tabpane-kehoach': window.__chartsKehoach };
         var chs = map[targetId];
         if(chs){
           Object.keys(chs).forEach(function(k){
@@ -7737,9 +7920,31 @@ function khGetNowState(){
   };
 }
 
+const KH_TEACHER_FULL = {
+  'N.Huyền': 'Đinh Thị Ngọc Huyền',
+  'Mai Lan': 'Bùi Thị Mai Lan',
+  'Hồng Huế': 'Trần Thị Hồng Huế',
+  'A.Ngọc': 'Bùi Anh Ngọc',
+  'T.Bắc': 'Bùi Thanh Bắc',
+  'GV TPT Đội': 'GV Tổng phụ trách Đội'
+};
+const khCharts = {};
+const khBootTs = Date.now();
+window.__chartsKehoach = khCharts;
+
 function khMergeWeekLessons(wk, scope){
   if(!wk) return [];
-  const base = wk.lessons.map(l=>({ ...l, isGvcn:true, gv:'GVCN (Đỗ Văn Thìn)' }));
+  const base = wk.lessons.map(l=>{
+    const isTpt = (l.d === 0 && l.p === 1);
+    return {
+      ...l,
+      inPlan: true,
+      isTpt,
+      isGvcn: !isTpt,
+      role: isTpt ? 'tpt' : 'gvcn',
+      gv: isTpt ? 'GV Tổng phụ trách Đội' : 'Đỗ Văn Thìn'
+    };
+  });
   if(scope !== 'all' || !Array.isArray(window.TKB)) return base;
   const existing = new Set(base.map(l=>`${l.d}-${l.p}`));
   const datesByDay = {};
@@ -7751,6 +7956,7 @@ function khMergeWeekLessons(wk, scope){
       if(!cell || !cell.m) continue;
       if(cell.g === 'GVCN') continue;
       if(existing.has(`${d}-${p}`)) continue;
+      const fullGv = KH_TEACHER_FULL[cell.g] || cell.g || 'GV Bộ môn';
       base.push({
         d,
         date: datesByDay[d] || '',
@@ -7758,16 +7964,26 @@ function khMergeWeekLessons(wk, scope){
         mon: cell.m,
         cls: cell.cls || 's-tc',
         pl2a: 'TKB',
-        bai: `Tiết ${cell.m} (Giáo viên bộ môn: ${cell.g || 'Theo phân công'})`,
+        bai: `Tiết ${cell.m} (Giáo viên bộ môn: ${fullGv})`,
         dc: [],
         gc: 'Tiết bộ môn theo TKB cố định',
+        inPlan: false,
+        isTpt: false,
         isGvcn: false,
-        gv: cell.g || 'GV Bộ môn'
+        role: 'bom',
+        gv: fullGv
       });
     }
   }
   base.sort((a,b)=> (a.d - b.d) || (a.p - b.p));
   return base;
+}
+
+function khTintClass(l){
+  if(l.isTpt) return 'kh-tint-tpt';
+  if(!l.inPlan) return 'kh-tint-bom';
+  const map = { 's-toan':'kh-tint-toan', 's-tv':'kh-tint-tv', 's-kh':'kh-tint-kh', 's-lsdl':'kh-tint-lsdl', 's-hdtn':'kh-tint-hdtn', 's-tc':'kh-tint-tc' };
+  return map[l.cls] || 'kh-tint-tc';
 }
 
 const khInitNow = khToIso(new Date());
@@ -8050,16 +8266,21 @@ function khUpdateLiveBanner(){
       hero.classList.remove('state-break');
       if(lesson){
         pill.className = 'kh-status-pill';
-        stTxt.textContent = lesson.isGvcn ? `ĐANG GIẢNG DẠY · TIẾT ${lesson.p}` : `TIẾT BỘ MÔN · TIẾT ${lesson.p} (${lesson.gv})`;
+        stTxt.textContent = lesson.isTpt
+          ? `SHDC · GV TỔNG PHỤ TRÁCH ĐỘI`
+          : (lesson.isGvcn ? `ĐANG GIẢNG DẠY · TIẾT ${lesson.p}` : `TIẾT BỘ MÔN · TIẾT ${lesson.p} (${lesson.gv})`);
         spotBadges.innerHTML = `
           <span class="kh-sub-badge ${khClsBadge(lesson.cls)}">${khEsc(lesson.mon)}</span>
           <span class="kh-time-badge">Tiết ${lesson.p} · ${evalR.slot.time}</span>
           ${lesson.pl2a ? `<span class="kh-pl-badge">PL2a: ${khEsc(lesson.pl2a)}</span>` : ''}
+          ${lesson.isTpt ? `<span class="kh-tpt-badge">🎖️ GV Tổng phụ trách Đội</span>` : ''}
         `;
         spotTitle.textContent = lesson.bai;
-        spotSub.textContent = lesson.isGvcn
-          ? `GVCN: Đỗ Văn Thìn${lesson.gc ? ' · Ghi chú: ' + lesson.gc : ''}`
-          : `Giáo viên bộ môn: ${lesson.gv} · ${lesson.gc || 'Theo TKB cố định'}`;
+        spotSub.textContent = lesson.isTpt
+          ? `Phụ trách: GV Tổng phụ trách Đội${lesson.gc ? ' · Ghi chú: ' + lesson.gc : ''}`
+          : (lesson.isGvcn
+            ? `GVCN: Đỗ Văn Thìn${lesson.gc ? ' · Ghi chú: ' + lesson.gc : ''}`
+            : `Giáo viên bộ môn: ${lesson.gv} · ${lesson.gc || 'Theo TKB cố định'}`);
         spotDcWrap.innerHTML = (lesson.dc && lesson.dc.length)
           ? `<div class="kh-dc-box"><strong>✨ Điều chỉnh / Tích hợp:</strong> ${lesson.dc.map(x=>khEsc(x)).join('<br>')}</div>`
           : '';
@@ -8117,10 +8338,34 @@ function khUpdateLiveBanner(){
   });
 
   // Re-render list/table only when period state or minute crosses boundary
+  khUpdateTechFooter();
   const renderSig = `${sigPeriod}|${khState.week}|${khState.dayIdx}|${khState.view}|${khState.scope}|${now.isSim?now.min:'r'}`;
   if(renderSig !== khState.lastRenderSig){
     khState.lastRenderSig = renderSig;
     khRenderAll();
+  }
+}
+
+function khUpdateTechFooter(){
+  const upEl = khEl('khItUptime');
+  if(upEl){
+    const sec = Math.floor((Date.now() - khBootTs) / 1000);
+    const mm = Math.floor(sec / 60), ss = sec % 60;
+    upEl.textContent = `Uptime ${khPad(mm)}:${khPad(ss)}`;
+  }
+  const dsEl = khEl('khItDataset');
+  if(dsEl){
+    const totalPlan = KEHOACH_WEEKS.reduce((a,w)=>a + (w.lessons?w.lessons.length:0), 0);
+    dsEl.textContent = `${KEHOACH_WEEKS.length} Tuần · ${totalPlan} Tiết KHL`;
+  }
+  const vpEl = khEl('khItViewport');
+  if(vpEl){
+    vpEl.textContent = `${window.innerWidth}×${window.innerHeight} @${(window.devicePixelRatio||1).toFixed(1)}x`;
+  }
+  const ntEl = khEl('khItNotes');
+  if(ntEl){
+    const cnt = Object.keys(khLoadNotes()).length;
+    ntEl.textContent = `${cnt} ghi chú cục bộ đã lưu`;
   }
 }
 
@@ -8172,50 +8417,72 @@ function khBuildDayPills(wk, lessons){
 
 function khRenderKpis(wk, gvcnLessons, allLessons){
   const now = khGetNowState();
-  let doneCnt = 0;
+  let doneAll = 0;
   if(wk){
     if(wk.w < now.liveWeek){
-      doneCnt = gvcnLessons.length;
+      doneAll = allLessons.length;
     } else if(wk.w === now.liveWeek){
-      gvcnLessons.forEach(l=>{
+      allLessons.forEach(l=>{
         const sl = KH_SLOTS.find(s=>s.p===l.p);
-        if(l.d < now.dayIdx || (l.d === now.dayIdx && sl && now.sec >= sl.e*60)) doneCnt++;
+        if(l.d < now.dayIdx || (l.d === now.dayIdx && sl && now.sec >= sl.e*60)) doneAll++;
       });
     }
   }
+  const nGvcn = allLessons.filter(l=>l.role==='gvcn').length;
+  const nTpt = allLessons.filter(l=>l.role==='tpt').length;
+  const nBom = allLessons.filter(l=>l.role==='bom').length;
   const adjCnt = gvcnLessons.filter(l=>l.dc && l.dc.length).length;
-  const pct = gvcnLessons.length ? Math.round(doneCnt / gvcnLessons.length * 100) : 0;
-  const dayGvcn = gvcnLessons.filter(l=>l.d===khState.dayIdx).length;
-  const dayAll = allLessons.filter(l=>l.d===khState.dayIdx).length;
-  const dayBom = Math.max(0, dayAll - dayGvcn);
+  const totalAdjAll = KEHOACH_WEEKS.reduce((acc,w)=>acc + w.lessons.filter(x=>x.dc && x.dc.length).length, 0);
+  const pct = allLessons.length ? Math.round(doneAll / allLessons.length * 100) : 0;
+
+  // Today's actual teaching minutes elapsed / total
+  const dayTarget = (wk && wk.w === now.liveWeek && now.dayIdx >= 0 && now.dayIdx <= 4) ? now.dayIdx : khState.dayIdx;
+  const dayList = allLessons.filter(l=>l.d === dayTarget);
+  const totalDayMin = dayList.length * 35;
+  let doneDayMin = 0;
+  if(wk && wk.w < now.liveWeek) doneDayMin = totalDayMin;
+  else if(wk && wk.w === now.liveWeek){
+    dayList.forEach(l=>{
+      const sl = KH_SLOTS.find(s=>s.p===l.p);
+      if(!sl) return;
+      if(l.d < now.dayIdx || now.sec >= sl.e*60) doneDayMin += 35;
+      else if(l.d === now.dayIdx && now.sec > sl.s*60) doneDayMin += Math.floor((now.sec - sl.s*60)/60);
+    });
+  }
 
   khEl('khKpiGrid').innerHTML = `
-    <div class="kh-kpi">
-      <div class="kh-kpi-val" style="color:var(--teal2)">${gvcnLessons.length} tiết</div>
-      <div class="kh-kpi-lbl">Kế hoạch GVCN tuần ${wk?wk.w:'—'}</div>
-      <div class="kh-kpi-sub">19 tiết dạy + 1 SHDC</div>
+    <div class="kh-kpi t-cyan">
+      <div class="kh-kpi-val" style="color:var(--teal2)">${doneAll}/${allLessons.length} (${pct}%)</div>
+      <div class="kh-kpi-lbl">Tiến độ tuần ${wk?wk.w:'—'}</div>
+      <div class="kh-kpi-sub">Tự cập nhật theo thời gian thực</div>
     </div>
-    <div class="kh-kpi">
-      <div class="kh-kpi-val" style="color:var(--lime)">${doneCnt}/${gvcnLessons.length} (${pct}%)</div>
-      <div class="kh-kpi-lbl">Tiến độ thực tế</div>
-      <div class="kh-kpi-sub">Tự cập nhật theo giờ học</div>
+    <div class="kh-kpi t-violet">
+      <div class="kh-kpi-val" style="color:#ddd6fe">${nGvcn} · ${nTpt} · ${nBom}</div>
+      <div class="kh-kpi-lbl">GVCN · TPT Đội · Bộ môn</div>
+      <div class="kh-kpi-sub">Đỗ Văn Thìn ${nGvcn}t · SHDC ${nTpt}t · BM ${nBom}t</div>
     </div>
-    <div class="kh-kpi clickable" id="khKpiAdj">
-      <div class="kh-kpi-val" style="color:#fda4af">${adjCnt} bài</div>
-      <div class="kh-kpi-lbl">Bài có Tích hợp / ĐC</div>
-      <div class="kh-kpi-sub">Bấm để lọc nhanh</div>
+    <div class="kh-kpi t-coral clickable" id="khKpiAdj">
+      <div class="kh-kpi-val" style="color:#fda4af">${adjCnt} / ${totalAdjAll} bài</div>
+      <div class="kh-kpi-lbl">Tích hợp liên môn</div>
+      <div class="kh-kpi-sub">Tuần ${wk?wk.w:'—'} / cả ${KEHOACH_WEEKS.length} tuần · Bấm lọc</div>
     </div>
-    <div class="kh-kpi">
-      <div class="kh-kpi-val" style="color:var(--amber2)">${dayGvcn} + ${dayBom}</div>
-      <div class="kh-kpi-lbl">${KH_DAY_NAMES[khState.dayIdx]} (GVCN + BM)</div>
-      <div class="kh-kpi-sub">Tổng ${dayAll} tiết trong ngày</div>
+    <div class="kh-kpi t-emerald">
+      <div class="kh-kpi-val" style="color:#6ee7b7">${doneDayMin}/${totalDayMin}p</div>
+      <div class="kh-kpi-lbl">Thời lượng ${KH_DAY_NAMES[dayTarget]}</div>
+      <div class="kh-kpi-sub">${dayList.length} tiết × 35 phút</div>
     </div>
   `;
   const kpiAdj = khEl('khKpiAdj');
   if(kpiAdj) kpiAdj.onclick = ()=>{
     khState.onlyAdj = !khState.onlyAdj;
     khEl('khBtnOnlyAdj').classList.toggle('warn', khState.onlyAdj);
-    khRenderContent();
+    if(khState.view === 'charts'){
+      khState.view = 'timeline';
+      khEl('khViewSeg').querySelectorAll('.kh-seg-btn').forEach(x=>x.classList.toggle('active', x.dataset.view==='timeline'));
+      khRenderAll();
+    } else {
+      khRenderContent();
+    }
   };
 }
 
@@ -8268,11 +8535,11 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
     </div>`;
   }
 
-  const cls = ['kh-item'];
+  const cls = ['kh-item', khTintClass(l)];
   if(st === 'past') cls.push('is-past');
   if(st === 'now') cls.push('is-now');
   if(st === 'next') cls.push('is-next');
-  if(!l.isGvcn) cls.push('is-bom');
+  if(l.role === 'bom') cls.push('is-bom');
 
   let stateTag = '';
   let rightChip = '';
@@ -8317,8 +8584,8 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
       <div>
         <div class="kh-body-top">
           <span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
-          ${l.pl2a ? `<span class="kh-pl-badge">${l.isGvcn ? 'PL2a: '+khEsc(l.pl2a) : 'TKB cố định'}</span>` : ''}
-          <span class="kh-time-badge">${l.isGvcn ? 'GVCN' : khEsc(l.gv)}</span>
+          ${l.pl2a ? `<span class="kh-pl-badge">${l.inPlan ? 'PL2a: '+khEsc(l.pl2a) : 'TKB cố định'}</span>` : ''}
+          ${l.isTpt ? `<span class="kh-tpt-badge">🎖️ GV Tổng phụ trách Đội</span>` : `<span class="kh-time-badge">${l.isGvcn ? 'GVCN · Đỗ Văn Thìn' : khEsc(l.gv)}</span>`}
           ${hasNote ? `<span class="kh-time-badge" style="color:#6ee7b7;border-color:rgba(52,211,153,.4)">📝 Ghi chú</span>` : ''}
           ${rightChip}
         </div>
@@ -8331,9 +8598,182 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
   </div>`;
 }
 
+function khRenderCharts(wk, allLessons){
+  if(typeof Chart === 'undefined' || !wk) return;
+  Object.keys(khCharts).forEach(k=>{ try{ khCharts[k].destroy(); }catch(e){} delete khCharts[k]; });
+
+  const tickColor = '#94a3b8';
+  const gridColor = 'rgba(255,255,255,0.07)';
+  const baseFont = { family:"'Be Vietnam Pro', sans-serif", size:11 };
+
+  // 1. Role Doughnut
+  const nGvcn = allLessons.filter(l=>l.role==='gvcn').length;
+  const nTpt = allLessons.filter(l=>l.role==='tpt').length;
+  const nBom = allLessons.filter(l=>l.role==='bom').length;
+  const roleSub = khEl('khChartRoleSub');
+  if(roleSub) roleSub.textContent = `Tuần ${wk.w}: GVCN Đỗ Văn Thìn (${nGvcn}t) · GV TPT Đội (${nTpt}t) · GV Bộ môn (${nBom}t)`;
+  const cRole = khEl('khChartRole');
+  if(cRole){
+    khCharts.role = new Chart(cRole.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['GVCN (Đỗ Văn Thìn)', 'GV Tổng phụ trách Đội', 'GV Bộ môn'],
+        datasets: [{
+          data: [nGvcn, nTpt, nBom],
+          backgroundColor: ['rgba(34,211,238,0.85)', 'rgba(251,146,60,0.88)', 'rgba(192,132,252,0.82)'],
+          borderColor: ['#0f172a','#0f172a','#0f172a'],
+          borderWidth: 2,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '62%',
+        plugins: { legend: { position:'bottom', labels:{ color:'#e2e8f0', font:baseFont, boxWidth:12, padding:10 } } }
+      }
+    });
+  }
+
+  // 2. Subject Distribution Horizontal Bar
+  const subCounts = {};
+  allLessons.forEach(l=>{ subCounts[l.mon] = (subCounts[l.mon]||0) + 1; });
+  const subLabels = Object.keys(subCounts).sort((a,b)=>subCounts[b]-subCounts[a]);
+  const subData = subLabels.map(k=>subCounts[k]);
+  const palette = ['#22d3ee','#60a5fa','#a3e635','#fbbf24','#c084fc','#fb923c','#818cf8','#2dd4bf','#f472b6','#fb7185','#a78bfa','#4ade80','#facc15','#94a3b8'];
+  const cSubj = khEl('khChartSubj');
+  if(cSubj){
+    khCharts.subj = new Chart(cSubj.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: subLabels,
+        datasets: [{
+          label: 'Số tiết',
+          data: subData,
+          backgroundColor: subLabels.map((_,i)=>palette[i % palette.length] + 'cc'),
+          borderColor: subLabels.map((_,i)=>palette[i % palette.length]),
+          borderWidth: 1, borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display:false } },
+        scales: {
+          x: { ticks:{ color:tickColor, stepSize:1, font:baseFont }, grid:{ color:gridColor } },
+          y: { ticks:{ color:'#e2e8f0', font:{ ...baseFont, size:10 } }, grid:{ display:false } }
+        }
+      }
+    });
+  }
+
+  // 3. Stacked Bar by Day T2-T6
+  const dGvcn = [0,0,0,0,0], dTpt = [0,0,0,0,0], dBom = [0,0,0,0,0];
+  allLessons.forEach(l=>{
+    if(l.d<0 || l.d>4) return;
+    if(l.role==='gvcn') dGvcn[l.d]++;
+    else if(l.role==='tpt') dTpt[l.d]++;
+    else dBom[l.d]++;
+  });
+  const cDay = khEl('khChartDay');
+  if(cDay){
+    khCharts.day = new Chart(cDay.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: KH_DAY_NAMES,
+        datasets: [
+          { label:'GVCN', data:dGvcn, backgroundColor:'rgba(34,211,238,0.82)', borderRadius:4 },
+          { label:'GV TPT Đội', data:dTpt, backgroundColor:'rgba(251,146,60,0.88)', borderRadius:4 },
+          { label:'GV Bộ môn', data:dBom, backgroundColor:'rgba(192,132,252,0.78)', borderRadius:4 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position:'bottom', labels:{ color:'#e2e8f0', font:baseFont, boxWidth:11 } } },
+        scales: {
+          x: { stacked:true, ticks:{ color:'#e2e8f0', font:baseFont }, grid:{ display:false } },
+          y: { stacked:true, ticks:{ color:tickColor, stepSize:1, font:baseFont }, grid:{ color:gridColor }, max:8 }
+        }
+      }
+    });
+  }
+
+  // 4. Integration Trend across Weeks 1..N
+  const wLabels = KEHOACH_WEEKS.map(w=>'T'+w.w);
+  const wAdj = KEHOACH_WEEKS.map(w=>w.lessons.filter(l=>l.dc && l.dc.length).length);
+  const totalAdj = wAdj.reduce((a,b)=>a+b, 0);
+  const adjSub = khEl('khChartAdjSub');
+  if(adjSub) adjSub.textContent = `Tổng ${totalAdj} bài tích hợp liên môn từ Tuần 1 đến Tuần ${KEHOACH_WEEKS.length}`;
+  const cAdj = khEl('khChartAdj');
+  if(cAdj){
+    khCharts.adj = new Chart(cAdj.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: wLabels,
+        datasets: [{
+          label: 'Số bài Tích hợp / ĐC',
+          data: wAdj,
+          borderColor: '#fb7185',
+          backgroundColor: 'rgba(251,113,133,0.18)',
+          fill: true, tension: 0.35, pointRadius: 4,
+          pointBackgroundColor: KEHOACH_WEEKS.map(w=>w.w===wk.w ? '#22d3ee' : '#fda4af'),
+          pointBorderColor: '#0f172a', pointBorderWidth: 1.5
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display:false } },
+        scales: {
+          x: { ticks:{ color:'#e2e8f0', font:baseFont }, grid:{ display:false } },
+          y: { beginAtZero:true, ticks:{ color:tickColor, stepSize:2, font:baseFont }, grid:{ color:gridColor } }
+        }
+      }
+    });
+  }
+}
+
+function khExportWeekXlsx(){
+  if(typeof XLSX === 'undefined'){ alert('Thư viện xuất Excel chưa sẵn sàng.'); return; }
+  const wk = KEHOACH_WEEKS.find(w=>w.w===khState.week);
+  if(!wk) return;
+  const rows = khMergeWeekLessons(wk, khState.scope).map(l=>({
+    'Thứ': KH_DAY_NAMES[l.d] || '',
+    'Ngày': khFmtDateVN(l.date),
+    'Tiết TKB': l.p,
+    'Khung giờ': KH_PTIME[l.p] || '',
+    'Môn học': l.mon,
+    'Tiết PL2a': l.pl2a || '',
+    'Tên bài': l.bai,
+    'Điều chỉnh / Tích hợp': (l.dc||[]).join('; '),
+    'Ghi chú': l.gc || '',
+    'Giáo viên phụ trách': l.gv || ''
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, `Tuan_${wk.w}`);
+  XLSX.writeFile(wb, `KeHoach_Lop5D2_Tuan${wk.w}.xlsx`);
+}
+
 function khRenderContent(){
   const cont = khEl('khContent');
+  const chartStage = khEl('khChartsStage');
+  const filterRow = khEl('khFilterRow');
+  const compactBtn = khEl('khBtnCompactPast');
   if(!cont) return;
+
+  const isChartView = (khState.view === 'charts');
+  if(chartStage) chartStage.style.display = isChartView ? 'block' : 'none';
+  cont.style.display = isChartView ? 'none' : 'block';
+  if(filterRow) filterRow.style.display = isChartView ? 'none' : 'flex';
+  if(compactBtn){
+    compactBtn.style.display = (khState.view === 'timeline') ? 'inline-flex' : 'none';
+    compactBtn.classList.toggle('warn', khState.compactPast);
+    compactBtn.textContent = khState.compactPast ? '👁 Hiện tiết đã dạy' : '👁 Thu gọn đã dạy';
+  }
+
+  const wk = KEHOACH_WEEKS.find(w=>w.w===khState.week);
+  if(isChartView){
+    if(wk) khRenderCharts(wk, khMergeWeekLessons(wk, 'all'));
+    return;
+  }
+
   const now = khGetNowState();
   const evalR = khEvalSlot(now);
   const notes = khLoadNotes();
@@ -8341,9 +8781,9 @@ function khRenderContent(){
   // Cross-week search mode
   if(khState.searchAll && (khState.search.trim() || khState.onlyAdj || khState.subj !== 'all')){
     const hits = [];
-    KEHOACH_WEEKS.forEach(wk=>{
-      khMergeWeekLessons(wk, khState.scope).forEach(l=>{
-        if(khMatchesFilter(l)) hits.push({ wk, l });
+    KEHOACH_WEEKS.forEach(wItem=>{
+      khMergeWeekLessons(wItem, khState.scope).forEach(l=>{
+        if(khMatchesFilter(l)) hits.push({ wk:wItem, l });
       });
     });
     if(!hits.length){
@@ -8351,14 +8791,13 @@ function khRenderContent(){
       return;
     }
     cont.innerHTML = `<div class="kh-session-hdr">🔎 Kết quả tìm trên cả ${KEHOACH_WEEKS.length} tuần (${hits.length} tiết)</div>
-      <div class="kh-timeline">${hits.map(({wk,l})=>`
-        <div style="font-size:.66rem;font-weight:800;color:var(--teal2);margin:6px 4px -4px">Tuần ${wk.w} · ${KH_DAY_NAMES[l.d]} (${khFmtDateVN(l.date)})</div>
-        ${khLessonCardHtml(wk.w, l, now, evalR, notes)}
+      <div class="kh-timeline">${hits.map(({wk:wItem,l})=>`
+        <div style="font-size:.66rem;font-weight:800;color:var(--teal2);margin:6px 4px -4px">Tuần ${wItem.w} · ${KH_DAY_NAMES[l.d]} (${khFmtDateVN(l.date)})</div>
+        ${khLessonCardHtml(wItem.w, l, now, evalR, notes)}
       `).join('')}</div>`;
     return;
   }
 
-  const wk = KEHOACH_WEEKS.find(w=>w.w===khState.week);
   if(!wk){
     cont.innerHTML = `<div class="kh-card" style="padding:24px;text-align:center;color:var(--muted)">Chưa có dữ liệu kế hoạch tuần.</div>`;
     return;
@@ -8383,7 +8822,7 @@ function khRenderContent(){
         rowsHtml += `<tr class="${rCls.join(' ')}" ${anchorAttr} data-open-lesson="${wk.w}|${l.d}|${l.p}">
           ${idx===0 ? `<td rowspan="${dLessons.length}" style="font-weight:850;white-space:nowrap;color:${isToday?'var(--teal2)':'#f8fafc'}">${KH_DAY_NAMES[d]}<br><span style="font-size:.66rem;font-weight:600;color:var(--muted)">${khFmtDateVN(l.date)}</span>${isToday?'<br><span style="font-size:.60rem;color:var(--lime)">● Hôm nay</span>':''}</td>` : ''}
           <td style="white-space:nowrap;font-variant-numeric:tabular-nums"><strong>Tiết ${l.p}</strong><br><span style="font-size:.64rem;color:var(--muted)">${KH_PTIME[l.p]||''}</span>${st==='now'?'<br><span class="kh-state-tag now">● ĐANG DẠY</span>':''}</td>
-          <td><span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span></td>
+          <td><span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span><div style="font-size:.60rem;color:var(--muted);margin-top:3px">${khEsc(l.gv)}</div></td>
           <td style="text-align:center;font-weight:800;color:#fde68a">${khEsc(l.pl2a||'—')}</td>
           <td style="font-weight:650;min-width:210px">${khEsc(l.bai)}${st==='now'?`<div class="kh-inline-track" style="margin-top:6px"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>`:''}</td>
           <td style="min-width:180px;color:#fecdd3;font-style:italic">${(l.dc&&l.dc.length)?l.dc.map(x=>khEsc(x)).join('<br>'):'<span style="color:#64748b;font-style:normal">—</span>'}</td>
@@ -8393,22 +8832,18 @@ function khRenderContent(){
     }
     cont.innerHTML = rowsHtml
       ? `<div class="kh-table-wrap"><table class="kh-tbl">
-           <thead><tr><th>Thứ / Ngày</th><th>Tiết &amp; Giờ</th><th>Môn</th><th>PL2a</th><th>Tên bài</th><th>Điều chỉnh / Tích hợp</th><th>Ghi chú</th></tr></thead>
+           <thead><tr><th>Thứ / Ngày</th><th>Tiết &amp; Giờ</th><th>Môn &amp; GV</th><th>PL2a</th><th>Tên bài</th><th>Điều chỉnh / Tích hợp</th><th>Ghi chú</th></tr></thead>
            <tbody>${rowsHtml}</tbody>
          </table></div>`
       : `<div class="kh-card" style="padding:24px;text-align:center;color:var(--muted)">Không có tiết học phù hợp bộ lọc trong tuần này.</div>`;
     return;
   }
 
-  // Timeline view for selected day (Scientific Rail)
-  const dayAll = allLessons.filter(l=>l.d===khState.dayIdx);
+  // Timeline view for selected day (Scientific Rail, zero duplicated header)
   const dayFiltered = filtered.filter(l=>l.d===khState.dayIdx);
   const isToday = (wk.w === now.liveWeek && khState.dayIdx === now.dayIdx);
   const isFri = khState.dayIdx === 4;
   const hasFilter = (khState.subj !== 'all' || khState.onlyAdj || khState.search.trim() !== '');
-  const dGvcnCnt = dayAll.filter(x=>x.isGvcn).length;
-  const dBomCnt = dayAll.length - dGvcnCnt;
-  const dAdjCnt = dayAll.filter(x=>x.dc && x.dc.length).length;
 
   const buildBreakHtml = (sl) => {
     const isNowBreak = isToday && evalR.slot && evalR.slot.id === sl.id;
@@ -8436,26 +8871,18 @@ function khRenderContent(){
     </div>`;
   };
 
-  let html = `<div class="kh-day-summary">
-    <div class="kh-day-summary-meta">
-      <span>📅 ${KH_DAY_NAMES[khState.dayIdx]} (${khFmtDateVN(dayAll[0]?.date || '')})</span>
-      <span class="kh-sum-chip">${dGvcnCnt} tiết GVCN</span>
-      ${dBomCnt ? `<span class="kh-sum-chip" style="color:#ddd6fe">${dBomCnt} tiết Bộ môn</span>` : ''}
-      ${dAdjCnt ? `<span class="kh-sum-chip" style="color:#fda4af">${dAdjCnt} Tích hợp</span>` : ''}
-    </div>
-    <button type="button" class="kh-btn ${khState.compactPast?'warn':''}" id="khBtnCompactPast">${khState.compactPast ? '👁 Hiện đầy đủ tiết đã dạy' : '👁 Thu gọn tiết đã dạy'}</button>
-  </div>`;
-
+  const dayDateStr = khFmtDateVN((allLessons.find(x=>x.d===khState.dayIdx)||{}).date || '');
+  let html = '';
   const amLessons = dayFiltered.filter(l=>l.p <= 4);
   const pmLessons = dayFiltered.filter(l=>l.p >= 5);
 
-  html += `<div class="kh-session-hdr"><span>☀️ BUỔI SÁNG · ${KH_DAY_NAMES[khState.dayIdx]}</span><span>07:15 – 10:20</span></div>`;
+  html += `<div class="kh-session-hdr"><span>☀️ BUỔI SÁNG · ${KH_DAY_NAMES[khState.dayIdx]}${dayDateStr ? ' ('+dayDateStr+')' : ''}</span><span>07:15 – 10:20</span></div>`;
   html += `<div class="kh-rail">`;
-  if(!hasFilter) html += buildBreakHtml(KH_SLOTS[0]); // Truy bài sáng
+  if(!hasFilter) html += buildBreakHtml(KH_SLOTS[0]);
   let insertedBreakAm = false;
   amLessons.forEach(l=>{
     if(!hasFilter && !insertedBreakAm && l.p >= 3){
-      html += buildBreakHtml(KH_SLOTS[4]); // Giải lao sáng
+      html += buildBreakHtml(KH_SLOTS[4]);
       insertedBreakAm = true;
     }
     if(l.p === 2) html += buildGapBeam('g1');
@@ -8475,7 +8902,7 @@ function khRenderContent(){
     let insertedBreakPm = false;
     pmLessons.forEach(l=>{
       if(!hasFilter && !insertedBreakPm && l.p >= 7){
-        html += buildBreakHtml(KH_SLOTS[12]); // Giải lao chiều
+        html += buildBreakHtml(KH_SLOTS[12]);
         insertedBreakPm = true;
       }
       if(l.p === 6) html += buildGapBeam('g3');
@@ -8489,11 +8916,6 @@ function khRenderContent(){
   }
 
   cont.innerHTML = html;
-  const cmpBtn = khEl('khBtnCompactPast');
-  if(cmpBtn) cmpBtn.onclick = ()=>{
-    khState.compactPast = !khState.compactPast;
-    khRenderContent();
-  };
 }
 
 function khRenderAll(){
@@ -8532,7 +8954,9 @@ function khOpenLessonModal(wkNum, dayIdx, pNum){
     ${l.pl2a ? `<span class="kh-pl-badge">PL2a: ${khEsc(l.pl2a)}</span>` : ''}
   `;
   khEl('khModalTitle').textContent = l.bai;
-  khEl('khModalSub').textContent = l.isGvcn ? 'Giáo viên giảng dạy: Đỗ Văn Thìn (GVCN)' : `Giáo viên bộ môn: ${l.gv}`;
+  khEl('khModalSub').textContent = l.isTpt
+    ? 'Giáo viên phụ trách: GV Tổng phụ trách Đội (Sinh hoạt dưới cờ)'
+    : (l.isGvcn ? 'Giáo viên giảng dạy: Đỗ Văn Thìn (GVCN)' : `Giáo viên bộ môn: ${l.gv}`);
   khEl('khModalBody').innerHTML = `
     ${(l.dc && l.dc.length) ? `<div class="kh-dc-box" style="margin-top:0;margin-bottom:10px"><strong>✨ Điều chỉnh / Tích hợp bắt buộc:</strong><br>${l.dc.map(x=>khEsc(x)).join('<br>')}</div>` : '<div style="color:#94a3b8;margin-bottom:8px">Không có nội dung điều chỉnh / tích hợp thêm.</div>'}
     ${l.gc ? `<div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)"><strong>📌 Ghi chú kế hoạch:</strong> ${khEsc(l.gc)}</div>` : ''}
@@ -8585,6 +9009,11 @@ function khBindEvents(){
     khEl('khBtnOnlyAdj').classList.toggle('warn', khState.onlyAdj);
     khRenderContent();
   };
+  khEl('khBtnCompactPast').onclick = ()=>{
+    khState.compactPast = !khState.compactPast;
+    khRenderContent();
+  };
+  khEl('khBtnExportXlsx').onclick = khExportWeekXlsx;
   khEl('khSearchInput').addEventListener('input', e=>{ khState.search = e.target.value; khRenderContent(); });
   khEl('khSearchAllWeeks').onchange = e=>{
     khState.searchAll = e.target.checked;
