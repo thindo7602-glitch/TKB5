@@ -42,8 +42,8 @@ $m = [regex]::Match($html, 'const KEHOACH_WEEKS = (\[.*?\]);', [System.Text.Regu
 if (-not $m.Success) {
   throw "Không tìm thấy KEHOACH_WEEKS trong index.html."
 }
-$weeks = @($m.Groups[1].Value | ConvertFrom-Json)
-if ($weeks.Count -lt 14) {
+$weeks = $m.Groups[1].Value | ConvertFrom-Json
+if ($null -eq $weeks -or $weeks.Count -lt 14) {
   throw "Số tuần bóc tách bất thường ($($weeks.Count) < 14). Hủy commit để đảm bảo an toàn."
 }
 
