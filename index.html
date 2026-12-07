@@ -3402,38 +3402,38 @@ select option { background: #0c1c20; color: var(--text); }
   padding: 16px;
   margin-bottom: 12px;
   overflow: hidden;
-  border-color: rgba(34,211,238,0.28);
+  border-color: rgba(34,211,238,0.32);
   background:
-    radial-gradient(circle at 12% 14%, rgba(34,211,238,0.16) 0%, transparent 46%),
-    radial-gradient(circle at 88% 82%, rgba(192,132,252,0.14) 0%, transparent 46%),
-    linear-gradient(155deg, rgba(15,23,42,0.86) 0%, rgba(20,30,52,0.78) 100%);
+    radial-gradient(circle at 10% 12%, rgba(34,211,238,0.18) 0%, transparent 45%),
+    radial-gradient(circle at 90% 84%, rgba(192,132,252,0.16) 0%, transparent 46%),
+    linear-gradient(155deg, rgba(13,21,40,0.90) 0%, rgba(18,28,50,0.84) 100%);
 }
 #tabpane-kehoach .kh-hero.state-break{
-  border-color: rgba(251,191,36,0.38);
+  border-color: rgba(251,191,36,0.44);
   background:
-    radial-gradient(circle at 12% 14%, rgba(251,191,36,0.18) 0%, transparent 48%),
-    radial-gradient(circle at 88% 82%, rgba(251,146,60,0.14) 0%, transparent 48%),
-    linear-gradient(155deg, rgba(18,22,38,0.88) 0%, rgba(28,26,42,0.80) 100%);
+    radial-gradient(circle at 12% 14%, rgba(251,191,36,0.19) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(251,146,60,0.15) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(20,22,38,0.90) 0%, rgba(30,26,42,0.84) 100%);
 }
 #tabpane-kehoach .kh-hero-top{
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 8px; margin-bottom: 12px;
+  gap: 8px; margin-bottom: 14px;
 }
 #tabpane-kehoach .kh-status-pill{
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 5px 12px; border-radius: 999px;
-  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
-  background: rgba(163,230,53,0.14);
-  border: 1px solid rgba(163,230,53,0.40);
+  padding: 5px 13px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 850; letter-spacing: 0.02em;
+  background: rgba(163,230,53,0.15);
+  border: 1px solid rgba(163,230,53,0.45);
   color: #d9f99d;
 }
 #tabpane-kehoach .kh-status-pill .dot{
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--lime); box-shadow: 0 0 10px var(--lime);
+  background: var(--lime); box-shadow: 0 0 12px var(--lime);
   animation: khTabPulse 1.4s ease-in-out infinite;
 }
 #tabpane-kehoach .kh-status-pill.is-break{
-  background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a;
+  background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.48); color: #fde68a;
 }
 #tabpane-kehoach .kh-status-pill.is-break .dot{ background: var(--amber2); box-shadow: 0 0 10px var(--amber2); }
 #tabpane-kehoach .kh-status-pill.is-off{
@@ -3445,19 +3445,34 @@ select option { background: #0c1c20; color: var(--text); }
 }
 #tabpane-kehoach .kh-date-chip{
   font-size: 0.72rem; font-weight: 700; color: #e2e8f0;
-  padding: 4px 10px; border-radius: 999px;
-  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  padding: 4px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
 }
 #tabpane-kehoach .kh-clock{
-  font-size: 1.08rem; font-weight: 900; color: var(--teal2);
+  font-size: 1.28rem; font-weight: 900; color: var(--teal2);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 16px rgba(34,211,238,0.45);
-  letter-spacing: 0.03em;
+  text-shadow: 0 0 18px rgba(34,211,238,0.50);
+  letter-spacing: 0.04em;
+}
+#tabpane-kehoach .kh-cockpit{
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 860px){
+  #tabpane-kehoach .kh-cockpit{ grid-template-columns: 1fr; }
+}
+#tabpane-kehoach .kh-cockpit-left{
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14px; border-radius: 16px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.10);
 }
 #tabpane-kehoach .kh-hero-main{
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
 }
 @media (max-width: 560px){
@@ -3465,34 +3480,57 @@ select option { background: #0c1c20; color: var(--text); }
   #tabpane-kehoach .kh-ring-wrap{ margin: 0 auto; }
 }
 #tabpane-kehoach .kh-ring-wrap{
-  position: relative; width: 104px; height: 104px;
+  position: relative; width: 132px; height: 132px;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
+@media (max-width: 560px){
+  #tabpane-kehoach .kh-ring-wrap{ width: 116px; height: 116px; }
+}
 #tabpane-kehoach .kh-ring-svg{
-  width: 104px; height: 104px; transform: rotate(-90deg);
-  filter: drop-shadow(0 0 10px rgba(34,211,238,0.32));
+  width: 100%; height: 100%; transform: rotate(-90deg);
+  filter: drop-shadow(0 0 12px rgba(34,211,238,0.34));
+}
+#tabpane-kehoach .kh-ring-ticks{
+  fill: none; stroke: rgba(255,255,255,0.16); stroke-width: 2;
+  stroke-dasharray: 1.5 20.491;
 }
 #tabpane-kehoach .kh-ring-bg{
-  fill: none; stroke: rgba(255,255,255,0.10); stroke-width: 7;
+  fill: none; stroke: rgba(255,255,255,0.09); stroke-width: 7.5;
 }
 #tabpane-kehoach .kh-ring-fg{
-  fill: none; stroke: url(#khRingGrad); stroke-width: 7; stroke-linecap: round;
-  transition: stroke-dashoffset 0.6s linear;
+  fill: none; stroke: url(#khRingGrad); stroke-width: 7.5; stroke-linecap: round;
+  transition: stroke-dashoffset 0.85s linear;
 }
 #tabpane-kehoach .kh-ring-fg.is-break{ stroke: url(#khRingBreakGrad); }
+#tabpane-kehoach .kh-ring-dot-grp{
+  transform-origin: 50px 50px;
+  transition: transform 0.85s linear;
+}
+#tabpane-kehoach .kh-ring-dot{
+  fill: #ffffff;
+  filter: drop-shadow(0 0 4px #22d3ee);
+}
 #tabpane-kehoach .kh-ring-center{
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; pointer-events: none;
+  text-align: center; pointer-events: none; padding: 12px;
 }
-#tabpane-kehoach .kh-ring-pct{
-  font-size: 1.15rem; font-weight: 900; color: #f8fafc;
-  font-variant-numeric: tabular-nums; line-height: 1.1;
+#tabpane-kehoach .kh-ring-cap{
+  font-size: 0.54rem; font-weight: 800; letter-spacing: 0.08em;
+  color: var(--muted); text-transform: uppercase;
 }
 #tabpane-kehoach .kh-ring-left{
-  font-size: 0.62rem; font-weight: 700; color: var(--teal2);
-  font-variant-numeric: tabular-nums; margin-top: 2px;
+  font-size: 1.40rem; font-weight: 900; color: #ffffff;
+  font-variant-numeric: tabular-nums; line-height: 1.12; margin: 2px 0;
+  text-shadow: 0 0 14px rgba(34,211,238,0.40);
+}
+@media (max-width: 560px){
+  #tabpane-kehoach .kh-ring-left{ font-size: 1.24rem; }
+}
+#tabpane-kehoach .kh-ring-pct{
+  font-size: 0.64rem; font-weight: 750; color: var(--teal2);
+  font-variant-numeric: tabular-nums;
 }
 #tabpane-kehoach .kh-spot-badges{
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
@@ -3515,11 +3553,14 @@ select option { background: #0c1c20; color: var(--text); }
   background: rgba(251,191,36,0.13); border: 1px solid rgba(251,191,36,0.32);
 }
 #tabpane-kehoach .kh-spot-title{
-  font-size: 1.05rem; font-weight: 800; color: #f8fafc; line-height: 1.38;
-  margin-bottom: 6px;
+  font-size: 1.14rem; font-weight: 850; color: #ffffff; line-height: 1.36;
+  margin-bottom: 5px;
+}
+@media (max-width: 560px){
+  #tabpane-kehoach .kh-spot-title{ font-size: 1.00rem; }
 }
 #tabpane-kehoach .kh-spot-sub{
-  font-size: 0.76rem; color: #cbd5e1; font-weight: 500;
+  font-size: 0.75rem; color: #cbd5e1; font-weight: 500;
 }
 #tabpane-kehoach .kh-dc-box{
   margin-top: 8px; padding: 7px 10px; border-radius: 12px;
@@ -3531,12 +3572,153 @@ select option { background: #0c1c20; color: var(--text); }
 #tabpane-kehoach .kh-dc-box strong{
   font-style: normal; color: #fda4af; font-weight: 800;
 }
-#tabpane-kehoach .kh-upnext{
-  margin-top: 10px; padding: 8px 11px; border-radius: 12px;
-  background: rgba(255,255,255,0.05);
-  border: 1px dashed rgba(255,255,255,0.18);
-  font-size: 0.72rem; color: #cbd5e1;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+/* 4-Stage Pedagogical Pace Bar */
+#tabpane-kehoach .kh-phase-wrap{
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+#tabpane-kehoach .kh-phase-head{
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 0.66rem; font-weight: 750; color: #cbd5e1; margin-bottom: 6px;
+}
+#tabpane-kehoach .kh-phase-grid{
+  display: grid; grid-template-columns: 5fr 12fr 13fr 5fr; gap: 4px;
+}
+#tabpane-kehoach .kh-phase-seg{
+  position: relative; height: 8px; border-radius: 999px;
+  background: rgba(255,255,255,0.09); overflow: hidden;
+}
+#tabpane-kehoach .kh-phase-seg-fill{
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), var(--sky));
+  transition: width 0.8s linear;
+}
+#tabpane-kehoach .kh-phase-seg.is-active{
+  box-shadow: 0 0 10px rgba(34,211,238,0.45);
+}
+#tabpane-kehoach .kh-phase-labels{
+  display: grid; grid-template-columns: 5fr 12fr 13fr 5fr; gap: 4px;
+  margin-top: 4px; font-size: 0.58rem; color: var(--muted); font-weight: 700;
+}
+#tabpane-kehoach .kh-phase-labels span{
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tabpane-kehoach .kh-phase-labels span.is-active{ color: var(--teal2); font-weight: 850; }
+#tabpane-kehoach .kh-phase-labels span.is-done{ color: #6ee7b7; }
+
+/* Right Column: Remaining Lessons Queue */
+#tabpane-kehoach .kh-queue-panel{
+  display: flex; flex-direction: column;
+  padding: 13px; border-radius: 16px;
+  background: rgba(8,14,26,0.48);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+#tabpane-kehoach .kh-queue-head{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 9px; padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+#tabpane-kehoach .kh-queue-title{
+  font-size: 0.74rem; font-weight: 850; color: #e0f2fe; letter-spacing: 0.02em;
+}
+#tabpane-kehoach .kh-queue-count{
+  font-size: 0.64rem; font-weight: 800; color: var(--amber2);
+  padding: 2px 8px; border-radius: 999px;
+  background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.34);
+}
+#tabpane-kehoach .kh-queue-list{
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 256px; overflow-y: auto; padding-right: 2px;
+}
+#tabpane-kehoach .kh-qdiv{
+  font-size: 0.60rem; font-weight: 800; color: var(--amber2);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin: 4px 2px 1px;
+}
+#tabpane-kehoach .kh-qrow{
+  display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center;
+  padding: 7px 9px; border-radius: 11px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.10);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+#tabpane-kehoach .kh-qrow:hover{
+  transform: translateY(-2px);
+  border-color: rgba(103,232,249,0.45);
+  background: rgba(255,255,255,0.08);
+}
+#tabpane-kehoach .kh-qrow.is-next-up{
+  background: linear-gradient(120deg, rgba(251,191,36,0.14), rgba(255,255,255,0.05));
+  border-color: rgba(251,191,36,0.48);
+}
+#tabpane-kehoach .kh-qslot{
+  text-align: center; line-height: 1.15;
+}
+#tabpane-kehoach .kh-qslot strong{
+  display: block; font-size: 0.70rem; font-weight: 900; color: #f8fafc;
+}
+#tabpane-kehoach .kh-qslot span{
+  display: block; font-size: 0.58rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+#tabpane-kehoach .kh-qinfo{ min-width: 0; }
+#tabpane-kehoach .kh-qmeta{
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 2px;
+}
+#tabpane-kehoach .kh-qsub{
+  font-size: 0.62rem; font-weight: 800; padding: 1px 6px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+#tabpane-kehoach .kh-qbai{
+  font-size: 0.72rem; font-weight: 700; color: #f1f5f9;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#tabpane-kehoach .kh-qwait{
+  font-size: 0.62rem; font-weight: 800; color: #fde68a;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* Full-day Rhythm Ribbon */
+#tabpane-kehoach .kh-ribbon-wrap{
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+#tabpane-kehoach .kh-ribbon-lbl{
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.64rem; font-weight: 750; color: var(--muted); margin-bottom: 6px;
+}
+#tabpane-kehoach .kh-ribbon{
+  display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+}
+#tabpane-kehoach .kh-ribbon::-webkit-scrollbar{ display: none; }
+#tabpane-kehoach .kh-rseg{
+  position: relative; flex: 1 0 64px; min-width: 64px;
+  padding: 6px 7px; border-radius: 10px; overflow: hidden;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer; text-align: left;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+#tabpane-kehoach .kh-rseg:hover{ transform: translateY(-2px); border-color: rgba(103,232,249,0.5); }
+#tabpane-kehoach .kh-rseg.is-break-seg{ flex: 0.55 0 46px; min-width: 46px; text-align: center; }
+#tabpane-kehoach .kh-rseg.is-past{ opacity: 0.64; }
+#tabpane-kehoach .kh-rseg.is-now{
+  border-color: rgba(103,232,249,0.85);
+  box-shadow: 0 0 16px rgba(34,211,238,0.28);
+  background: rgba(34,211,238,0.14);
+}
+#tabpane-kehoach .kh-rseg.is-next{ border-color: rgba(251,191,36,0.55); }
+#tabpane-kehoach .kh-rseg-fill{
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+  background: linear-gradient(90deg, rgba(34,211,238,0.28), rgba(96,165,250,0.22));
+  pointer-events: none; transition: width 0.8s linear;
+}
+#tabpane-kehoach .kh-rseg-top{
+  position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.62rem; font-weight: 850; color: #f8fafc;
+}
+#tabpane-kehoach .kh-rseg-sub{
+  position: relative; z-index: 1; font-size: 0.58rem; font-weight: 700; color: #cbd5e1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
 }
 #tabpane-kehoach .kh-hero-actions{
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px;
@@ -3689,20 +3871,77 @@ select option { background: #0c1c20; color: var(--text); }
   box-shadow: 0 6px 16px rgba(34,211,238,0.22);
 }
 
-/* Timeline Section & Cards */
+/* Timeline Section & Scientific Rail */
+@keyframes khFadeUp{
+  from{ opacity:0; transform: translateY(6px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+#tabpane-kehoach .kh-day-summary{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; margin-bottom: 10px; border-radius: 16px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+#tabpane-kehoach .kh-day-summary-meta{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-size: 0.74rem; font-weight: 800; color: #f8fafc;
+}
+#tabpane-kehoach .kh-sum-chip{
+  font-size: 0.66rem; font-weight: 750; padding: 3px 8px; border-radius: 999px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: #cbd5e1;
+}
 #tabpane-kehoach .kh-session-hdr{
   display: flex; align-items: center; justify-content: space-between;
-  margin: 14px 4px 8px; padding-left: 10px;
+  margin: 14px 4px 10px; padding-left: 10px;
   border-left: 3px solid var(--teal);
   font-size: 0.78rem; font-weight: 850; color: #e0f2fe; letter-spacing: 0.02em;
 }
 #tabpane-kehoach .kh-session-hdr.pm{ border-left-color: var(--amber); color: #fef08a; }
+#tabpane-kehoach .kh-rail{
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  padding-left: 22px;
+  animation: khFadeUp 0.24s ease-out;
+}
+#tabpane-kehoach .kh-rail::before{
+  content:''; position:absolute; left: 7px; top: 10px; bottom: 10px; width: 2px;
+  background: linear-gradient(180deg, rgba(34,211,238,0.45), rgba(96,165,250,0.32), rgba(192,132,252,0.30));
+  border-radius: 2px;
+}
+#tabpane-kehoach .kh-rail-entry{ position: relative; }
+#tabpane-kehoach .kh-rail-node{
+  position: absolute; left: -21px; top: 18px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #0f172a; border: 2px solid rgba(148,163,184,0.55);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.52rem; font-weight: 900; color: #064e3b; z-index: 2;
+}
+#tabpane-kehoach .kh-rail-entry.is-past .kh-rail-node{
+  background: #34d399; border-color: #6ee7b7; box-shadow: 0 0 8px rgba(52,211,153,0.45);
+}
+#tabpane-kehoach .kh-rail-entry.is-now .kh-rail-node{
+  width: 16px; height: 16px; left: -22px;
+  background: var(--teal2); border: 3px solid #082f49;
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.45), 0 0 16px rgba(34,211,238,0.85);
+  animation: khTabPulse 1.5s ease-in-out infinite;
+}
+#tabpane-kehoach .kh-rail-entry.is-next .kh-rail-node{
+  background: #fbbf24; border-color: #fef08a;
+  box-shadow: 0 0 12px rgba(251,191,36,0.55);
+}
+#tabpane-kehoach .kh-now-beam{
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 12px; border-radius: 12px;
+  background: linear-gradient(90deg, rgba(251,191,36,0.22), rgba(251,146,60,0.14));
+  border: 1px solid rgba(251,191,36,0.65);
+  color: #fef08a; font-size: 0.72rem; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(251,191,36,0.20);
+}
 #tabpane-kehoach .kh-timeline{
   display: flex; flex-direction: column; gap: 9px;
 }
 #tabpane-kehoach .kh-item{
   position: relative;
-  display: grid; grid-template-columns: 92px 1fr; gap: 12px;
+  display: grid; grid-template-columns: 98px 1fr; gap: 12px;
   padding: 13px 14px;
   border-radius: 18px;
   background: linear-gradient(155deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.03) 100%);
@@ -3713,22 +3952,27 @@ select option { background: #0c1c20; color: var(--text); }
   transition: transform 0.24s cubic-bezier(0.16,1,0.3,1), border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
 }
 @media (max-width: 480px){
-  #tabpane-kehoach .kh-item{ grid-template-columns: 76px 1fr; gap: 10px; padding: 11px 12px; }
+  #tabpane-kehoach .kh-item{ grid-template-columns: 78px 1fr; gap: 10px; padding: 11px 12px; }
 }
 #tabpane-kehoach .kh-item:hover{
   transform: translateY(-3px);
   border-color: rgba(103,232,249,0.42);
   box-shadow: 0 12px 26px -6px rgba(0,0,0,0.45);
 }
-#tabpane-kehoach .kh-item.is-past{ opacity: 0.72; }
+#tabpane-kehoach .kh-item.is-past{ opacity: 0.68; }
 #tabpane-kehoach .kh-item.is-past:hover{ opacity: 0.96; }
+#tabpane-kehoach .kh-item.is-compact{
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px; border-radius: 13px;
+}
 #tabpane-kehoach .kh-item.is-bom{
   background: linear-gradient(155deg, rgba(167,139,250,0.11) 0%, rgba(255,255,255,0.03) 100%);
   border-style: dashed; border-color: rgba(192,132,252,0.30);
 }
 #tabpane-kehoach .kh-item.is-next{
-  border-color: rgba(251,191,36,0.50);
-  box-shadow: 0 8px 22px -6px rgba(251,191,36,0.18);
+  border-color: rgba(251,191,36,0.55);
+  background: linear-gradient(155deg, rgba(251,191,36,0.10) 0%, rgba(255,255,255,0.035) 100%);
+  box-shadow: 0 8px 22px -6px rgba(251,191,36,0.20);
 }
 @keyframes khAuraPulse{
   0%, 100%{ box-shadow: 0 12px 32px rgba(34,211,238,0.24), 0 0 0 1px rgba(103,232,249,0.35), inset 0 1px 0 rgba(255,255,255,0.35); }
@@ -3736,17 +3980,23 @@ select option { background: #0c1c20; color: var(--text); }
 }
 #tabpane-kehoach .kh-item.is-now{
   opacity: 1;
-  border: 1px solid rgba(103,232,249,0.78);
+  border: 1px solid rgba(103,232,249,0.82);
   background:
-    radial-gradient(circle at 8% 20%, rgba(34,211,238,0.22) 0%, transparent 55%),
-    radial-gradient(circle at 92% 85%, rgba(192,132,252,0.16) 0%, transparent 55%),
-    linear-gradient(145deg, rgba(16,34,58,0.92) 0%, rgba(22,32,56,0.86) 100%);
+    radial-gradient(circle at 8% 20%, rgba(34,211,238,0.24) 0%, transparent 55%),
+    radial-gradient(circle at 92% 85%, rgba(192,132,252,0.18) 0%, transparent 55%),
+    linear-gradient(145deg, rgba(14,32,58,0.94) 0%, rgba(20,30,54,0.88) 100%);
   animation: khAuraPulse 3s ease-in-out infinite;
 }
 #tabpane-kehoach .kh-item.is-now::before{
   content:''; position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:4px;
   background: linear-gradient(180deg, var(--teal), var(--sky), var(--violet), var(--pink));
   box-shadow: 0 0 14px rgba(34,211,238,0.75);
+}
+#tabpane-kehoach .kh-now-leftchip{
+  margin-left: auto; font-size: 0.68rem; font-weight: 850; color: #ecfeff;
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(34,211,238,0.22); border: 1px solid rgba(103,232,249,0.55);
+  font-variant-numeric: tabular-nums;
 }
 #tabpane-kehoach .kh-time-col{
   display: flex; flex-direction: column; justify-content: center;
@@ -3920,36 +4170,79 @@ select option { background: #0c1c20; color: var(--text); }
       </div>
     </div>
 
-    <div class="kh-hero-main">
-      <div class="kh-ring-wrap">
-        <svg class="kh-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="khRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#22d3ee"/>
-              <stop offset="55%" stop-color="#60a5fa"/>
-              <stop offset="100%" stop-color="#c084fc"/>
-            </linearGradient>
-            <linearGradient id="khRingBreakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fbbf24"/>
-              <stop offset="100%" stop-color="#fb923c"/>
-            </linearGradient>
-          </defs>
-          <circle class="kh-ring-bg" cx="50" cy="50" r="42"></circle>
-          <circle class="kh-ring-fg" id="khRingFg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
-        </svg>
-        <div class="kh-ring-center">
-          <div class="kh-ring-pct" id="khRingPct">0%</div>
-          <div class="kh-ring-left" id="khRingLeft">--:--</div>
+    <div class="kh-cockpit">
+      <div class="kh-cockpit-left">
+        <div class="kh-hero-main">
+          <div class="kh-ring-wrap">
+            <svg class="kh-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="khRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="55%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#c084fc"/>
+                </linearGradient>
+                <linearGradient id="khRingBreakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#fb923c"/>
+                </linearGradient>
+              </defs>
+              <circle class="kh-ring-ticks" cx="50" cy="50" r="42"></circle>
+              <circle class="kh-ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="kh-ring-fg" id="khRingFg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+              <g class="kh-ring-dot-grp" id="khRingDotGrp" style="transform:rotate(0deg)">
+                <circle class="kh-ring-dot" cx="92" cy="50" r="3.4"></circle>
+              </g>
+            </svg>
+            <div class="kh-ring-center">
+              <div class="kh-ring-cap" id="khRingCap">CÒN LẠI</div>
+              <div class="kh-ring-left" id="khRingLeft">--:--</div>
+              <div class="kh-ring-pct" id="khRingPct">0%</div>
+            </div>
+          </div>
+
+          <div id="khSpotBody">
+            <div class="kh-spot-badges" id="khSpotBadges"></div>
+            <div class="kh-spot-title" id="khSpotTitle">Đang đồng bộ kế hoạch dạy học…</div>
+            <div class="kh-spot-sub" id="khSpotSub"></div>
+            <div id="khSpotDcWrap"></div>
+          </div>
+        </div>
+
+        <div class="kh-phase-wrap" id="khPhaseBar" style="display:none">
+          <div class="kh-phase-head">
+            <span id="khPhaseActiveLabel">Nhịp độ tiết học (35 phút)</span>
+            <span id="khPhaseTimeMeta" style="font-variant-numeric:tabular-nums;color:var(--teal2)">—</span>
+          </div>
+          <div class="kh-phase-grid" id="khPhaseGrid">
+            <div class="kh-phase-seg"><div class="kh-phase-seg-fill"></div></div>
+            <div class="kh-phase-seg"><div class="kh-phase-seg-fill"></div></div>
+            <div class="kh-phase-seg"><div class="kh-phase-seg-fill"></div></div>
+            <div class="kh-phase-seg"><div class="kh-phase-seg-fill"></div></div>
+          </div>
+          <div class="kh-phase-labels" id="khPhaseLabels">
+            <span>1. Mở đầu 5p</span>
+            <span>2. Kiến thức 12p</span>
+            <span>3. Luyện tập 13p</span>
+            <span>4. Vận dụng 5p</span>
+          </div>
         </div>
       </div>
 
-      <div id="khSpotBody">
-        <div class="kh-spot-badges" id="khSpotBadges"></div>
-        <div class="kh-spot-title" id="khSpotTitle">Đang đồng bộ kế hoạch dạy học…</div>
-        <div class="kh-spot-sub" id="khSpotSub"></div>
-        <div id="khSpotDcWrap"></div>
-        <div class="kh-upnext" id="khUpNext" style="display:none"></div>
+      <div class="kh-queue-panel" id="khQueuePanel">
+        <div class="kh-queue-head">
+          <span class="kh-queue-title">🧭 CÁC TIẾT TIẾP THEO HÔM NAY</span>
+          <span class="kh-queue-count" id="khQueueCount">0 tiết</span>
+        </div>
+        <div class="kh-queue-list" id="khQueueList"></div>
       </div>
+    </div>
+
+    <div class="kh-ribbon-wrap">
+      <div class="kh-ribbon-lbl">
+        <span>📊 Nhịp điệu cả ngày (nhấn vào tiết để cuộn tới)</span>
+        <span id="khRibbonDay">—</span>
+      </div>
+      <div class="kh-ribbon" id="khDayRibbon"></div>
     </div>
 
     <div class="kh-hero-actions">
@@ -4013,8 +4306,8 @@ select option { background: #0c1c20; color: var(--text); }
         <button type="button" class="kh-seg-btn" data-view="table">📋 Bảng tuần (7 cột)</button>
       </div>
       <div class="kh-seg" id="khScopeSeg">
-        <button type="button" class="kh-seg-btn active" data-scope="gvcn">👩‍🏫 20 tiết GVCN</button>
-        <button type="button" class="kh-seg-btn" data-scope="all">📚 Đầy đủ 32 tiết TKB</button>
+        <button type="button" class="kh-seg-btn" data-scope="gvcn">👩‍🏫 20 tiết GVCN</button>
+        <button type="button" class="kh-seg-btn active" data-scope="all">📚 Đầy đủ 32 tiết TKB</button>
       </div>
     </div>
 
@@ -7278,7 +7571,7 @@ if(typeof DATA !== 'undefined' && Array.isArray(DATA)) return DATA;
 (function(){
   var startX=0, startY=0, tracking=false, ignore=false;
   var THRESH=56;
-  var SCROLL_SEL = '.tkb-wrap, .matrix-wrap, .mx-excel-wrap, .bday-scroll, .quick-tabs, .view-tabs, .class-chips, .filters, .kpi-scroll, .teacher-grid, .slot-list, .homeroom-grid, .kh-table-wrap, .kh-week-strip, .kh-day-pills, .kh-filter-pills, [data-hscroll], .overflow-x';
+  var SCROLL_SEL = '.tkb-wrap, .matrix-wrap, .mx-excel-wrap, .bday-scroll, .quick-tabs, .view-tabs, .class-chips, .filters, .kpi-scroll, .teacher-grid, .slot-list, .homeroom-grid, .kh-table-wrap, .kh-week-strip, .kh-day-pills, .kh-ribbon, .kh-filter-pills, [data-hscroll], .overflow-x';
 
   function canScrollH(el){
     if(!el || el===document.body || el===document.documentElement) return false;
@@ -7308,7 +7601,8 @@ if(typeof DATA !== 'undefined' && Array.isArray(DATA)) return DATA;
            el.classList.contains('class-chips') ||
            el.classList.contains('kh-table-wrap') ||
            el.classList.contains('kh-week-strip') ||
-           el.classList.contains('kh-day-pills')) return true;
+           el.classList.contains('kh-day-pills') ||
+           el.classList.contains('kh-ribbon')) return true;
       }
       if(el.tagName === 'TABLE' || el.tagName === 'TBODY' || el.tagName === 'THEAD'){
         // climb to scroll parent
@@ -7484,9 +7778,10 @@ const khState = {
   week: khInitLiveWeek,
   dayIdx: (khInitJsDay>=1 && khInitJsDay<=5) ? khInitJsDay-1 : 0,
   view: 'timeline', // 'timeline' | 'table'
-  scope: 'gvcn',    // 'gvcn' | 'all'
+  scope: 'all',     // 'gvcn' | 'all'
   subj: 'all',
   onlyAdj: false,
+  compactPast: false,
   search: '',
   searchAll: false,
   sim: { enabled:false, dayIdx: (khInitJsDay>=1 && khInitJsDay<=5)?khInitJsDay-1:0, min: 560 },
@@ -7495,11 +7790,28 @@ const khState = {
   lastBannerSig: ''
 };
 
+const KH_PHASES = [
+  { name:'1. Mở đầu', start:0, end:300 },
+  { name:'2. Hình thành KT', start:300, end:1020 },
+  { name:'3. Luyện tập', start:1020, end:1800 },
+  { name:'4. Vận dụng', start:1800, end:2100 }
+];
+function khGetPhaseInfo(elapsedSec){
+  const e = Math.max(0, Math.min(2100, elapsedSec));
+  let activeIdx = 0;
+  const segPcts = KH_PHASES.map((ph, i)=>{
+    if(e >= ph.end){ activeIdx = Math.min(3, i+1); return 100; }
+    if(e > ph.start){ activeIdx = i; return Math.round(((e - ph.start) / (ph.end - ph.start)) * 100); }
+    return 0;
+  });
+  return { activeIdx, activeName: KH_PHASES[activeIdx].name, elapsedMin: Math.floor(e/60), segPcts };
+}
+
 const khEl = id => document.getElementById(id);
 
 function khEvalSlot(now){
   if(now.dayIdx < 0 || now.dayIdx > 4){
-    return { kind:'weekend', slot:null, nextSlot:null, pct:0, leftSec:0 };
+    return { kind:'weekend', slot:null, nextSlot:null, pct:0, leftSec:0, elapsedSec:0, durSec:0 };
   }
   const isFri = now.dayIdx === 4;
   const slots = KH_SLOTS.filter(sl => !(isFri && sl.pm));
@@ -7519,17 +7831,17 @@ function khEvalSlot(now){
     const elapsed = now.sec - cur.s * 60;
     const leftSec = Math.max(0, cur.e*60 - now.sec);
     const pct = Math.min(100, Math.max(0, Math.round((elapsed / dur) * 100)));
-    return { kind:cur.kind, slot:cur, nextSlot:next, pct, leftSec };
+    return { kind:cur.kind, slot:cur, nextSlot:next, pct, leftSec, elapsedSec:elapsed, durSec:dur };
   }
   const firstStart = slots[0].s * 60;
   const lastEnd = slots[slots.length-1].e * 60;
   if(now.sec < firstStart){
-    return { kind:'before', slot:null, nextSlot:slots[1], pct:0, leftSec:firstStart - now.sec };
+    return { kind:'before', slot:null, nextSlot:slots[1], pct:0, leftSec:firstStart - now.sec, elapsedSec:0, durSec:0 };
   }
   if(now.sec >= lastEnd){
-    return { kind:'after', slot:null, nextSlot:null, pct:100, leftSec:0 };
+    return { kind:'after', slot:null, nextSlot:null, pct:100, leftSec:0, elapsedSec:0, durSec:0 };
   }
-  return { kind:'off', slot:null, nextSlot:null, pct:0, leftSec:0 };
+  return { kind:'off', slot:null, nextSlot:null, pct:0, leftSec:0, elapsedSec:0, durSec:0 };
 }
 
 function khFmtCountdown(sec){
@@ -7539,6 +7851,110 @@ function khFmtCountdown(sec){
   const r = s % 60;
   if(h > 0) return `${h}g ${khPad(m)}p`;
   return `${khPad(m)}:${khPad(r)}`;
+}
+
+function khRenderQueuePanel(liveWk, allLiveLessons, now, evalR){
+  const listEl = khEl('khQueueList');
+  const cntEl = khEl('khQueueCount');
+  if(!listEl || !cntEl) return;
+
+  const isWeekday = now.dayIdx >= 0 && now.dayIdx <= 4;
+  const dayLessons = isWeekday ? allLiveLessons.filter(l=>l.d===now.dayIdx) : [];
+  const upcoming = dayLessons.filter(l=>{
+    const sl = KH_SLOTS.find(s=>s.p===l.p);
+    return sl && (sl.s * 60 > now.sec);
+  });
+
+  if(upcoming.length){
+    cntEl.textContent = `Còn ${upcoming.length} tiết`;
+    let html = '';
+    let lastSession = '';
+    upcoming.forEach((l, idx)=>{
+      const sess = l.p <= 4 ? 'am' : 'pm';
+      if(sess !== lastSession){
+        lastSession = sess;
+        html += `<div class="kh-qdiv">${sess==='am' ? '☀️ Buổi sáng' : '🌤️ Buổi chiều'}</div>`;
+      }
+      const sl = KH_SLOTS.find(s=>s.p===l.p);
+      const waitSec = sl ? Math.max(0, sl.s*60 - now.sec) : 0;
+      const hasDc = l.dc && l.dc.length;
+      html += `<div class="kh-qrow ${idx===0?'is-next-up':''}" data-queue-lesson="${liveWk.w}|${l.d}|${l.p}">
+        <div class="kh-qslot"><strong>T${l.p}</strong><span>${sl?sl.time.split(' – ')[0]:''}</span></div>
+        <div class="kh-qinfo">
+          <div class="kh-qmeta">
+            <span class="kh-qsub ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
+            ${hasDc ? '<span style="font-size:.58rem;color:#fda4af;font-weight:800">✨ Tích hợp</span>' : ''}
+            <span style="font-size:.58rem;color:var(--muted)">${l.isGvcn?'GVCN':khEsc(l.gv)}</span>
+          </div>
+          <div class="kh-qbai" title="${khEsc(l.bai)}">${khEsc(l.bai)}</div>
+        </div>
+        <div class="kh-qwait">${idx===0 ? `<span data-next-wait="${sl?sl.s*60:0}">Sau ${khFmtCountdown(waitSec)}</span>` : `<span style="color:#94a3b8">${sl?sl.time.split(' – ')[0]:''}</span>`}</div>
+      </div>`;
+    });
+    listEl.innerHTML = html;
+    return;
+  }
+
+  // After school or weekend: preview next school day
+  let nextDayIdx = isWeekday ? (now.dayIdx < 4 ? now.dayIdx + 1 : 0) : 0;
+  let previewWk = liveWk;
+  if(isWeekday && now.dayIdx === 4){
+    const nxt = KEHOACH_WEEKS.find(w=>w.w === liveWk.w + 1);
+    if(nxt) previewWk = nxt;
+  }
+  const previewAll = khMergeWeekLessons(previewWk, 'all');
+  const nextDayLessons = previewAll.filter(l=>l.d===nextDayIdx);
+  cntEl.textContent = 'Đã xong hôm nay';
+  let pHtml = `<div class="kh-qdiv">🌅 Dự kiến ${KH_DAY_NAMES[nextDayIdx]} (Tuần ${previewWk?previewWk.w:'—'})</div>`;
+  pHtml += nextDayLessons.slice(0, 5).map(l=>{
+    const sl = KH_SLOTS.find(s=>s.p===l.p);
+    return `<div class="kh-qrow" data-queue-lesson="${previewWk.w}|${l.d}|${l.p}">
+      <div class="kh-qslot"><strong>T${l.p}</strong><span>${sl?sl.time.split(' – ')[0]:''}</span></div>
+      <div class="kh-qinfo">
+        <div class="kh-qmeta"><span class="kh-qsub ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span></div>
+        <div class="kh-qbai">${khEsc(l.bai)}</div>
+      </div>
+      <div class="kh-qwait" style="color:#94a3b8">${l.isGvcn?'GVCN':khEsc(l.gv)}</div>
+    </div>`;
+  }).join('');
+  listEl.innerHTML = pHtml || `<div style="font-size:.74rem;color:var(--muted);padding:12px;text-align:center">Không còn tiết học tiếp theo.</div>`;
+}
+
+function khRenderDayRibbon(allLiveLessons, now, evalR){
+  const rib = khEl('khDayRibbon');
+  const lbl = khEl('khRibbonDay');
+  if(!rib) return;
+  const targetDay = (now.dayIdx >= 0 && now.dayIdx <= 4) ? now.dayIdx : khState.dayIdx;
+  const isLiveToday = (now.dayIdx === targetDay);
+  const isFri = targetDay === 4;
+  const dayLessons = allLiveLessons.filter(l=>l.d===targetDay);
+  if(lbl) lbl.textContent = `${KH_DAY_NAMES[targetDay]}${dayLessons[0]?.date ? ' · ' + khFmtDateVN(dayLessons[0].date) : ''}`;
+
+  const ribbonSlots = KH_SLOTS.filter(sl => (sl.kind==='period' || sl.id==='b_am' || sl.id==='b_pm' || sl.id==='lunch') && !(isFri && sl.pm));
+  rib.innerHTML = ribbonSlots.map(sl=>{
+    if(sl.kind !== 'period'){
+      const isNowB = isLiveToday && evalR.slot && evalR.slot.id === sl.id;
+      const isPastB = isLiveToday && now.sec >= sl.e*60;
+      return `<button type="button" class="kh-rseg is-break-seg ${isNowB?'is-now':(isPastB?'is-past':'')}" data-ribbon-scroll="slot-${sl.id}">
+        ${isNowB ? `<div class="kh-rseg-fill" data-ribbon-fill style="width:${evalR.pct}%"></div>` : ''}
+        <div class="kh-rseg-top"><span>${sl.icon||'☕'}</span></div>
+        <div class="kh-rseg-sub">${sl.id==='lunch'?'Trưa':'Ra chơi'}</div>
+      </button>`;
+    }
+    const l = dayLessons.find(x=>x.p===sl.p);
+    const isNow = isLiveToday && evalR.kind==='period' && evalR.slot && evalR.slot.p===sl.p;
+    const isPast = isLiveToday && now.sec >= sl.e*60;
+    const isNext = isLiveToday && evalR.nextSlot && evalR.nextSlot.p===sl.p;
+    const c = ['kh-rseg'];
+    if(isNow) c.push('is-now');
+    else if(isNext) c.push('is-next');
+    else if(isPast) c.push('is-past');
+    return `<button type="button" class="${c.join(' ')}" data-ribbon-scroll="p-${sl.p}">
+      ${isNow ? `<div class="kh-rseg-fill" data-ribbon-fill style="width:${evalR.pct}%"></div>` : ''}
+      <div class="kh-rseg-top"><span>T${sl.p}</span><span>${isPast?'✓':(isNow?'●':'')}</span></div>
+      <div class="kh-rseg-sub">${l ? khEsc(l.mon) : 'Trống'}</div>
+    </button>`;
+  }).join('');
 }
 
 function khUpdateLiveBanner(){
@@ -7563,21 +7979,26 @@ function khUpdateLiveBanner(){
   const stTxt = khEl('khStatusText');
   const hero = khEl('khLiveHero');
   const ringFg = khEl('khRingFg');
+  const ringDotGrp = khEl('khRingDotGrp');
+  const ringCap = khEl('khRingCap');
   const ringPct = khEl('khRingPct');
   const ringLeft = khEl('khRingLeft');
   const spotBadges = khEl('khSpotBadges');
   const spotTitle = khEl('khSpotTitle');
   const spotSub = khEl('khSpotSub');
   const spotDcWrap = khEl('khSpotDcWrap');
-  const upNext = khEl('khUpNext');
+  const phaseBar = khEl('khPhaseBar');
 
   const circ = 263.89;
-  const setRing = (pct, leftStr, isBreak) => {
-    const off = circ - (circ * Math.min(100, Math.max(0, pct)) / 100);
+  const setRing = (pct, capTxt, leftStr, subTxt, isBreak) => {
+    const clamped = Math.min(100, Math.max(0, pct));
+    const off = circ - (circ * clamped / 100);
     ringFg.style.strokeDashoffset = off.toFixed(2);
     ringFg.classList.toggle('is-break', !!isBreak);
-    ringPct.textContent = `${pct}%`;
+    if(ringDotGrp) ringDotGrp.style.transform = `rotate(${(clamped * 3.6).toFixed(1)}deg)`;
+    if(ringCap) ringCap.textContent = capTxt;
     ringLeft.textContent = leftStr;
+    ringPct.textContent = subTxt;
   };
 
   let sigPeriod = 'none';
@@ -7586,11 +8007,39 @@ function khUpdateLiveBanner(){
   else sigPeriod = evalR.kind;
 
   if(evalR.kind === 'period' && evalR.slot){
-    setRing(evalR.pct, `Còn ${khFmtCountdown(evalR.leftSec)}`, false);
+    const elMin = Math.floor(evalR.elapsedSec / 60);
+    setRing(evalR.pct, 'CÒN LẠI', khFmtCountdown(evalR.leftSec), `${evalR.pct}% · ${elMin}/35p`, false);
+    if(phaseBar){
+      phaseBar.style.display = 'block';
+      const ph = khGetPhaseInfo(evalR.elapsedSec);
+      khEl('khPhaseActiveLabel').textContent = `Nhịp độ: ${ph.activeName}`;
+      khEl('khPhaseTimeMeta').textContent = `${ph.elapsedMin} / 35 phút`;
+      const segs = khEl('khPhaseGrid').querySelectorAll('.kh-phase-seg');
+      const lbls = khEl('khPhaseLabels').querySelectorAll('span');
+      segs.forEach((seg, i)=>{
+        seg.classList.toggle('is-active', i === ph.activeIdx);
+        const fill = seg.querySelector('.kh-phase-seg-fill');
+        if(fill) fill.style.width = `${ph.segPcts[i]}%`;
+      });
+      lbls.forEach((lb, i)=>{
+        lb.classList.toggle('is-active', i === ph.activeIdx);
+        lb.classList.toggle('is-done', ph.segPcts[i] >= 100);
+      });
+    }
   } else if(evalR.kind === 'break' || evalR.kind === 'gap' || evalR.kind === 'lunch'){
-    setRing(evalR.pct, `Còn ${khFmtCountdown(evalR.leftSec)}`, true);
+    const totM = Math.round(evalR.durSec / 60);
+    const elM = Math.floor(evalR.elapsedSec / 60);
+    setRing(evalR.pct, 'CÒN LẠI', khFmtCountdown(evalR.leftSec), `${evalR.pct}% · ${elM}/${totM}p`, true);
+    if(phaseBar) phaseBar.style.display = 'none';
   } else {
-    setRing(evalR.kind==='after'?100:0, evalR.kind==='before'?`Còn ${khFmtCountdown(evalR.leftSec)}`:'Nghỉ', false);
+    if(evalR.kind === 'before'){
+      setRing(0, 'BẮT ĐẦU SAU', khFmtCountdown(evalR.leftSec), '07:15 Truy bài', false);
+    } else if(evalR.kind === 'after'){
+      setRing(100, 'HOÀN TẤT', '100%', 'Đã xong lịch ngày', false);
+    } else {
+      setRing(0, 'TRẠNG THÁI', 'Nghỉ', 'Cuối tuần', false);
+    }
+    if(phaseBar) phaseBar.style.display = 'none';
   }
 
   const bannerSig = `${sigPeriod}|${now.liveWeek}|${now.min}|${now.isSim?1:0}`;
@@ -7601,11 +8050,11 @@ function khUpdateLiveBanner(){
       hero.classList.remove('state-break');
       if(lesson){
         pill.className = 'kh-status-pill';
-        stTxt.textContent = lesson.isGvcn ? 'ĐANG GIẢNG DẠY (GVCN)' : `ĐANG TIẾT BỘ MÔN (${lesson.gv})`;
+        stTxt.textContent = lesson.isGvcn ? `ĐANG GIẢNG DẠY · TIẾT ${lesson.p}` : `TIẾT BỘ MÔN · TIẾT ${lesson.p} (${lesson.gv})`;
         spotBadges.innerHTML = `
           <span class="kh-sub-badge ${khClsBadge(lesson.cls)}">${khEsc(lesson.mon)}</span>
           <span class="kh-time-badge">Tiết ${lesson.p} · ${evalR.slot.time}</span>
-          ${lesson.pl2a ? `<span class="kh-pl-badge">Tiết PL2a: ${khEsc(lesson.pl2a)}</span>` : ''}
+          ${lesson.pl2a ? `<span class="kh-pl-badge">PL2a: ${khEsc(lesson.pl2a)}</span>` : ''}
         `;
         spotTitle.textContent = lesson.bai;
         spotSub.textContent = lesson.isGvcn
@@ -7641,38 +8090,30 @@ function khUpdateLiveBanner(){
         : evalR.kind==='before'
           ? 'Sắp bắt đầu buổi học sáng (07:15 Truy bài · 07:30 Tiết 1)'
           : 'Đã hoàn thành lịch học trong ngày';
-      spotSub.textContent = 'Thầy có thể xem trước kế hoạch từng ngày, lọc bài tích hợp hoặc dùng “Mô phỏng giờ” để kiểm tra tiến độ từng tiết.';
+      spotSub.textContent = 'Xem danh sách các tiết dự kiến ở cột bên cạnh hoặc dùng “Mô phỏng giờ” để kiểm tra từng tiết.';
       spotDcWrap.innerHTML = '';
     }
-
-    let nextLesson = null;
-    if(evalR.nextSlot && evalR.nextSlot.kind === 'period'){
-      nextLesson = dayLessons.find(l=>l.p===evalR.nextSlot.p);
-    } else if(evalR.slot && (evalR.slot.kind==='break' || evalR.slot.kind==='gap' || evalR.slot.kind==='lunch')){
-      const nextP = KH_SLOTS.find(sl => sl.kind==='period' && sl.s >= evalR.slot.e && !(now.dayIdx===4 && sl.pm));
-      if(nextP) nextLesson = dayLessons.find(l=>l.p===nextP.p);
-    } else if(evalR.kind==='before'){
-      nextLesson = dayLessons.find(l=>l.p===1);
-    }
-    if(nextLesson){
-      const nSlot = KH_SLOTS.find(s=>s.p===nextLesson.p);
-      const waitSec = nSlot ? Math.max(0, nSlot.s*60 - now.sec) : 0;
-      upNext.style.display = 'flex';
-      upNext.innerHTML = `
-        <span>⏭ <strong>Tiếp theo (Tiết ${nextLesson.p} · ${KH_PTIME[nextLesson.p]}):</strong> ${khEsc(nextLesson.mon)} — ${khEsc(nextLesson.bai)}</span>
-        <span style="color:#fde68a;font-weight:800;font-variant-numeric:tabular-nums">${waitSec>0 ? 'Sau ' + khFmtCountdown(waitSec) : ''}</span>
-      `;
-    } else {
-      upNext.style.display = 'none';
-    }
+    khRenderQueuePanel(liveWk, allLiveLessons, now, evalR);
+    khRenderDayRibbon(allLiveLessons, now, evalR);
   }
 
-  // Update inline live progress bars without full DOM rebuild
+  // Update live progress bars & countdowns smoothly every 1s without DOM rebuild
   document.querySelectorAll('#tabpane-kehoach .kh-inline-fill[data-live-fill]').forEach(el=>{
+    el.style.width = `${evalR.pct}%`;
+  });
+  document.querySelectorAll('#tabpane-kehoach [data-ribbon-fill]').forEach(el=>{
     el.style.width = `${evalR.pct}%`;
   });
   document.querySelectorAll('#tabpane-kehoach [data-live-left]').forEach(el=>{
     el.textContent = `${evalR.pct}% · Còn ${khFmtCountdown(evalR.leftSec)}`;
+  });
+  document.querySelectorAll('#tabpane-kehoach [data-live-chip]').forEach(el=>{
+    el.textContent = `⏱ Còn ${khFmtCountdown(evalR.leftSec)} · ${evalR.pct}%`;
+  });
+  document.querySelectorAll('#tabpane-kehoach [data-next-wait]').forEach(el=>{
+    const targetSec = Number(el.getAttribute('data-next-wait') || 0);
+    const diff = Math.max(0, targetSec - now.sec);
+    el.textContent = `Sau ${khFmtCountdown(diff)}`;
   });
 
   // Re-render list/table only when period state or minute crosses boundary
@@ -7812,6 +8253,21 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
   const sl = KH_SLOTS.find(s=>s.p===l.p);
   const nKey = `w${wkNum}-d${l.d}-p${l.p}`;
   const hasNote = !!notes[nKey];
+
+  if(st === 'past' && khState.compactPast){
+    return `<div class="kh-rail-entry is-past" data-scroll-id="p-${l.p}">
+      <span class="kh-rail-node">✓</span>
+      <div class="kh-item is-past is-compact" data-open-lesson="${wkNum}|${l.d}|${l.p}">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span class="kh-p-num" style="white-space:nowrap">Tiết ${l.p}</span>
+          <span class="kh-sub-badge ${khClsBadge(l.cls)}" style="padding:2px 7px;font-size:.64rem">${khEsc(l.mon)}</span>
+          <span style="font-size:.76rem;font-weight:650;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${khEsc(l.bai)}</span>
+        </div>
+        <span style="font-size:.64rem;color:#6ee7b7;font-weight:750;white-space:nowrap">✓ ${sl?sl.time:''}</span>
+      </div>
+    </div>`;
+  }
+
   const cls = ['kh-item'];
   if(st === 'past') cls.push('is-past');
   if(st === 'now') cls.push('is-now');
@@ -7819,9 +8275,17 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
   if(!l.isGvcn) cls.push('is-bom');
 
   let stateTag = '';
-  if(st === 'now') stateTag = `<span class="kh-state-tag now">● ĐANG DẠY</span>`;
-  else if(st === 'next') stateTag = `<span class="kh-state-tag next">⏭ KẾ TIẾP</span>`;
-  else if(st === 'past') stateTag = `<span class="kh-state-tag past">✓ Đã xong</span>`;
+  let rightChip = '';
+  if(st === 'now'){
+    stateTag = `<span class="kh-state-tag now">● ĐANG DẠY</span>`;
+    rightChip = `<span class="kh-now-leftchip" data-live-chip>⏱ Còn ${khFmtCountdown(evalR.leftSec)} · ${evalR.pct}%</span>`;
+  } else if(st === 'next'){
+    const waitSec = sl ? Math.max(0, sl.s*60 - now.sec) : 0;
+    stateTag = `<span class="kh-state-tag next">⏭ KẾ TIẾP</span>`;
+    rightChip = `<span class="kh-now-leftchip" style="background:rgba(251,191,36,0.18);border-color:rgba(251,191,36,0.5);color:#fde68a" data-next-wait="${sl?sl.s*60:0}">Sau ${khFmtCountdown(waitSec)}</span>`;
+  } else if(st === 'past'){
+    stateTag = `<span class="kh-state-tag past">✓ Đã xong</span>`;
+  }
 
   const anchorAttr = st === 'now' ? 'id="khActiveAnchor"' : '';
   const dcHtml = (l.dc && l.dc.length)
@@ -7830,30 +8294,39 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
   const gcHtml = l.gc
     ? `<div style="margin-top:5px;font-size:.68rem;color:#94a3b8">📌 ${khEsc(l.gc)}</div>`
     : '';
-  const progHtml = st === 'now'
-    ? `<div class="kh-inline-prog">
-         <div class="kh-inline-prog-meta"><span>Tiến độ tiết học</span><span data-live-left>${evalR.pct}% · Còn ${khFmtCountdown(evalR.leftSec)}</span></div>
-         <div class="kh-inline-track"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>
-       </div>`
-    : '';
+  let progHtml = '';
+  if(st === 'now'){
+    const ph = khGetPhaseInfo(evalR.elapsedSec);
+    progHtml = `<div class="kh-inline-prog">
+      <div class="kh-inline-prog-meta"><span>⚡ ${ph.activeName}</span><span data-live-left>${evalR.pct}% · Còn ${khFmtCountdown(evalR.leftSec)}</span></div>
+      <div class="kh-inline-track"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>
+    </div>`;
+  }
 
-  return `<div class="${cls.join(' ')}" ${anchorAttr} data-open-lesson="${wkNum}|${l.d}|${l.p}">
-    <div class="kh-time-col">
-      <div class="kh-p-num">Tiết ${l.p}</div>
-      <div class="kh-p-clock">${sl ? sl.time : (KH_PTIME[l.p]||'')}</div>
-      ${stateTag}
-    </div>
-    <div>
-      <div class="kh-body-top">
-        <span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
-        ${l.pl2a ? `<span class="kh-pl-badge">${l.isGvcn ? 'PL2a: '+khEsc(l.pl2a) : 'TKB cố định'}</span>` : ''}
-        <span class="kh-time-badge">${l.isGvcn ? 'GVCN' : khEsc(l.gv)}</span>
-        ${hasNote ? `<span class="kh-time-badge" style="color:#6ee7b7;border-color:rgba(52,211,153,.4)">📝 Có ghi chú</span>` : ''}
+  const railCls = ['kh-rail-entry'];
+  if(st === 'past' || st === 'now' || st === 'next') railCls.push('is-' + st);
+
+  return `<div class="${railCls.join(' ')}" data-scroll-id="p-${l.p}">
+    <span class="kh-rail-node">${st==='past'?'✓':''}</span>
+    <div class="${cls.join(' ')}" ${anchorAttr} data-open-lesson="${wkNum}|${l.d}|${l.p}">
+      <div class="kh-time-col">
+        <div class="kh-p-num">Tiết ${l.p}</div>
+        <div class="kh-p-clock">${sl ? sl.time : (KH_PTIME[l.p]||'')}</div>
+        ${stateTag}
       </div>
-      <div class="kh-lesson-title">${khEsc(l.bai)}</div>
-      ${dcHtml}
-      ${gcHtml}
-      ${progHtml}
+      <div>
+        <div class="kh-body-top">
+          <span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
+          ${l.pl2a ? `<span class="kh-pl-badge">${l.isGvcn ? 'PL2a: '+khEsc(l.pl2a) : 'TKB cố định'}</span>` : ''}
+          <span class="kh-time-badge">${l.isGvcn ? 'GVCN' : khEsc(l.gv)}</span>
+          ${hasNote ? `<span class="kh-time-badge" style="color:#6ee7b7;border-color:rgba(52,211,153,.4)">📝 Ghi chú</span>` : ''}
+          ${rightChip}
+        </div>
+        <div class="kh-lesson-title">${khEsc(l.bai)}</div>
+        ${dcHtml}
+        ${gcHtml}
+        ${progHtml}
+      </div>
     </div>
   </div>`;
 }
@@ -7927,27 +8400,57 @@ function khRenderContent(){
     return;
   }
 
-  // Timeline view for selected day
+  // Timeline view for selected day (Scientific Rail)
+  const dayAll = allLessons.filter(l=>l.d===khState.dayIdx);
   const dayFiltered = filtered.filter(l=>l.d===khState.dayIdx);
   const isToday = (wk.w === now.liveWeek && khState.dayIdx === now.dayIdx);
   const isFri = khState.dayIdx === 4;
   const hasFilter = (khState.subj !== 'all' || khState.onlyAdj || khState.search.trim() !== '');
+  const dGvcnCnt = dayAll.filter(x=>x.isGvcn).length;
+  const dBomCnt = dayAll.length - dGvcnCnt;
+  const dAdjCnt = dayAll.filter(x=>x.dc && x.dc.length).length;
 
   const buildBreakHtml = (sl) => {
     const isNowBreak = isToday && evalR.slot && evalR.slot.id === sl.id;
+    const isPastBreak = isToday && now.sec >= sl.e*60;
     const anchor = isNowBreak ? 'id="khActiveAnchor"' : '';
-    return `<div class="kh-break-slot ${isNowBreak?'is-break-now':''}" ${anchor}>
-      <span>${sl.icon||'☕'} <strong>${sl.label}</strong> · ${sl.time}</span>
-      <span style="font-variant-numeric:tabular-nums">${isNowBreak ? '● Đang diễn ra · Còn <span data-live-left>'+khFmtCountdown(evalR.leftSec)+'</span>' : ''}</span>
+    const rCls = ['kh-rail-entry'];
+    if(isNowBreak) rCls.push('is-now');
+    else if(isPastBreak) rCls.push('is-past');
+    return `<div class="${rCls.join(' ')}" data-scroll-id="slot-${sl.id}">
+      <span class="kh-rail-node">${isPastBreak?'✓':''}</span>
+      <div class="kh-break-slot ${isNowBreak?'is-break-now':''}" ${anchor}>
+        <span>${sl.icon||'☕'} <strong>${sl.label}</strong> · ${sl.time}</span>
+        <span style="font-variant-numeric:tabular-nums">${isNowBreak ? '● Đang diễn ra · Còn <span data-live-left>'+khFmtCountdown(evalR.leftSec)+'</span>' : ''}</span>
+      </div>
+    </div>`;
+  };
+  const buildGapBeam = (gapId) => {
+    if(!isToday || !evalR.slot || evalR.slot.id !== gapId) return '';
+    return `<div class="kh-rail-entry is-now" id="khActiveAnchor">
+      <span class="kh-rail-node"></span>
+      <div class="kh-now-beam">
+        <span>⚡ Chuyển tiết (${evalR.slot.time}) — Chuẩn bị vào tiết kế tiếp</span>
+        <span data-live-left style="font-variant-numeric:tabular-nums">Còn ${khFmtCountdown(evalR.leftSec)}</span>
+      </div>
     </div>`;
   };
 
-  let html = '';
+  let html = `<div class="kh-day-summary">
+    <div class="kh-day-summary-meta">
+      <span>📅 ${KH_DAY_NAMES[khState.dayIdx]} (${khFmtDateVN(dayAll[0]?.date || '')})</span>
+      <span class="kh-sum-chip">${dGvcnCnt} tiết GVCN</span>
+      ${dBomCnt ? `<span class="kh-sum-chip" style="color:#ddd6fe">${dBomCnt} tiết Bộ môn</span>` : ''}
+      ${dAdjCnt ? `<span class="kh-sum-chip" style="color:#fda4af">${dAdjCnt} Tích hợp</span>` : ''}
+    </div>
+    <button type="button" class="kh-btn ${khState.compactPast?'warn':''}" id="khBtnCompactPast">${khState.compactPast ? '👁 Hiện đầy đủ tiết đã dạy' : '👁 Thu gọn tiết đã dạy'}</button>
+  </div>`;
+
   const amLessons = dayFiltered.filter(l=>l.p <= 4);
   const pmLessons = dayFiltered.filter(l=>l.p >= 5);
 
-  html += `<div class="kh-session-hdr"><span>☀️ BUỔI SÁNG · ${KH_DAY_NAMES[khState.dayIdx]} (${khFmtDateVN(allLessons.find(x=>x.d===khState.dayIdx)?.date || '')})</span><span>07:15 – 10:20</span></div>`;
-  html += `<div class="kh-timeline">`;
+  html += `<div class="kh-session-hdr"><span>☀️ BUỔI SÁNG · ${KH_DAY_NAMES[khState.dayIdx]}</span><span>07:15 – 10:20</span></div>`;
+  html += `<div class="kh-rail">`;
   if(!hasFilter) html += buildBreakHtml(KH_SLOTS[0]); // Truy bài sáng
   let insertedBreakAm = false;
   amLessons.forEach(l=>{
@@ -7955,6 +8458,8 @@ function khRenderContent(){
       html += buildBreakHtml(KH_SLOTS[4]); // Giải lao sáng
       insertedBreakAm = true;
     }
+    if(l.p === 2) html += buildGapBeam('g1');
+    if(l.p === 4) html += buildGapBeam('g2');
     html += khLessonCardHtml(wk.w, l, now, evalR, notes);
   });
   if(!hasFilter && !insertedBreakAm && amLessons.length) html += buildBreakHtml(KH_SLOTS[4]);
@@ -7963,16 +8468,17 @@ function khRenderContent(){
 
   if(!isFri){
     if(!hasFilter){
-      html += `<div style="margin-top:10px">${buildBreakHtml(KH_SLOTS[8])}</div>`; // Nghỉ trưa
+      html += `<div class="kh-rail" style="margin-top:10px">${buildBreakHtml(KH_SLOTS[8])}</div>`;
     }
     html += `<div class="kh-session-hdr pm"><span>🌤️ BUỔI CHIỀU · ${KH_DAY_NAMES[khState.dayIdx]}</span><span>14:00 – 16:10</span></div>`;
-    html += `<div class="kh-timeline">`;
+    html += `<div class="kh-rail">`;
     let insertedBreakPm = false;
     pmLessons.forEach(l=>{
       if(!hasFilter && !insertedBreakPm && l.p >= 7){
         html += buildBreakHtml(KH_SLOTS[12]); // Giải lao chiều
         insertedBreakPm = true;
       }
+      if(l.p === 6) html += buildGapBeam('g3');
       html += khLessonCardHtml(wk.w, l, now, evalR, notes);
     });
     if(!pmLessons.length) html += `<div class="kh-card" style="padding:16px;text-align:center;color:var(--muted);font-size:.76rem">Không có tiết buổi chiều khớp bộ lọc.</div>`;
@@ -7983,6 +8489,11 @@ function khRenderContent(){
   }
 
   cont.innerHTML = html;
+  const cmpBtn = khEl('khBtnCompactPast');
+  if(cmpBtn) cmpBtn.onclick = ()=>{
+    khState.compactPast = !khState.compactPast;
+    khRenderContent();
+  };
 }
 
 function khRenderAll(){
@@ -8139,6 +8650,19 @@ function khBindEvents(){
     if(!card) return;
     const [w,d,p] = card.dataset.openLesson.split('|').map(Number);
     khOpenLessonModal(w,d,p);
+  });
+  khEl('khQueueList').addEventListener('click', e=>{
+    const row = e.target.closest('[data-queue-lesson]');
+    if(!row) return;
+    const [w,d,p] = row.dataset.queueLesson.split('|').map(Number);
+    khOpenLessonModal(w,d,p);
+  });
+  khEl('khDayRibbon').addEventListener('click', e=>{
+    const seg = e.target.closest('[data-ribbon-scroll]');
+    if(!seg) return;
+    const sid = seg.dataset.ribbonScroll;
+    const target = document.querySelector(`#khContent [data-scroll-id="${sid}"]`);
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'center' });
   });
   khEl('khModalClose').onclick = e=>{ e.stopPropagation(); khEl('khModalOverlay').classList.remove('open'); };
   khEl('khModalOverlay').addEventListener('click', e=>{
