@@ -1595,32 +1595,50 @@ body{
 /* ===== Thanh Tab chính (Lớp 5D2) ===== */
 .maintabs{
   position: sticky; top: 0; z-index: 200;
-  display: flex; gap: 8px;
-  padding: 10px 12px;
-  background: rgba(8,14,26,0.88);
+  display: flex; gap: 4px;
+  padding: 7px 6px;
+  background: rgba(8,14,26,0.90);
   backdrop-filter: blur(22px) saturate(200%);
   -webkit-backdrop-filter: blur(22px) saturate(200%);
   border-bottom: 1px solid rgba(255,255,255,0.14);
   box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.maintabs::-webkit-scrollbar{ display: none; }
 .maintab{
   flex: 1 1 auto;
-  display: flex; align-items: center; justify-content: center; gap: 4px;
-  height: 42px;
-  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  height: 38px;
+  border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.16);
   background: rgba(255,255,255,0.05);
   color: var(--muted);
-  font-family: inherit; font-weight: 800; font-size: 0.62rem;
-  letter-spacing: 0.01em;
+  font-family: inherit; font-weight: 800; font-size: 0.52rem;
+  letter-spacing: 0.005em;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
   white-space: nowrap;
-  padding: 0 6px;
+  padding: 0 3px;
 }
 @media (min-width: 400px){
-  .maintab{ font-size: 0.74rem; gap: 5px; }
+  .maintab{ font-size: 0.61rem; gap: 3px; padding: 0 5px; height: 40px; }
 }
+@media (min-width: 640px){
+  .maintabs{ gap: 8px; padding: 10px 12px; }
+  .maintab{ height: 42px; font-size: 0.78rem; gap: 5px; padding: 0 10px; border-radius: 14px; }
+}
+.maintab .kh-tab-dot{
+  display: none;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime);
+  animation: khTabPulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.maintab .kh-tab-dot.on{ display: inline-block; }
+.maintab.active .kh-tab-dot.on{ background: #064e3b; box-shadow: 0 0 6px rgba(6,78,59,0.55); }
+@keyframes khTabPulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.45; transform:scale(.78); } }
 .maintab:active{ transform: scale(0.97); }
 .maintab.active{
   color: #06111f;
@@ -1649,6 +1667,7 @@ body{
 <div class="maintabs">
   <button type="button" class="maintab active" data-target="tabpane-dashboard">📋 Dashboard lớp</button>
   <button type="button" class="maintab" data-target="tabpane-tkb">📅 TKB lớp 5D2</button>
+  <button type="button" class="maintab" data-target="tabpane-kehoach">📖 Kế hoạch<span class="kh-tab-dot" id="khTabDot" aria-hidden="true"></span></button>
   <button type="button" class="maintab" data-target="tabpane-phulai">🏫 Ma trận</button>
   <button type="button" class="maintab" data-target="tabpane-settings">⚙️ Cài đặt</button>
 </div>
@@ -3348,6 +3367,695 @@ select option { background: #0c1c20; color: var(--text); }
   </div>
 
   <p style="text-align:center;font-size:.62rem;color:#64748b;padding:8px 16px 24px">Lớp 5D2 · TH Yên Thủy – Phú Lai · Dữ liệu lưu cục bộ trên thiết bị</p>
+</div>
+
+<!-- ===== TAB KẾ HOẠCH DẠY HỌC THỜI GIAN THỰC (LỚP 5D2) ===== -->
+<style>
+#tabpane-kehoach{
+  position: relative;
+  padding: 12px 12px 48px;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 75dvh;
+}
+#tabpane-kehoach::before{
+  content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(ellipse 96% 62% at 6% -6%, rgba(34,211,238,0.48) 0%, transparent 52%),
+    radial-gradient(ellipse 76% 54% at 96% 0%, rgba(251,191,36,0.34) 0%, transparent 48%),
+    radial-gradient(ellipse 64% 52% at 94% 90%, rgba(192,132,252,0.34) 0%, transparent 52%),
+    radial-gradient(ellipse 58% 48% at 4% 92%, rgba(96,165,250,0.30) 0%, transparent 50%),
+    linear-gradient(168deg,#090f1d 0%,#10192d 38%,#152036 68%,#090f1d 100%);
+}
+#tabpane-kehoach .kh-card{
+  position: relative;
+  background: linear-gradient(155deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.06) 100%);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-top-color: rgba(255,255,255,0.30);
+  border-radius: 20px;
+  box-shadow: 0 14px 34px -8px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.22);
+  transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+#tabpane-kehoach .kh-hero{
+  padding: 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-color: rgba(34,211,238,0.28);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(34,211,238,0.16) 0%, transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(192,132,252,0.14) 0%, transparent 46%),
+    linear-gradient(155deg, rgba(15,23,42,0.86) 0%, rgba(20,30,52,0.78) 100%);
+}
+#tabpane-kehoach .kh-hero.state-break{
+  border-color: rgba(251,191,36,0.38);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(251,191,36,0.18) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(251,146,60,0.14) 0%, transparent 48%),
+    linear-gradient(155deg, rgba(18,22,38,0.88) 0%, rgba(28,26,42,0.80) 100%);
+}
+#tabpane-kehoach .kh-hero-top{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 12px;
+}
+#tabpane-kehoach .kh-status-pill{
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
+  background: rgba(163,230,53,0.14);
+  border: 1px solid rgba(163,230,53,0.40);
+  color: #d9f99d;
+}
+#tabpane-kehoach .kh-status-pill .dot{
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--lime); box-shadow: 0 0 10px var(--lime);
+  animation: khTabPulse 1.4s ease-in-out infinite;
+}
+#tabpane-kehoach .kh-status-pill.is-break{
+  background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a;
+}
+#tabpane-kehoach .kh-status-pill.is-break .dot{ background: var(--amber2); box-shadow: 0 0 10px var(--amber2); }
+#tabpane-kehoach .kh-status-pill.is-off{
+  background: rgba(148,163,184,0.14); border-color: rgba(148,163,184,0.32); color: #cbd5e1;
+}
+#tabpane-kehoach .kh-status-pill.is-off .dot{ background: var(--muted); box-shadow: none; animation: none; }
+#tabpane-kehoach .kh-hero-meta{
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+#tabpane-kehoach .kh-date-chip{
+  font-size: 0.72rem; font-weight: 700; color: #e2e8f0;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+}
+#tabpane-kehoach .kh-clock{
+  font-size: 1.08rem; font-weight: 900; color: var(--teal2);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 16px rgba(34,211,238,0.45);
+  letter-spacing: 0.03em;
+}
+#tabpane-kehoach .kh-hero-main{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+@media (max-width: 560px){
+  #tabpane-kehoach .kh-hero-main{ grid-template-columns: 1fr; text-align: left; }
+  #tabpane-kehoach .kh-ring-wrap{ margin: 0 auto; }
+}
+#tabpane-kehoach .kh-ring-wrap{
+  position: relative; width: 104px; height: 104px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+#tabpane-kehoach .kh-ring-svg{
+  width: 104px; height: 104px; transform: rotate(-90deg);
+  filter: drop-shadow(0 0 10px rgba(34,211,238,0.32));
+}
+#tabpane-kehoach .kh-ring-bg{
+  fill: none; stroke: rgba(255,255,255,0.10); stroke-width: 7;
+}
+#tabpane-kehoach .kh-ring-fg{
+  fill: none; stroke: url(#khRingGrad); stroke-width: 7; stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s linear;
+}
+#tabpane-kehoach .kh-ring-fg.is-break{ stroke: url(#khRingBreakGrad); }
+#tabpane-kehoach .kh-ring-center{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; pointer-events: none;
+}
+#tabpane-kehoach .kh-ring-pct{
+  font-size: 1.15rem; font-weight: 900; color: #f8fafc;
+  font-variant-numeric: tabular-nums; line-height: 1.1;
+}
+#tabpane-kehoach .kh-ring-left{
+  font-size: 0.62rem; font-weight: 700; color: var(--teal2);
+  font-variant-numeric: tabular-nums; margin-top: 2px;
+}
+#tabpane-kehoach .kh-spot-badges{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+}
+#tabpane-kehoach .kh-sub-badge{
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 10px;
+  font-size: 0.72rem; font-weight: 800;
+  border: 1px solid rgba(255,255,255,0.22);
+}
+#tabpane-kehoach .kh-time-badge{
+  font-size: 0.70rem; font-weight: 700; color: #cbd5e1;
+  padding: 4px 9px; border-radius: 10px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+  font-variant-numeric: tabular-nums;
+}
+#tabpane-kehoach .kh-pl-badge{
+  font-size: 0.68rem; font-weight: 800; color: #fde68a;
+  padding: 4px 9px; border-radius: 10px;
+  background: rgba(251,191,36,0.13); border: 1px solid rgba(251,191,36,0.32);
+}
+#tabpane-kehoach .kh-spot-title{
+  font-size: 1.05rem; font-weight: 800; color: #f8fafc; line-height: 1.38;
+  margin-bottom: 6px;
+}
+#tabpane-kehoach .kh-spot-sub{
+  font-size: 0.76rem; color: #cbd5e1; font-weight: 500;
+}
+#tabpane-kehoach .kh-dc-box{
+  margin-top: 8px; padding: 7px 10px; border-radius: 12px;
+  background: rgba(251,113,133,0.12);
+  border: 1px solid rgba(251,113,133,0.34);
+  color: #fecdd3; font-size: 0.72rem; font-style: italic; font-weight: 600;
+  line-height: 1.45;
+}
+#tabpane-kehoach .kh-dc-box strong{
+  font-style: normal; color: #fda4af; font-weight: 800;
+}
+#tabpane-kehoach .kh-upnext{
+  margin-top: 10px; padding: 8px 11px; border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px dashed rgba(255,255,255,0.18);
+  font-size: 0.72rem; color: #cbd5e1;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+}
+#tabpane-kehoach .kh-hero-actions{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px;
+  padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.10);
+}
+#tabpane-kehoach .kh-btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 13px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: #f1f5f9; font-family: inherit; font-size: 0.72rem; font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#tabpane-kehoach .kh-btn:hover{
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(34,211,238,0.45);
+}
+#tabpane-kehoach .kh-btn:active{ transform: translateY(0) scale(0.98); }
+#tabpane-kehoach .kh-btn.primary{
+  background: linear-gradient(120deg, rgba(34,211,238,0.28), rgba(96,165,250,0.28));
+  border-color: rgba(34,211,238,0.55); color: #ecfeff;
+  box-shadow: 0 6px 18px rgba(34,211,238,0.18);
+}
+#tabpane-kehoach .kh-btn.warn{
+  background: rgba(251,191,36,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a;
+}
+#tabpane-kehoach .kh-sim-panel{
+  display: none; margin-top: 10px; padding: 12px; border-radius: 14px;
+  background: rgba(8,14,26,0.72); border: 1px solid rgba(251,191,36,0.32);
+}
+#tabpane-kehoach .kh-sim-panel.open{ display: block; }
+#tabpane-kehoach .kh-sim-row{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+#tabpane-kehoach .kh-sim-row:last-child{ margin-bottom: 0; }
+#tabpane-kehoach .kh-input{
+  background: rgba(15,23,42,0.85); color: #f1f5f9;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 10px;
+  padding: 6px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 650;
+  outline: none;
+}
+#tabpane-kehoach .kh-input:focus{ border-color: var(--teal); box-shadow: 0 0 0 3px rgba(34,211,238,0.15); }
+#tabpane-kehoach .kh-preset{
+  padding: 5px 9px; border-radius: 999px; font-size: 0.66rem; font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+  color: #e2e8f0; cursor: pointer; font-family: inherit;
+}
+#tabpane-kehoach .kh-preset:hover{ border-color: var(--teal); color: var(--teal2); }
+
+/* Week selector & KPI */
+#tabpane-kehoach .kh-week-card{ padding: 12px; margin-bottom: 12px; }
+#tabpane-kehoach .kh-week-head{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+}
+#tabpane-kehoach .kh-week-title{
+  font-size: 0.86rem; font-weight: 850; color: #f8fafc;
+}
+#tabpane-kehoach .kh-week-range{
+  font-size: 0.70rem; font-weight: 700; color: var(--teal2); margin-top: 2px;
+}
+#tabpane-kehoach .kh-week-nav{ display: flex; align-items: center; gap: 6px; }
+#tabpane-kehoach .kh-week-strip{
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+#tabpane-kehoach .kh-wpill{
+  position: relative; flex: 0 0 auto;
+  padding: 6px 11px; border-radius: 11px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.05);
+  color: var(--muted); font-family: inherit; font-size: 0.70rem; font-weight: 800;
+  cursor: pointer; transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+#tabpane-kehoach .kh-wpill:hover{ transform: translateY(-2px); color: #f8fafc; border-color: rgba(34,211,238,0.4); }
+#tabpane-kehoach .kh-wpill.active{
+  color: #06111f;
+  background: linear-gradient(120deg, #67e8f9, #60a5fa);
+  border-color: rgba(255,255,255,0.6);
+  box-shadow: 0 4px 14px rgba(34,211,238,0.32);
+}
+#tabpane-kehoach .kh-wpill.is-live-week::after{
+  content:''; position:absolute; top:4px; right:4px;
+  width:6px; height:6px; border-radius:50%;
+  background: var(--lime); box-shadow: 0 0 8px var(--lime);
+}
+#tabpane-kehoach .kh-wpill.active.is-live-week::after{ background: #064e3b; box-shadow: none; }
+
+#tabpane-kehoach .kh-kpis{
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+@media (max-width: 680px){
+  #tabpane-kehoach .kh-kpis{ grid-template-columns: repeat(2, 1fr); }
+}
+#tabpane-kehoach .kh-kpi{
+  padding: 11px 12px; border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(18px);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+#tabpane-kehoach .kh-kpi.clickable{ cursor: pointer; }
+#tabpane-kehoach .kh-kpi:hover{ transform: translateY(-2px); border-color: rgba(34,211,238,0.38); }
+#tabpane-kehoach .kh-kpi-val{ font-size: 1.12rem; font-weight: 900; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#tabpane-kehoach .kh-kpi-lbl{ font-size: 0.64rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
+#tabpane-kehoach .kh-kpi-sub{ font-size: 0.62rem; color: #cbd5e1; margin-top: 2px; opacity: 0.85; }
+
+/* Controls Bar */
+#tabpane-kehoach .kh-controls{
+  padding: 12px; margin-bottom: 12px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+#tabpane-kehoach .kh-ctrl-row{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between;
+}
+#tabpane-kehoach .kh-seg{
+  display: inline-flex; padding: 3px; border-radius: 12px;
+  background: rgba(8,14,26,0.65); border: 1px solid rgba(255,255,255,0.14);
+}
+#tabpane-kehoach .kh-seg-btn{
+  padding: 6px 11px; border-radius: 9px; border: none; background: transparent;
+  color: var(--muted); font-family: inherit; font-size: 0.70rem; font-weight: 750; cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+#tabpane-kehoach .kh-seg-btn.active{
+  background: linear-gradient(120deg, rgba(34,211,238,0.28), rgba(96,165,250,0.28));
+  color: #f8fafc; box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+}
+#tabpane-kehoach .kh-day-pills{
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+  scrollbar-width: none;
+}
+#tabpane-kehoach .kh-day-pills::-webkit-scrollbar{ display: none; }
+#tabpane-kehoach .kh-dpill{
+  flex: 1 0 auto; min-width: 82px;
+  padding: 7px 10px; border-radius: 12px; text-align: center;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.05);
+  color: #cbd5e1; font-family: inherit; cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+#tabpane-kehoach .kh-dpill:hover{ transform: translateY(-2px); border-color: rgba(34,211,238,0.4); }
+#tabpane-kehoach .kh-dpill .d-name{ display: block; font-size: 0.74rem; font-weight: 850; }
+#tabpane-kehoach .kh-dpill .d-date{ display: block; font-size: 0.62rem; opacity: 0.8; margin-top: 1px; }
+#tabpane-kehoach .kh-dpill.is-today{ border-color: rgba(163,230,53,0.48); }
+#tabpane-kehoach .kh-dpill.active{
+  background: linear-gradient(135deg, rgba(34,211,238,0.28), rgba(192,132,252,0.24));
+  border-color: rgba(103,232,249,0.75); color: #ffffff;
+  box-shadow: 0 6px 16px rgba(34,211,238,0.22);
+}
+
+/* Timeline Section & Cards */
+#tabpane-kehoach .kh-session-hdr{
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 14px 4px 8px; padding-left: 10px;
+  border-left: 3px solid var(--teal);
+  font-size: 0.78rem; font-weight: 850; color: #e0f2fe; letter-spacing: 0.02em;
+}
+#tabpane-kehoach .kh-session-hdr.pm{ border-left-color: var(--amber); color: #fef08a; }
+#tabpane-kehoach .kh-timeline{
+  display: flex; flex-direction: column; gap: 9px;
+}
+#tabpane-kehoach .kh-item{
+  position: relative;
+  display: grid; grid-template-columns: 92px 1fr; gap: 12px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.03) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255,255,255,0.14);
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.16,1,0.3,1), border-color 0.24s ease, box-shadow 0.24s ease, opacity 0.24s ease;
+}
+@media (max-width: 480px){
+  #tabpane-kehoach .kh-item{ grid-template-columns: 76px 1fr; gap: 10px; padding: 11px 12px; }
+}
+#tabpane-kehoach .kh-item:hover{
+  transform: translateY(-3px);
+  border-color: rgba(103,232,249,0.42);
+  box-shadow: 0 12px 26px -6px rgba(0,0,0,0.45);
+}
+#tabpane-kehoach .kh-item.is-past{ opacity: 0.72; }
+#tabpane-kehoach .kh-item.is-past:hover{ opacity: 0.96; }
+#tabpane-kehoach .kh-item.is-bom{
+  background: linear-gradient(155deg, rgba(167,139,250,0.11) 0%, rgba(255,255,255,0.03) 100%);
+  border-style: dashed; border-color: rgba(192,132,252,0.30);
+}
+#tabpane-kehoach .kh-item.is-next{
+  border-color: rgba(251,191,36,0.50);
+  box-shadow: 0 8px 22px -6px rgba(251,191,36,0.18);
+}
+@keyframes khAuraPulse{
+  0%, 100%{ box-shadow: 0 12px 32px rgba(34,211,238,0.24), 0 0 0 1px rgba(103,232,249,0.35), inset 0 1px 0 rgba(255,255,255,0.35); }
+  50%{ box-shadow: 0 14px 38px rgba(34,211,238,0.38), 0 0 22px rgba(96,165,250,0.26), inset 0 1px 0 rgba(255,255,255,0.50); }
+}
+#tabpane-kehoach .kh-item.is-now{
+  opacity: 1;
+  border: 1px solid rgba(103,232,249,0.78);
+  background:
+    radial-gradient(circle at 8% 20%, rgba(34,211,238,0.22) 0%, transparent 55%),
+    radial-gradient(circle at 92% 85%, rgba(192,132,252,0.16) 0%, transparent 55%),
+    linear-gradient(145deg, rgba(16,34,58,0.92) 0%, rgba(22,32,56,0.86) 100%);
+  animation: khAuraPulse 3s ease-in-out infinite;
+}
+#tabpane-kehoach .kh-item.is-now::before{
+  content:''; position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:4px;
+  background: linear-gradient(180deg, var(--teal), var(--sky), var(--violet), var(--pink));
+  box-shadow: 0 0 14px rgba(34,211,238,0.75);
+}
+#tabpane-kehoach .kh-time-col{
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.11); padding-right: 8px;
+}
+#tabpane-kehoach .kh-p-num{
+  font-size: 0.78rem; font-weight: 900; color: #f8fafc;
+}
+#tabpane-kehoach .kh-item.is-now .kh-p-num{ color: var(--teal2); }
+#tabpane-kehoach .kh-p-clock{
+  font-size: 0.66rem; font-weight: 700; color: var(--muted);
+  font-variant-numeric: tabular-nums; margin-top: 2px;
+}
+#tabpane-kehoach .kh-item.is-now .kh-p-clock{ color: #cffafe; }
+#tabpane-kehoach .kh-state-tag{
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 5px; font-size: 0.58rem; font-weight: 800;
+  padding: 2px 6px; border-radius: 6px; width: fit-content;
+}
+#tabpane-kehoach .kh-state-tag.now{
+  background: rgba(163,230,53,0.20); color: #d9f99d; border: 1px solid rgba(163,230,53,0.48);
+}
+#tabpane-kehoach .kh-state-tag.next{
+  background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.42);
+}
+#tabpane-kehoach .kh-state-tag.past{
+  background: rgba(52,211,153,0.13); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.28);
+}
+#tabpane-kehoach .kh-body-top{
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 5px;
+}
+#tabpane-kehoach .kh-lesson-title{
+  font-size: 0.88rem; font-weight: 750; color: #f8fafc; line-height: 1.4;
+}
+#tabpane-kehoach .kh-item.is-now .kh-lesson-title{
+  font-size: 0.94rem; font-weight: 850; color: #ffffff;
+}
+#tabpane-kehoach .kh-inline-prog{
+  margin-top: 8px;
+}
+#tabpane-kehoach .kh-inline-prog-meta{
+  display: flex; justify-content: space-between; font-size: 0.66rem;
+  font-weight: 750; color: var(--teal2); margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+#tabpane-kehoach .kh-inline-track{
+  height: 6px; border-radius: 999px; background: rgba(255,255,255,0.10); overflow: hidden;
+}
+#tabpane-kehoach .kh-inline-fill{
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), var(--sky), var(--violet));
+  box-shadow: 0 0 12px rgba(34,211,238,0.65);
+  transition: width 0.6s linear;
+}
+#tabpane-kehoach .kh-break-slot{
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 14px; border-radius: 13px;
+  background: rgba(251,191,36,0.06);
+  border: 1px dashed rgba(251,191,36,0.24);
+  font-size: 0.72rem; font-weight: 700; color: #fde68a;
+}
+#tabpane-kehoach .kh-break-slot.is-break-now{
+  background: linear-gradient(120deg, rgba(251,191,36,0.22), rgba(251,146,60,0.16));
+  border: 1px solid rgba(251,191,36,0.68);
+  box-shadow: 0 8px 24px rgba(251,191,36,0.22);
+  color: #fef08a;
+}
+
+/* Subject color badges matching #tabpane-tkb */
+#tabpane-kehoach .kh-s-toan{ background:rgba(34,211,238,.20); color:#a5f3fc; border-color:rgba(34,211,238,.42); }
+#tabpane-kehoach .kh-s-tv{ background:rgba(96,165,250,.20); color:#bfdbfe; border-color:rgba(96,165,250,.42); }
+#tabpane-kehoach .kh-s-kh{ background:rgba(163,230,53,.18); color:#d9f99d; border-color:rgba(163,230,53,.42); }
+#tabpane-kehoach .kh-s-lsdl{ background:rgba(251,191,36,.18); color:#fde68a; border-color:rgba(251,191,36,.42); }
+#tabpane-kehoach .kh-s-hdtn{ background:rgba(250,204,21,.18); color:#fef08a; border-color:rgba(250,204,21,.42); }
+#tabpane-kehoach .kh-s-tc{ background:rgba(148,163,184,.18); color:#e2e8f0; border-color:rgba(148,163,184,.42); }
+#tabpane-kehoach .kh-s-ta{ background:rgba(192,132,252,.18); color:#e9d5ff; border-color:rgba(192,132,252,.42); }
+#tabpane-kehoach .kh-s-td{ background:rgba(251,146,60,.18); color:#fed7aa; border-color:rgba(251,146,60,.42); }
+#tabpane-kehoach .kh-s-tin{ background:rgba(129,140,248,.18); color:#c7d2fe; border-color:rgba(129,140,248,.42); }
+#tabpane-kehoach .kh-s-cn{ background:rgba(45,212,191,.18); color:#99f6e4; border-color:rgba(45,212,191,.42); }
+#tabpane-kehoach .kh-s-dd{ background:rgba(244,114,182,.18); color:#fbcfe8; border-color:rgba(244,114,182,.42); }
+#tabpane-kehoach .kh-s-an{ background:rgba(251,113,133,.18); color:#fecdd3; border-color:rgba(251,113,133,.42); }
+#tabpane-kehoach .kh-s-mt{ background:rgba(167,139,250,.18); color:#ddd6fe; border-color:rgba(167,139,250,.42); }
+#tabpane-kehoach .kh-s-hdtv{ background:rgba(74,222,128,.16); color:#bbf7d0; border-color:rgba(74,222,128,.40); }
+
+/* 7-column Week Table */
+#tabpane-kehoach .kh-table-wrap{
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(15,23,42,0.55);
+  backdrop-filter: blur(20px);
+}
+#tabpane-kehoach .kh-tbl{
+  width: 100%; border-collapse: collapse; min-width: 780px;
+  font-size: 0.74rem;
+}
+#tabpane-kehoach .kh-tbl th{
+  position: sticky; top: 0; z-index: 3;
+  background: linear-gradient(180deg, rgba(21,94,117,0.96), rgba(14,74,92,0.96));
+  color: #ecfeff; font-weight: 800; text-align: left;
+  padding: 10px 9px; border-bottom: 1px solid rgba(34,211,238,0.35);
+  white-space: nowrap;
+}
+#tabpane-kehoach .kh-tbl td{
+  padding: 9px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  vertical-align: top; color: #e2e8f0;
+}
+#tabpane-kehoach .kh-tbl tr.kh-row-day-start td{
+  border-top: 2px solid rgba(34,211,238,0.22);
+}
+#tabpane-kehoach .kh-tbl tr.kh-row-today td{
+  background: rgba(34,211,238,0.05);
+}
+#tabpane-kehoach .kh-tbl tr.kh-row-now td{
+  background: linear-gradient(90deg, rgba(34,211,238,0.22), rgba(96,165,250,0.14), rgba(192,132,252,0.12)) !important;
+  border-top: 1px solid rgba(103,232,249,0.65);
+  border-bottom: 1px solid rgba(103,232,249,0.65);
+  color: #ffffff;
+}
+#tabpane-kehoach .kh-tbl tr.kh-row-now td:first-child{
+  box-shadow: inset 4px 0 0 var(--teal);
+}
+#tabpane-kehoach .kh-tbl tr.kh-row-next td{
+  background: rgba(251,191,36,0.08);
+}
+#tabpane-kehoach .kh-tbl tr.kh-row-clickable{ cursor: pointer; }
+#tabpane-kehoach .kh-tbl tr.kh-row-clickable:hover td{ background: rgba(255,255,255,0.06); }
+
+/* Modal */
+#khModalOverlay{
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(4,8,18,0.76);
+  backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; padding: 14px;
+}
+#khModalOverlay.open{ display: flex; }
+#khModalOverlay .kh-modal{
+  width: min(560px, 100%); max-height: 88dvh; overflow-y: auto;
+  border-radius: 22px; padding: 18px;
+  background: linear-gradient(160deg, rgba(18,28,48,0.96) 0%, rgba(12,19,35,0.96) 100%);
+  border: 1px solid rgba(103,232,249,0.34);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
+  color: #f1f5f9;
+}
+#khModalOverlay .kh-modal-head{
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+#khModalOverlay .kh-modal-close{
+  width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08); color: #f8fafc; font-size: 1rem; cursor: pointer; flex-shrink: 0;
+}
+#khModalOverlay textarea{
+  width: 100%; border-radius: 12px; padding: 10px; font-family: inherit; font-size: 0.78rem;
+  background: rgba(8,14,26,0.75); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
+  resize: vertical; outline: none;
+}
+#khModalOverlay textarea:focus{ border-color: var(--teal); }
+</style>
+
+<div id="tabpane-kehoach" class="tabpane">
+  <div class="kh-card kh-hero" id="khLiveHero">
+    <div class="kh-hero-top">
+      <div class="kh-status-pill is-off" id="khStatusPill">
+        <span class="dot"></span>
+        <span id="khStatusText">Đang khởi tạo…</span>
+      </div>
+      <div class="kh-hero-meta">
+        <span class="kh-date-chip" id="khDateChip">—</span>
+        <span class="kh-clock" id="khLiveClock">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="kh-hero-main">
+      <div class="kh-ring-wrap">
+        <svg class="kh-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="khRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+            <linearGradient id="khRingBreakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#fb923c"/>
+            </linearGradient>
+          </defs>
+          <circle class="kh-ring-bg" cx="50" cy="50" r="42"></circle>
+          <circle class="kh-ring-fg" id="khRingFg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
+        </svg>
+        <div class="kh-ring-center">
+          <div class="kh-ring-pct" id="khRingPct">0%</div>
+          <div class="kh-ring-left" id="khRingLeft">--:--</div>
+        </div>
+      </div>
+
+      <div id="khSpotBody">
+        <div class="kh-spot-badges" id="khSpotBadges"></div>
+        <div class="kh-spot-title" id="khSpotTitle">Đang đồng bộ kế hoạch dạy học…</div>
+        <div class="kh-spot-sub" id="khSpotSub"></div>
+        <div id="khSpotDcWrap"></div>
+        <div class="kh-upnext" id="khUpNext" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="kh-hero-actions">
+      <button type="button" class="kh-btn primary" id="khBtnJumpNow">🎯 Đến tiết hiện tại</button>
+      <button type="button" class="kh-btn" id="khBtnToggleSim">⏱️ Mô phỏng giờ</button>
+      <button type="button" class="kh-btn warn" id="khBtnResetReal" style="display:none">🔴 Về giờ thực</button>
+      <span id="khSimBadge" style="font-size:.68rem;color:#fde68a;font-weight:700;display:none"></span>
+    </div>
+
+    <div class="kh-sim-panel" id="khSimPanel">
+      <div class="kh-sim-row">
+        <label style="font-size:.72rem;font-weight:700;color:#fde68a">Chọn Thứ:</label>
+        <select id="khSimDay" class="kh-input">
+          <option value="0">Thứ 2</option>
+          <option value="1">Thứ 3</option>
+          <option value="2">Thứ 4</option>
+          <option value="3">Thứ 5</option>
+          <option value="4">Thứ 6</option>
+        </select>
+        <label style="font-size:.72rem;font-weight:700;color:#fde68a">Giờ:</label>
+        <input type="time" id="khSimTime" class="kh-input" value="09:20">
+        <input type="range" id="khSimRange" min="420" max="1000" value="560" style="flex:1;min-width:130px;accent-color:#fbbf24">
+      </div>
+      <div class="kh-sim-row">
+        <button type="button" class="kh-preset" data-sim="07:20">07:20 Truy bài</button>
+        <button type="button" class="kh-preset" data-sim="07:45">07:45 Tiết 1</button>
+        <button type="button" class="kh-preset" data-sim="08:55">08:55 Giải lao</button>
+        <button type="button" class="kh-preset" data-sim="09:20">09:20 Tiết 3</button>
+        <button type="button" class="kh-preset" data-sim="10:00">10:00 Tiết 4</button>
+        <button type="button" class="kh-preset" data-sim="14:15">14:15 Tiết 5</button>
+        <button type="button" class="kh-preset" data-sim="14:55">14:55 Tiết 6</button>
+        <button type="button" class="kh-preset" data-sim="15:50">15:50 Tiết 7</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week Navigation -->
+  <div class="kh-card kh-week-card">
+    <div class="kh-week-head">
+      <div>
+        <div class="kh-week-title" id="khWeekTitle">TUẦN —</div>
+        <div class="kh-week-range" id="khWeekRange">—</div>
+      </div>
+      <div class="kh-week-nav">
+        <button type="button" class="kh-btn" id="khPrevWeek" title="Tuần trước">‹ Trước</button>
+        <button type="button" class="kh-btn primary" id="khTodayWeek" style="display:none">Tuần hiện tại</button>
+        <button type="button" class="kh-btn" id="khNextWeek" title="Tuần sau">Sau ›</button>
+      </div>
+    </div>
+    <div class="kh-week-strip" id="khWeekStrip"></div>
+  </div>
+
+  <!-- Bento KPIs -->
+  <div class="kh-kpis" id="khKpiGrid"></div>
+
+  <!-- Controls & Day Tabs -->
+  <div class="kh-card kh-controls">
+    <div class="kh-ctrl-row">
+      <div class="kh-seg" id="khViewSeg">
+        <button type="button" class="kh-seg-btn active" data-view="timeline">🕒 Dòng thời gian</button>
+        <button type="button" class="kh-seg-btn" data-view="table">📋 Bảng tuần (7 cột)</button>
+      </div>
+      <div class="kh-seg" id="khScopeSeg">
+        <button type="button" class="kh-seg-btn active" data-scope="gvcn">👩‍🏫 20 tiết GVCN</button>
+        <button type="button" class="kh-seg-btn" data-scope="all">📚 Đầy đủ 32 tiết TKB</button>
+      </div>
+    </div>
+
+    <div class="kh-ctrl-row">
+      <select class="kh-input" id="khFilterSubj" style="flex:1;min-width:135px">
+        <option value="all">Tất cả môn học</option>
+      </select>
+      <button type="button" class="kh-btn" id="khBtnOnlyAdj">✨ Chỉ bài Tích hợp</button>
+      <input type="search" class="kh-input" id="khSearchInput" placeholder="Tìm tên bài, tiết PL2a, tích hợp…" style="flex:2;min-width:170px">
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:.70rem;font-weight:700;color:#cbd5e1;cursor:pointer">
+        <input type="checkbox" id="khSearchAllWeeks" style="accent-color:#22d3ee"> Tìm cả 14 tuần
+      </label>
+    </div>
+
+    <div class="kh-day-pills" id="khDayPills"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="khContent"></div>
+</div>
+
+<div id="khModalOverlay" role="dialog" aria-modal="true" aria-labelledby="khModalTitle">
+  <div class="kh-modal">
+    <div class="kh-modal-head">
+      <div>
+        <div id="khModalBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px"></div>
+        <h3 id="khModalTitle" style="font-size:1rem;font-weight:850;line-height:1.35">Chi tiết bài học</h3>
+        <div id="khModalSub" style="font-size:.74rem;color:#94a3b8;margin-top:3px"></div>
+      </div>
+      <button type="button" class="kh-modal-close" id="khModalClose" aria-label="Đóng">✕</button>
+    </div>
+    <div id="khModalBody" style="font-size:.80rem;line-height:1.55"></div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12)">
+      <label for="khModalNote" style="display:block;font-size:.74rem;font-weight:800;color:#67e8f9;margin-bottom:6px">📝 Ghi chú giảng dạy cá nhân (lưu trên máy):</label>
+      <textarea id="khModalNote" rows="3" placeholder="Ví dụ: Chuẩn bị đồ dùng, lưu ý HSKT làm bài 1 vào vở…"></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+        <span id="khModalSavedMsg" style="font-size:.70rem;color:#6ee7b7;font-weight:700"></span>
+        <button type="button" id="khModalSaveBtn" style="padding:7px 14px;border-radius:10px;border:1px solid rgba(34,211,238,0.5);background:rgba(34,211,238,0.22);color:#ecfeff;font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer">💾 Lưu ghi chú</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 
@@ -6023,6 +6731,9 @@ window.renderKPI = typeof renderKPI === 'function' ? renderKPI : null;
         if (targetId === 'tabpane-phulai' && typeof window.__initPhulaiMatrix === 'function') {
           window.__initPhulaiMatrix();
         }
+        if (targetId === 'tabpane-kehoach' && typeof window.__onShowKehoach === 'function') {
+          window.__onShowKehoach();
+        }
       } catch(err){ console.error('resize sync error', err); }
     }, 80);
   });
@@ -6567,7 +7278,7 @@ if(typeof DATA !== 'undefined' && Array.isArray(DATA)) return DATA;
 (function(){
   var startX=0, startY=0, tracking=false, ignore=false;
   var THRESH=56;
-  var SCROLL_SEL = '.tkb-wrap, .matrix-wrap, .mx-excel-wrap, .bday-scroll, .quick-tabs, .view-tabs, .class-chips, .filters, .kpi-scroll, .teacher-grid, .slot-list, .homeroom-grid, [data-hscroll], .overflow-x';
+  var SCROLL_SEL = '.tkb-wrap, .matrix-wrap, .mx-excel-wrap, .bday-scroll, .quick-tabs, .view-tabs, .class-chips, .filters, .kpi-scroll, .teacher-grid, .slot-list, .homeroom-grid, .kh-table-wrap, .kh-week-strip, .kh-day-pills, .kh-filter-pills, [data-hscroll], .overflow-x';
 
   function canScrollH(el){
     if(!el || el===document.body || el===document.documentElement) return false;
@@ -6594,7 +7305,10 @@ if(typeof DATA !== 'undefined' && Array.isArray(DATA)) return DATA;
            el.classList.contains('bday-scroll') ||
            el.classList.contains('quick-tabs') ||
            el.classList.contains('view-tabs') ||
-           el.classList.contains('class-chips')) return true;
+           el.classList.contains('class-chips') ||
+           el.classList.contains('kh-table-wrap') ||
+           el.classList.contains('kh-week-strip') ||
+           el.classList.contains('kh-day-pills')) return true;
       }
       if(el.tagName === 'TABLE' || el.tagName === 'TBODY' || el.tagName === 'THEAD'){
         // climb to scroll parent
@@ -6627,6 +7341,844 @@ if(typeof DATA !== 'undefined' && Array.isArray(DATA)) return DATA;
   }
   document.addEventListener('touchstart', onStart, {passive:true});
   document.addEventListener('touchend', onEnd, {passive:true});
+})();
+</script>
+
+<script>
+/* ===== TAB KẾ HOẠCH DẠY HỌC THỜI GIAN THỰC (LỚP 5D2) ===== */
+(function(){
+/* __KEHOACH_DATA_START__ */
+const KEHOACH_WEEKS = [{"w":1,"title":"TUẦN 1: Từ ngày 07 tháng 9 đến ngày 11 tháng 9 năm 2026","range":"07/09 – 11/09/2026","startDate":"2026-09-07","endDate":"2026-09-11","lessons":[{"d":0,"date":"2026-09-07","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"1","bai":"Chào năm học mới","dc":[],"gc":""},{"d":0,"date":"2026-09-07","p":2,"mon":"Toán","cls":"s-toan","pl2a":"1","bai":"Bài 1. Ôn tập số tự nhiên (tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-09-07","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"1","bai":"Đọc: Thanh âm của gió","dc":[],"gc":""},{"d":0,"date":"2026-09-07","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"2","bai":"LT\u0026C: Luyện tập về DT, ĐT, tính từ","dc":[],"gc":""},{"d":0,"date":"2026-09-07","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"1","bai":"Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hc, Quốc kì, Quốc huy, Quốc ca (Tiết 1)","dc":["QCN: Quyền được sống, quyền tham gia, quyền phát triển, quyền được bảo vệ.QPAN:GT chủ quyền, quyền chủ quyền lãnh thổ của VN"],"gc":""},{"d":1,"date":"2026-09-08","p":1,"mon":"Toán","cls":"s-toan","pl2a":"2","bai":"Bài 1. Ôn tập số tự nhiên (tiết 2)","dc":["Năng lực số 1.1.CB2a: Học sinh biết chọn từ khóa đơn giản, tra cứu số liệu phù hợp để đọc, viết và so sánh số tự nhiên."],"gc":""},{"d":1,"date":"2026-09-08","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"3","bai":"Viết: Tìm hiểu cách... văn kc sáng tạo","dc":[],"gc":""},{"d":1,"date":"2026-09-08","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"2","bai":"CĐ1: Em lớn lên mỗi ngày: “Chúng mình đã lớn”","dc":[],"gc":""},{"d":1,"date":"2026-09-08","p":5,"mon":"Khoa học","cls":"s-kh","pl2a":"1","bai":"Bài 1: TP và vai trò …cây trồng (T1)","dc":[],"gc":""},{"d":1,"date":"2026-09-08","p":6,"mon":"Khoa học","cls":"s-kh","pl2a":"2","bai":"Bài 1: TP và vai trò …cây trồng (T2)","dc":[],"gc":""},{"d":2,"date":"2026-09-09","p":1,"mon":"Toán","cls":"s-toan","pl2a":"3","bai":"Bài 2. Ôn tập các phép tính..STN (T1)","dc":[],"gc":""},{"d":2,"date":"2026-09-09","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"4","bai":"Đọc: Cánh đồng hoa( T1)","dc":[],"gc":""},{"d":2,"date":"2026-09-09","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"5","bai":"Đọc: Cánh đồng hoa( T2)","dc":[],"gc":""},{"d":2,"date":"2026-09-09","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"2","bai":"Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca ( T2)","dc":["Tích hợp AI 5.A1.1: HS tìm hiểu cách AI tối ưu hóa định vị toàn cầu, trải nghiệm bản đồ số có tích hợp AI.Tích hợp Lý tưởng cách mạng, đạo đức, lối sống: Bồi dưỡng lòng yêu nước, tự hào về vị trí, lãnh thổ và biểu tượng quốc gia Việt Nam."],"gc":""},{"d":3,"date":"2026-09-10","p":3,"mon":"Toán","cls":"s-toan","pl2a":"4","bai":"Bài 2. Ôn tập các phép tính..STN (T2)","dc":["Năng lực số 5.2.CB1b: Học sinh làm quen với máy tính bỏ túi, nhận biết các phím chức năng và dùng để kiểm tra kết quả phép tính"],"gc":""},{"d":3,"date":"2026-09-10","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"6","bai":"Tìm hiểu cách viết bài văn KC sáng tạo (T2)","dc":[],"gc":""},{"d":4,"date":"2026-09-11","p":1,"mon":"Toán","cls":"s-toan","pl2a":"5","bai":"Bài 3. Ôn tập phân số (Tiết 1)","dc":["AI 5.A2.1: Khẳng định: Máy tính tính toán phân số rất nhanh, nhưng con người mới là người hiểu ý nghĩa thực tế (ví dụ: chia bánh cho bạn)."],"gc":""},{"d":4,"date":"2026-09-11","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"7","bai":"Đọc mở rộng Đọc câu chuyện về thế giới tuổi thơ:","dc":[],"gc":""},{"d":4,"date":"2026-09-11","p":3,"mon":"Tăng cường","cls":"s-tc","pl2a":"1","bai":"Ôn luyện về danh từ, động từ, tính từ","dc":[],"gc":""},{"d":4,"date":"2026-09-11","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"3","bai":"CĐ1:Em lớn lên mỗi ngày “Bậc thang trưởng thành”","dc":["Tích hợp lý tưởng cách mạng, đạo đức, lối sống: HS rèn thái độ tự tin, chăm chỉ, có trách nhiệm với bản thân; biết đặt mục tiêu rèn luyện để trưởng thành hơn trong năm học cuối cấp."],"gc":""}]},{"w":2,"title":"TUẦN 2: Từ ngày 14 tháng 9 đến ngày 18 tháng 9 năm 2026","range":"14/09 – 18/09/2026","startDate":"2026-09-14","endDate":"2026-09-18","lessons":[{"d":0,"date":"2026-09-14","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"4","bai":"Ngày hội câu lạc bộ","dc":[],"gc":""},{"d":0,"date":"2026-09-14","p":3,"mon":"Toán","cls":"s-toan","pl2a":"6","bai":"Bài 3. Ôn tập phân số (Tiết 2)","dc":["Năng lực số 5.2.CB2a: Học sinh sử dụng phần mềm hoặc hình ảnh số trực quan để quan sát, so sánh và nhận biết phân số."],"gc":""},{"d":0,"date":"2026-09-14","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"8","bai":"Đọc: Tuổi Ngựa","dc":["Lý tưởng cách mạng, đạo đức, lối sống: Bồi dưỡng tình yêu gia đình, yêu quê hương qua khát vọng đi xa nhưng vẫn nhớ về mẹ và nơi chốn thân thuộc.Quyền con người: Lồng ghép quyền được nuôi dưỡng ước mơ, được học tập, khám phá thế giới phù hợp với lứa tuổi."],"gc":""},{"d":0,"date":"2026-09-14","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"9","bai":"LT\u0026C: Đại từ","dc":["NLS: 1.1.CB2b - HS tra cứu thông tin về các vùng đất, danh lam thắng cảnh mà ngựa con muốn đi qua."],"gc":""},{"d":0,"date":"2026-09-14","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"3","bai":"Bài 2: Thiên nhiên Việt Nam (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-09-14","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"3","bai":"Bài 2: Ô nhiễm, xói mòn đất và bảo vệ môi trường đất (tiết 1)","dc":["GDĐP: CĐ4: Sử dụng tài nguyên hợp lí để phát triển địa phương: nhận biết một số tài nguyên ở địa phương Phú Thọ: Rừng, đất nông nghiệp, nước sông, cây công nghiệp…"],"gc":""},{"d":1,"date":"2026-09-15","p":2,"mon":"Toán","cls":"s-toan","pl2a":"7","bai":"Bài 4. Phân số thập phân","dc":[],"gc":""},{"d":1,"date":"2026-09-15","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"10","bai":"Viết: Lập dàn ý cho bài văn kể chuyện sáng tạo","dc":[],"gc":""},{"d":1,"date":"2026-09-15","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"5","bai":"CĐ1: Em lớn lên mỗi ngày: “Từng bước trưởng thành”","dc":[],"gc":""},{"d":1,"date":"2026-09-15","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"4","bai":"Bài 2: Ô nhiễm, xói mòn đất và bảo vệ môi trường đất (tiết 2)","dc":["GDĐP: CĐ4: Hiểu tác hại của việc sử dụng tài nguyên quá mức hoặc lãng phí: phá rừng, ô nhiễm nguồn nước, suy giảm đất nông nghiệp.Tích hợp tiết kiệm và bảo vệ nguồn nước: HS nhận biết rác thải, phân bón hóa học, thuốc trừ sâu có thể thấm xuống đất và làm ô nhiễm nguồn nước; biết tuyên truyền không xả rác, không đổ hóa chất ra môi trường."],"gc":""},{"d":2,"date":"2026-09-16","p":2,"mon":"Toán","cls":"s-toan","pl2a":"8","bai":"Bài 5. Ôn tập các phép tính với phân số (Tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-09-16","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"11","bai":"Đọc: Bến sông tuổi thơ (T1)","dc":["- TH Lý tưởng CM, ĐĐ, LS: Giáo dục lòng biết ơn, trân trọng kỉ niệm tuổi thơ và nếp sống nghĩa tình nơi quê nhà.- Tiết kiệm và bảo vệ nguồn nước: Liên hệ việc giữ gìn bến sông, ao hồ quê hương; không xả rác xuống sông, biết quý trọng nguồn nước sạch."],"gc":"Liên hệ"},{"d":2,"date":"2026-09-16","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"12","bai":"Đọc: Bến sông tuổi thơ (T2)","dc":["- TH Lý tưởng CM, ĐĐ, LS: Giáo dục lòng biết ơn, trân trọng kỉ niệm tuổi thơ và nếp sống nghĩa tình nơi quê nhà.- Tiết kiệm và bảo vệ nguồn nước: Liên hệ việc giữ gìn bến sông, ao hồ quê hương; không xả rác xuống sông, biết quý trọng nguồn nước sạch."],"gc":"Liên hệ"},{"d":2,"date":"2026-09-16","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"4","bai":"Bài 2: Thiên nhiên Việt Nam (Tiết 2)","dc":["Tích hợp AI 5.A2.2: HS tìm hiểu cách AI dự báo thời tiết, cảnh báo bão, lũ lụt.Tích hợp tiết kiệm và bảo vệ nguồn nước: HS biết giữ gìn sông, suối, ao, hồ; sử dụng nước tiết kiệm trong sinh hoạt.LG QPAN: Một số hình ảnh khai thác thủy, hải sản và tài nguyên để phát triển KTXH; bảo đảm QPAN."],"gc":""},{"d":3,"date":"2026-09-17","p":3,"mon":"Toán","cls":"s-toan","pl2a":"9","bai":"Bài 5. Ôn tập các phép tính với phân số (Tiết 2)","dc":["T/h Đạo đức, lối sống: Qua bài toán quyên góp sách, thư viện hoặc chia sẻ học liệu, giáo dục học sinh biết quan tâm, chia sẻ và hình thành thói quen đọc sách."],"gc":""},{"d":3,"date":"2026-09-17","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"13","bai":"Viết: Viết bài văn kể chuyện sáng tạo","dc":[],"gc":""},{"d":4,"date":"2026-09-18","p":1,"mon":"Toán","cls":"s-toan","pl2a":"10","bai":"Bài 5. Ôn tập các phép tính với phân số (Tiết 3)","dc":[],"gc":""},{"d":4,"date":"2026-09-18","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"14","bai":"Nói và nghe: Những câu chuyện thú vị","dc":[],"gc":""},{"d":4,"date":"2026-09-18","p":3,"mon":"Toán TC","cls":"s-tc","pl2a":"1","bai":"T(TC): Ôn tập về phân số","dc":[],"gc":""},{"d":4,"date":"2026-09-18","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"6","bai":"SHL: Tiến bộ trong việc nhà","dc":["Tích hợp AI (5.A1.1): Nhận biết các ứng dụng AI như robot hút bụi, máy rửa bát giúp thực hiện các việc lặp đi lặp lại để hỗ trợ con người."],"gc":""}]},{"w":3,"title":"TUẦN 3: Từ ngày 21 tháng 9 đến ngày 25 tháng 9 năm 2026","range":"21/09 – 25/09/2026","startDate":"2026-09-21","endDate":"2026-09-25","lessons":[{"d":0,"date":"2026-09-21","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"7","bai":"Niềm vui nhân đôi, nỗi buồn chia","dc":[],"gc":""},{"d":0,"date":"2026-09-21","p":3,"mon":"Toán","cls":"s-toan","pl2a":"11","bai":"Bài 6. Cộng, trừ hai phân số khác mẫu số (Tiết 1)","dc":["Nghỉ học theo CV số 150/TB-BTC Hội trại thu năm 2026 của xã Yên Thủy, học bù vào ngày thứ 7 ngày 26/9/2026"],"gc":""},{"d":0,"date":"2026-09-21","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"15","bai":"Đọc: Tiếng hạt nảy mầm","dc":[],"gc":""},{"d":0,"date":"2026-09-21","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"16","bai":"LT\u0026C: Luyện tập về đại từ","dc":["NLS: 1.2.CB2a - HS xem video quá trình hạt nảy mầm, nhận biết kênh giáo dục tin cậy"],"gc":""},{"d":0,"date":"2026-09-21","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"5","bai":"Bài 2: Thiên nhiên Việt Nam (Tiết 3)","dc":[],"gc":""},{"d":0,"date":"2026-09-21","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"5","bai":"Bài 2: Ô nhiễm, xói mòn đất và bảo vệ môi trường đất (tiết 3)","dc":[],"gc":""},{"d":1,"date":"2026-09-22","p":2,"mon":"Toán","cls":"s-toan","pl2a":"12","bai":"Bài 6. Cộng, trừ hai phân số khác mẫu số (Tiết 2)","dc":["Tiết kiệm và bảo vệ nguồn nước: Từ tình huống lượng nước trong bình, giáo dục học sinh sử dụng nước vừa đủ, khóa vòi sau khi dùng và không làm bẩn nguồn nước"],"gc":""},{"d":1,"date":"2026-09-22","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"17","bai":"Viết: Đánh giá, chỉnh sửa bài văn kể chuyện sáng tạo","dc":["Nghỉ học theo CV số 150/TB-BTC Hội trại thu năm 2026 của xã Yên Thủy, học bù vào chủ nhật ngày 27/9/2026"],"gc":""},{"d":1,"date":"2026-09-22","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"8","bai":"CĐ 1: Em lớn lên mỗi ngày: “Cân bằng cảm xúc”","dc":["Tích hợp NLS 1.1.CB2b: Tìm thông tin qua tìm kiếm đơn giản. HS tìm kiếm những câu chuyện truyền cảm hứng về sự sẻ chia trên các website giáo dục chính thống để giới thiệu với bạn."],"gc":""},{"d":1,"date":"2026-09-22","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"6","bai":"Bài 3: Hỗn hợp và dung dịch (tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-09-23","p":2,"mon":"Toán","cls":"s-toan","pl2a":"13","bai":"Bài 7. Hỗn số (Tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-09-23","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"18","bai":"Đọc: Ngôi sao sân cỏ ( T1)","dc":["Lý tưởng cách mạng, đạo đức, lối sống: Giáo dục tinh thần trung thực, fair-play, tôn trọng luật chơi và biết cổ vũ văn minh. Quyền con người: Lồng ghép quyền được vui chơi, rèn luyện thể thao trong môi trường an toàn, bình đẳng"],"gc":""},{"d":2,"date":"2026-09-23","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"19","bai":"Đọc: Ngôi sao sân cỏ ( T2)","dc":["Lý tưởng cách mạng, đạo đức, lối sống: Giáo dục tinh thần trung thực, fair-play, tôn trọng luật chơi và biết cổ vũ văn minh. Quyền con người: Lồng ghép quyền được vui chơi, rèn luyện thể thao trong môi trường an toàn, bình đẳng"],"gc":""},{"d":2,"date":"2026-09-23","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"6","bai":"Bài 2: Thiên nhiên Việt Nam (Tiết 4)","dc":[],"gc":""},{"d":3,"date":"2026-09-24","p":3,"mon":"Toán","cls":"s-toan","pl2a":"14","bai":"Bài 7. Hỗn số (Tiết 2)","dc":["T/h Năng lực số 1.1.CB2b: Học sinh tra cứu một số thông tin thực tế có liên quan đến hỗn số để nhận biết cách dùng hỗn số trong đời sống."],"gc":""},{"d":3,"date":"2026-09-24","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"20","bai":"Viết: Tìm hiểu cách viết báo cáo công việc","dc":["AI: 5.A1.1 - Tìm hiểu công nghệ VAR/AI hỗ trợ trọng tài xác định tình huống chính xác, công bằng."],"gc":""},{"d":4,"date":"2026-09-25","p":1,"mon":"Toán","cls":"s-toan","pl2a":"15","bai":"Bài 8. Ôn tập hình học và đo lường (T1)","dc":[],"gc":""},{"d":4,"date":"2026-09-25","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"21","bai":"Đọc mở rộng: Đọc bài thơ viết về trẻ em.","dc":[],"gc":""},{"d":4,"date":"2026-09-25","p":3,"mon":"TC TV","cls":"s-tc","pl2a":"2","bai":"Ôn tập về Đại từ","dc":[],"gc":""},{"d":4,"date":"2026-09-25","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"9","bai":"Thực hành cân bằng cảm xúc","dc":[],"gc":""}]},{"w":4,"title":"TUẦN 4: Từ ngày 28 tháng 9 đến ngày 02 tháng 10 năm 2026","range":"28/09 – 02/10/2026","startDate":"2026-09-28","endDate":"2026-10-02","lessons":[{"d":0,"date":"2026-09-28","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"10","bai":"Sự trưởng thành của học sinh lớp 5","dc":[],"gc":""},{"d":0,"date":"2026-09-28","p":3,"mon":"Toán","cls":"s-toan","pl2a":"16","bai":"Bài 8. Ôn tập hình học và đo lường (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-09-28","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"22","bai":"Đọc: Bộ sưu tập độc đáo","dc":[],"gc":""},{"d":0,"date":"2026-09-28","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"23","bai":"LT\u0026C: Luyện tập về đại từ (tiếp theo)","dc":[],"gc":""},{"d":0,"date":"2026-09-28","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"7","bai":"Bài 3: Biển, đảo Việt Nam (Tiết 1)","dc":["LG QPAN: Giới thiệu chủ quyền, quyền chủ quyền biển đảo của VN"],"gc":""},{"d":0,"date":"2026-09-28","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"7","bai":"Bài 3: Hỗn hợp và dung dịch (tiết 2)","dc":["Tích hợp STEM: Tách muối ra khỏi dung dịch"],"gc":""},{"d":1,"date":"2026-09-29","p":2,"mon":"Toán","cls":"s-toan","pl2a":"17","bai":"Bài 9. Luyện tập chung (tiết 1)","dc":[],"gc":""},{"d":1,"date":"2026-09-29","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"24","bai":"Viết: Viết báo cáo công việc","dc":[],"gc":""},{"d":1,"date":"2026-09-29","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"11","bai":"CĐ 1: Em lớn lên mỗi ngày: “Thể hiện cảm xúc phù hợp”","dc":[],"gc":""},{"d":1,"date":"2026-09-29","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"8","bai":"Bài 4: Đặc điểm của chất ở trạng thái rắn, lỏng, khí. sự biến đổi trạng thái của chất (tiết 1)","dc":["Tích hợp AI 5.C4.1: HS dùng Scratch hoặc phiếu lệnh mô phỏng cấu trúc “nếu... thì...”, ví dụ: nếu nhiệt độ dưới 0°C thì nước lỏng chuyển thành nước đá"],"gc":""},{"d":2,"date":"2026-09-30","p":2,"mon":"Toán","cls":"s-toan","pl2a":"18","bai":"Bài 9. Luyện tập chung (tiết 2)","dc":["T/h Năng lực số 2.1.CB2a: Học sinh trao đổi cách giải bài toán qua nhóm lớp hoặc nền tảng học tập trực tuyến để chia sẻ và hoàn thiện lời giải."],"gc":""},{"d":2,"date":"2026-09-30","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"25","bai":"Đọc: Hành tinh kì lạ( T1)","dc":["Lý tưởng cách mạng, đạo đức, lối sống: Giáo dục trách nhiệm khi sáng tạo công nghệ, biết dùng tri thức để phục vụ con người và cộng đồng."],"gc":""},{"d":2,"date":"2026-09-30","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"26","bai":"Đọc: Hành tinh kì lạ( T2)","dc":["Lý tưởng cách mạng, đạo đức, lối sống: Giáo dục trách nhiệm khi sáng tạo công nghệ, biết dùng tri thức để phục vụ con người và cộng đồng."],"gc":""},{"d":2,"date":"2026-09-30","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"8","bai":"Bài 3: Biển, đảo Việt Nam (Tiết 2)","dc":["Tích hợp AI 5.C4.2: HS dùng AI Search sưu tầm tư liệu, bằng chứng lịch sử khẳng định chủ quyền biển đảo Việt Nam."],"gc":""},{"d":3,"date":"2026-10-01","p":3,"mon":"Toán","cls":"s-toan","pl2a":"19","bai":"Bài 9. Luyện tập chung (tiết 3)","dc":[],"gc":""},{"d":3,"date":"2026-10-01","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"27","bai":"Viết: Đánh giá, chỉnh sửa báo cáo công việc","dc":[],"gc":""},{"d":4,"date":"2026-10-02","p":1,"mon":"Toán","cls":"s-toan","pl2a":"20","bai":"Bài 10. Khái niệm số thập phân (Tiết 1)","dc":[],"gc":""},{"d":4,"date":"2026-10-02","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"28","bai":"Nói và nghe: Những điểm vui chơi lí thú","dc":[],"gc":""},{"d":4,"date":"2026-10-02","p":3,"mon":"Toán TC","cls":"s-tc","pl2a":"2","bai":"Ôn tập hình học và đo lường","dc":[],"gc":""},{"d":4,"date":"2026-10-02","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"12","bai":"Khả năng kiểm soát cảm xúc","dc":[],"gc":""}]},{"w":5,"title":"TUẦN 5: Từ ngày 05 tháng 10 đến ngày 09 tháng 10 năm 2026","range":"05/10 – 09/10/2026","startDate":"2026-10-05","endDate":"2026-10-09","lessons":[{"d":0,"date":"2026-10-05","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"13","bai":"SHDC: Vui trung thu cùng bạn","dc":[],"gc":""},{"d":0,"date":"2026-10-05","p":3,"mon":"Toán","cls":"s-toan","pl2a":"21","bai":"Bài 10. Khái niệm số thập phân (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-10-05","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"29","bai":"Đọc: Trước cổng trời","dc":[],"gc":""},{"d":0,"date":"2026-10-05","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"30","bai":"Luyện từ và câu: Từ đồng nghĩa","dc":[],"gc":""},{"d":0,"date":"2026-10-05","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"9","bai":"Bài 4: Dân cư và dân tộc ở Việt Nam (Tiết 1)","dc":["LG QPAN: GD tình yêu quê hương, yêu HB, yêu Tổ quốc VN XHCN. Giáo dục tình đoàn kết, tương trợ giúp đỡ nhau."],"gc":""},{"d":0,"date":"2026-10-05","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"9","bai":"Bài 4: Đặc điểm của chất ở trạng thái rắn, lỏng, khí. sự biến đổi trạng thái của chất (tiết 2)","dc":[],"gc":""},{"d":1,"date":"2026-10-06","p":2,"mon":"Toán","cls":"s-toan","pl2a":"22","bai":"Bài 10. Khái niệm số thập phân (Tiết 3)","dc":[],"gc":""},{"d":1,"date":"2026-10-06","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"31","bai":"Tìm hiểu cách viết bài văn tả phong cảnh","dc":[],"gc":""},{"d":1,"date":"2026-10-06","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"14","bai":"CĐ 2: Giữ gìn tình bạn : “ Các vấn đề nảy sinh trong mối quan hệ bạn bè và cách giải quyết ”","dc":[],"gc":""},{"d":1,"date":"2026-10-06","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"10","bai":"Bài 5: Sự biến đổi hoá học của chất (tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-10-07","p":2,"mon":"Toán","cls":"s-toan","pl2a":"23","bai":"Bài 11. So sánh các số thập phân (Tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-10-07","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"32","bai":"Đọc: Kì diệu rừng xanh","dc":["TH GĐP: Bảo vệ tài nguyên rừng ở tỉnh Phú Thọ"],"gc":""},{"d":2,"date":"2026-10-07","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"33","bai":"Đọc: Kì diệu rừng xanh","dc":[],"gc":""},{"d":2,"date":"2026-10-07","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"10","bai":"Bài 4: Dân cư và dân tộc ở Việt Nam (Tiết 2)","dc":[],"gc":""},{"d":3,"date":"2026-10-08","p":3,"mon":"Toán","cls":"s-toan","pl2a":"24","bai":"Bài 11. So sánh các số thập phân (Tiết 2)","dc":[],"gc":""},{"d":3,"date":"2026-10-08","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"34","bai":"Viết: Tìm hiểu cách viết bài văn tả phong cảnh (tiếp theo)","dc":[],"gc":""},{"d":4,"date":"2026-10-09","p":1,"mon":"Toán","cls":"s-toan","pl2a":"25","bai":"Bài 12. Viết số đo đại lượng dưới dạng số thập phân (T 1)","dc":[],"gc":""},{"d":4,"date":"2026-10-09","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"35","bai":"Đọc mở rộng: Đọc sách báo KH nói về động vật hoang dã.","dc":[],"gc":""},{"d":4,"date":"2026-10-09","p":3,"mon":"TC TV","cls":"s-tc","pl2a":"3","bai":"Ôn luyện về từ đồng nghĩa","dc":[],"gc":""},{"d":4,"date":"2026-10-09","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"15","bai":"SHL: Thực hành giải quyết vấn đề nảy sinh trong tình bạn","dc":[],"gc":""}]},{"w":6,"title":"TUẦN 6: Từ ngày 12 tháng 10 đến ngày 16 tháng 10 năm 2026","range":"12/10 – 16/10/2026","startDate":"2026-10-12","endDate":"2026-10-16","lessons":[{"d":0,"date":"2026-10-12","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"16","bai":"SHDC: Sách bút đồng hành cùng em","dc":[],"gc":""},{"d":0,"date":"2026-10-12","p":3,"mon":"Toán","cls":"s-toan","pl2a":"26","bai":"Bài 12. Viết số đo đại lượng dưới dạng số thập phân (Tiết 2)","dc":["BVMT: Khai thác số đo nồng độ bụi, chất lượng không khí hoặc lượng rác thải ở dạng số thập phân; giáo dục học sinh có ý thức bảo vệ môi trường sống"],"gc":""},{"d":0,"date":"2026-10-12","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"36","bai":"Đọc: Hang Sơn Đoòng - Những điều kì thú","dc":[],"gc":""},{"d":0,"date":"2026-10-12","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"37","bai":"Luyện từ và câu: Luyện tập về từ đồng nghĩa","dc":[],"gc":""},{"d":0,"date":"2026-10-12","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"11","bai":"Bài 4: Dân cư và dân tộc ở Việt Nam (Tiết 3)","dc":[],"gc":""},{"d":0,"date":"2026-10-12","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"11","bai":"Bài 5: Sự biến đổi hoá học của chất (tiết 2)","dc":[],"gc":""},{"d":1,"date":"2026-10-13","p":2,"mon":"Toán","cls":"s-toan","pl2a":"27","bai":"Bài 12. Viết số đo đại lượng dưới dạng số thập phân (T3)","dc":[],"gc":""},{"d":1,"date":"2026-10-13","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"38","bai":"Viết mở bài và kết bài cho bài văn tả phong cảnh","dc":[],"gc":""},{"d":1,"date":"2026-10-13","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"17","bai":"CĐ2: Giữ gìn tình bạn : “ Những vấn đề nảy sinh giữa tình bạn trong học tập và rèn luyện ”","dc":["Tích hợp QCN: HS biết trong quan hệ bạn bè, mỗi bạn đều có quyền được an toàn, được tôn trọng, không bị bắt nạt, cô lập; khi có mâu thuẫn cần trao đổi công bằng và nhờ người lớn hỗ trợ khi cần."],"gc":""},{"d":1,"date":"2026-10-13","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"12","bai":"Bài 6: Ôn tập chủ đề chất","dc":[],"gc":""},{"d":2,"date":"2026-10-14","p":2,"mon":"Toán","cls":"s-toan","pl2a":"28","bai":"Bài 13. Làm tròn số thập phân (Tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-10-14","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"39","bai":"Đọc: Những hòn đảo trên vịnh Hạ Long","dc":["QPAN: Lồng ghép tình yêu biển đảo, ý thức giữ gìn chủ quyền, tài nguyên và vẻ đẹp vùng biển Việt Nam.."],"gc":""},{"d":2,"date":"2026-10-14","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"40","bai":"Đọc: Những hòn đảo trên vịnh Hạ Long","dc":[],"gc":""},{"d":2,"date":"2026-10-14","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"12","bai":"Bài 5: Nhà nước Văn Lang, Nhà nước Âu Lạc (Tiết 1)","dc":["LG QPAN:GD Niềm tự hào tự tôn dân tộc, lòng biết ơn các anh hùng, liệt sĩ trong xây dựng và bảo vệ Tổ quốc. Bảo vệ an ninh quốc gia, giữ gìn trật tự an toàn XH."],"gc":""},{"d":3,"date":"2026-10-15","p":3,"mon":"Toán","cls":"s-toan","pl2a":"29","bai":"Bài 13. Làm tròn số thập phân (Tiết 2)","dc":[],"gc":""},{"d":3,"date":"2026-10-15","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"41","bai":"Viết: Quan sát phong cảnh","dc":[],"gc":""},{"d":4,"date":"2026-10-16","p":1,"mon":"Toán","cls":"s-toan","pl2a":"30","bai":"Luyện tập chung (Tiết 1)","dc":[],"gc":""},{"d":4,"date":"2026-10-16","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"42","bai":"Nói và nghe: Bảo tồn động vật hoang dã","dc":[],"gc":""},{"d":4,"date":"2026-10-16","p":3,"mon":"TC Toán","cls":"s-tc","pl2a":"2","bai":"Ôn viết số đo đại lượng dưới dạng STP","dc":[],"gc":""},{"d":4,"date":"2026-10-16","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"18","bai":"SHL: Hợp tác để thực hiện sản phẩm chung","dc":[],"gc":""}]},{"w":7,"title":"TUẦN 7: Từ ngày 19 tháng 10 đến ngày 23 tháng 10 năm 2026","range":"19/10 – 23/10/2026","startDate":"2026-10-19","endDate":"2026-10-23","lessons":[{"d":0,"date":"2026-10-19","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"19","bai":"SHDC: Ngày hội trao đổi sách","dc":[],"gc":""},{"d":0,"date":"2026-10-19","p":3,"mon":"Toán","cls":"s-toan","pl2a":"31","bai":"Bài 14. Luyện tập chung (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-10-19","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"43","bai":"Đọc: Mầm non","dc":[],"gc":""},{"d":0,"date":"2026-10-19","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"44","bai":"Luyện từ và câu: Từ đa nghĩa","dc":[],"gc":""},{"d":0,"date":"2026-10-19","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"13","bai":"Bài 5: Nhà nước Văn Lang, Nhà nước Âu Lạc (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-10-19","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"13","bai":"Bài 7: Vai trò của năng lượng (tiết 1)","dc":[],"gc":""},{"d":1,"date":"2026-10-20","p":2,"mon":"Toán","cls":"s-toan","pl2a":"32","bai":"Bài 15. Ki-lô-mét vuông. Héc-ta (Tiết 1)","dc":[],"gc":""},{"d":1,"date":"2026-10-20","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"45","bai":"Viết: Lập dàn ý cho bài văn tả phong cảnh","dc":[],"gc":""},{"d":1,"date":"2026-10-20","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"20","bai":"Chủ đề 2: Giữ gìn tình bạn. “Giữ gìn tình bạn”","dc":["Tích hợp QCN: HS nhận biết quyền được kết bạn, được tôn trọng trong quan hệ bạn bè; biết quan tâm, giúp đỡ bạn đúng cách, không ép buộc, không cô lập hoặc nói xấu bạn."],"gc":""},{"d":1,"date":"2026-10-20","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"14","bai":"Bài 7: Vai trò của năng lượng (tiết 2)","dc":[],"gc":""},{"d":2,"date":"2026-10-21","p":2,"mon":"Toán","cls":"s-toan","pl2a":"33","bai":"Bài 15. Ki-lô-mét vuông. Héc-ta (Tiết 2)","dc":["BVMT: Dùng số liệu diện tích rừng, vườn quốc gia hoặc đất xanh để giáo dục học sinh ý thức bảo vệ tài nguyên thiên nhiên."],"gc":""},{"d":2,"date":"2026-10-21","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"46","bai":"Đọc: Những ngọn núi nóng rẫy","dc":[],"gc":""},{"d":2,"date":"2026-10-21","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"47","bai":"Đọc: Những ngọn núi nóng rẫy","dc":[],"gc":""},{"d":2,"date":"2026-10-21","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"14","bai":"Bài 5: Nhà nước Văn Lang, Nhà nước Âu Lạc (Tiết 3)","dc":["GDĐP: CĐ6: Nước Văn Lang: - Biết được sự ra đời của Nhà nước Văn Lang - Kể lại được một số truyền thuyết liên quan đến thời kì này để hiểu bối cảnh lịch sử ra đời của Nhà nước đầu tiên."],"gc":""},{"d":3,"date":"2026-10-22","p":3,"mon":"Toán","cls":"s-toan","pl2a":"34","bai":"Bài 16. Các đơn vị đo diện tích (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-10-22","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"48","bai":"Viết: Viết đoạn văn tả phong cảnh","dc":[],"gc":""},{"d":4,"date":"2026-10-23","p":1,"mon":"Toán","cls":"s-toan","pl2a":"35","bai":"Bài 16. Các đơn vị đo diện tích (Tiết 2)","dc":[],"gc":""},{"d":4,"date":"2026-10-23","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"49","bai":"Đọc mở rộng: Đọc bài: Lợi ích từ núi lửa","dc":[],"gc":""},{"d":4,"date":"2026-10-23","p":3,"mon":"TC TV","cls":"s-tc","pl2a":"4","bai":"Ôn: Viết mở bài và kết bài cho bài văn tả phong cảnh","dc":[],"gc":""},{"d":4,"date":"2026-10-23","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"21","bai":"SHL: Nuôi dưỡng tình bạn","dc":[],"gc":""}]},{"w":8,"title":"TUẦN 8: Từ ngày 26 tháng 10 đến ngày 30 tháng 10 năm 2026","range":"26/10 – 30/10/2026","startDate":"2026-10-26","endDate":"2026-10-30","lessons":[{"d":0,"date":"2026-10-26","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"22","bai":"SHDC: Trò chuyện về chủ đề \"Khoa học sáng tạo\"","dc":[],"gc":""},{"d":0,"date":"2026-10-26","p":3,"mon":"Toán","cls":"s-toan","pl2a":"36","bai":"Bài 17. Thực hành và trải nghiệm với một số đơn vị đo đại lượng","dc":["Giảm 01 tiết để kiểm tra định kì giữa học kì 1 (dạy trong một tiết)"],"gc":""},{"d":0,"date":"2026-10-26","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"50","bai":"Đọc: Bài ca về mặt trời","dc":[],"gc":""},{"d":0,"date":"2026-10-26","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"51","bai":"Luyện từ và câu: Luyện tập về từ đa nghĩa","dc":[],"gc":""},{"d":0,"date":"2026-10-26","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"15","bai":"Bài 6: Vương quốc Phù Nam","dc":[],"gc":""},{"d":0,"date":"2026-10-26","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"15","bai":"Bài 8: Sử dụng năng lượng điện (tiết 1)","dc":[],"gc":""},{"d":1,"date":"2026-10-27","p":2,"mon":"Toán","cls":"s-toan","pl2a":"37","bai":"Bài 18. Luyện tập chung (Tiết 1)","dc":[],"gc":""},{"d":1,"date":"2026-10-27","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"52","bai":"Viết: Viết bài văn tả phong cảnh","dc":[],"gc":""},{"d":1,"date":"2026-10-27","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"23","bai":"Chủ đề 2: Giữ gìn tình bạn. Kế hoạch hoạt động \"Cùng làm nên kỉ niệm\"","dc":[],"gc":""},{"d":1,"date":"2026-10-27","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"16","bai":"Bài 8: Sử dụng năng lượng điện (tiết 2)","dc":[],"gc":""},{"d":2,"date":"2026-10-28","p":2,"mon":"Toán","cls":"s-toan","pl2a":"38","bai":"Bài 18. Luyện tập chung (Tiết 2)","dc":["- Đạo đức, lối sống: Qua bài toán diện tích nhà ở, khu sinh hoạt, giáo dục học sinh sống gọn gàng, sạch sẽ và biết giữ gìn không gian chung."],"gc":""},{"d":2,"date":"2026-10-28","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"53","bai":"Đọc: Xin chào, Xa-ha-ra","dc":[],"gc":""},{"d":2,"date":"2026-10-28","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"54","bai":"Đọc: Xin chào, Xa-ha-ra","dc":[],"gc":""},{"d":2,"date":"2026-10-28","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"16","bai":"Bài 7: Vương quốc Chăm-pa (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-10-29","p":3,"mon":"Toán","cls":"s-toan","pl2a":"39","bai":"Bài 19: Phép cộng số thập phân (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-10-29","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"55","bai":"Viết: Đánh giá, chỉnh sửa bài văn tả phong cảnh","dc":[],"gc":""},{"d":4,"date":"2026-10-30","p":1,"mon":"Toán","cls":"s-toan","pl2a":"40","bai":"Bài 19: Phép cộng số thập phân (Tiết 2)","dc":[],"gc":""},{"d":4,"date":"2026-10-30","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"56","bai":"Nói và nghe: Cảnh đẹp thiên nhiên","dc":[],"gc":""},{"d":4,"date":"2026-10-30","p":3,"mon":"TC Toán","cls":"s-tc","pl2a":"4","bai":"Ôn tập về các đơn vị đo diện tích, giải toán có lời văn","dc":[],"gc":""},{"d":4,"date":"2026-10-30","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"24","bai":"SHL: Cùng làm nên kỉ niệm","dc":["- Tích hợp NLS 1.3.CB2a: Xác định cách tổ chức, lưu trữ dữ liệu đơn giản. Nhóm trưởng lập bảng kế hoạch số (Excel/Sheets) để quản lý công việc, thời gian thực hiện hoạt động kỷ niệm của lớp."],"gc":""}]},{"w":9,"title":"TUẦN 9: Từ ngày 02 tháng 11 đến ngày 06 tháng 11 năm 2026","range":"02/11 – 06/11/2026","startDate":"2026-11-02","endDate":"2026-11-06","lessons":[{"d":0,"date":"2026-11-02","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"25","bai":"SHDC: Phát động tổ chức sự kiện về truyền thống tôn sư trọng đạo","dc":[],"gc":""},{"d":0,"date":"2026-11-02","p":3,"mon":"Toán","cls":"s-toan","pl2a":"41","bai":"Bài 20. Phép trừ số thập phân (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-11-02","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"57","bai":"Ôn tập giữa HKI (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-11-02","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"58","bai":"Ôn tập giữa HKI (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-11-02","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"17","bai":"Bài 7: Vương quốc Chăm-pa (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-11-02","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"17","bai":"Ôn tập, kiểm tra và đánh giá GHKI","dc":[],"gc":""},{"d":1,"date":"2026-11-03","p":2,"mon":"Toán","cls":"s-toan","pl2a":"42","bai":"Bài 20. Phép trừ số thập phân (Tiết 2)","dc":[],"gc":""},{"d":1,"date":"2026-11-03","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"59","bai":"Ôn tập giữa HKI (Tiết 3)","dc":[],"gc":""},{"d":1,"date":"2026-11-03","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"26","bai":"Chủ đề 3: Tôn sư trọng đạo: “Sự kiện về truyền thống tôn sư trọng đạo”","dc":["Tích hợp GDĐP chủ đề 2: giới thiệu một số anh hùng tiêu biểu trên quê hương qua các thời kì."],"gc":""},{"d":1,"date":"2026-11-03","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"18","bai":"Bài 9: Mạch điện đơn giản, vật dẫn điện và vật cách điện (T1)","dc":[],"gc":""},{"d":2,"date":"2026-11-04","p":2,"mon":"Toán","cls":"s-toan","pl2a":"43","bai":"Bài 21: Phép nhân số thập phân (Tiết 1)","dc":["Làm BT 1, 2, 3 tiết 1 (T72) + BT 3 tiết 3 (T75). Giảm 01 tiết để kiểm tra định kì GHK1."],"gc":""},{"d":2,"date":"2026-11-04","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"60","bai":"Ôn tập giữa HKI (Tiết 4)","dc":[],"gc":""},{"d":2,"date":"2026-11-04","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"61","bai":"Ôn tập giữa HKI (Tiết 5)","dc":[],"gc":""},{"d":2,"date":"2026-11-04","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"18","bai":"Ôn tập và kiểm tra đánh giá GHK1","dc":[],"gc":""},{"d":3,"date":"2026-11-05","p":3,"mon":"Toán","cls":"s-toan","pl2a":"44","bai":"Bài 21: Phép nhân số thập phân (Tiết 2)","dc":["Làm BT 1, 2, 3 tiết 2 (T74) + BT 2, 4 tiết 3 (T75). Giảm BT 1 (T75 vì có ND tương đồng với BT 1+2 Tr 74)."],"gc":""},{"d":3,"date":"2026-11-05","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"62","bai":"Kiểm tra định kì giữa học kì I","dc":[],"gc":""},{"d":4,"date":"2026-11-06","p":1,"mon":"Toán","cls":"s-toan","pl2a":"45","bai":"Kiểm tra định kì giữa học kì 1","dc":[],"gc":""},{"d":4,"date":"2026-11-06","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"63","bai":"Kiểm tra định kì giữa học kì I","dc":[],"gc":""},{"d":4,"date":"2026-11-06","p":3,"mon":"TC TV","cls":"s-tc","pl2a":"5","bai":"Ôn: Luyện tập về từ đa nghĩa","dc":[],"gc":""},{"d":4,"date":"2026-11-06","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"27","bai":"SHL: Giới thiệu về truyền thống nhà trường","dc":[],"gc":""}]},{"w":10,"title":"TUẦN 10: Từ ngày 09 tháng 11 đến ngày 13 tháng 11 năm 2026","range":"09/11 – 13/11/2026","startDate":"2026-11-09","endDate":"2026-11-13","lessons":[{"d":0,"date":"2026-11-09","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"28","bai":"SHDC: Các truyền thống của nhà trường","dc":[],"gc":""},{"d":0,"date":"2026-11-09","p":3,"mon":"Toán","cls":"s-toan","pl2a":"46","bai":"Bài 22: Phép chia số thập phân (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-11-09","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"64","bai":"Đọc: Thư gửi các học sinh","dc":["QPAN: Liên hệ trách nhiệm của thế hệ trẻ trong giữ gìn thành quả độc lập, yêu Tổ quốc và có ý thức học tập vì tương lai đất nước."],"gc":""},{"d":0,"date":"2026-11-09","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"65","bai":"LTVC: Sử dụng từ điển","dc":[],"gc":""},{"d":0,"date":"2026-11-09","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"19","bai":"Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-11-09","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"19","bai":"Bài 9: Mạch điện đơn giản, vật dẫn điện và vật cách điện (tiết 2)","dc":["Bài học STEM: Mạch điện đơn giản"],"gc":""},{"d":1,"date":"2026-11-10","p":2,"mon":"Toán","cls":"s-toan","pl2a":"47","bai":"Bài 22: Phép chia số thập phân (Tiết 2)","dc":["- Năng lực số 2.1.CB2a: Sử dụng máy tính cầm tay hoặc ứng dụng Calculator để kiểm tra kết quả phép chia sau khi đã tính tay."],"gc":""},{"d":1,"date":"2026-11-10","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"66","bai":"Viết: Tìm hiểu cách viết đoạn văn giới thiệu nhân vật trong một cuốn sách","dc":["AI: 5.A3.1 - Sử dụng chatbot AI giải nghĩa từ khó trong thư của Bác Hồ; rèn thói quen kiểm chứng thông tin"],"gc":""},{"d":1,"date":"2026-11-10","p":4,"mon":"Toán","cls":"s-toan","pl2a":"48","bai":"Bài 22: Phép chia số thập phân (Tiết 3)","dc":[],"gc":""},{"d":1,"date":"2026-11-10","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"20","bai":"Bài 10: Năng lượng chất đốt (tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-11-11","p":2,"mon":"Toán","cls":"s-toan","pl2a":"49","bai":"Bài 22: Phép chia số thập phân (Tiết 4)","dc":[],"gc":""},{"d":2,"date":"2026-11-11","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"67","bai":"Đọc: Tấm gương tự học","dc":[],"gc":""},{"d":2,"date":"2026-11-11","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"68","bai":"Đọc: Tấm gương tự học","dc":[],"gc":""},{"d":2,"date":"2026-11-11","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"20","bai":"Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc (Tiết 2)","dc":[],"gc":""},{"d":3,"date":"2026-11-12","p":3,"mon":"Toán","cls":"s-toan","pl2a":"50","bai":"Bài 23. Nhân, chia số thập phân với 10; 100; 1000;... hoặc với 0,1; 0,01; 0,001… (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-11-12","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"69","bai":"Viết: Tìm ý cho đoạn văn giới thiệu nhân vật trong một cuốn sách","dc":[],"gc":""},{"d":4,"date":"2026-11-13","p":1,"mon":"Toán","cls":"s-toan","pl2a":"51","bai":"Bài 23. Nhân, chia số thập phân với 10; 100; 1000;... hoặc với 0,1; 0,01; 0,001… (Tiết 1)","dc":[],"gc":""},{"d":4,"date":"2026-11-13","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"70","bai":"Đọc mở rộng: Đọc câu chuyện về nhà trường, thầy cô, học sinh.","dc":[],"gc":""},{"d":4,"date":"2026-11-13","p":3,"mon":"TC Toán","cls":"s-tc","pl2a":"5","bai":"Ôn: Phép chia số thập phân","dc":[],"gc":""},{"d":4,"date":"2026-11-13","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"30","bai":"SHL: Giải quyết một số vấn đề nảy sinh trong mối quan hệ thầy trò","dc":[],"gc":""}]},{"w":11,"title":"TUẦN 11: Từ ngày 16 tháng 11 đến ngày 20 tháng 11 năm 2026","range":"16/11 – 20/11/2026","startDate":"2026-11-16","endDate":"2026-11-20","lessons":[{"d":0,"date":"2026-11-16","p":1,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"71","bai":"Đọc: Trải nghiệm để sáng tạo","dc":[],"gc":""},{"d":0,"date":"2026-11-16","p":3,"mon":"Toán","cls":"s-toan","pl2a":"52","bai":"Bài 24. Luyện tập chung (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-11-16","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"72","bai":"LTVC: Luyện tập sử dụng từ điển","dc":[],"gc":""},{"d":0,"date":"2026-11-16","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"73","bai":"Viết: Viết đoạn văn giới thiệu nhân vật trong một cuốn sách","dc":[],"gc":""},{"d":0,"date":"2026-11-16","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"21","bai":"Bài 9: Triều Lý và việc định đô ở Thăng Long (Tiết 1)","dc":[],"gc":""},{"d":0,"date":"2026-11-16","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"21","bai":"Bài 10: Năng lượng chất đốt (tiết 2)","dc":["LG: Kĩ năng phòng cháy chữa cháy và cứu nạn cứu hộ cho HS;"],"gc":"Liên hệ"},{"d":1,"date":"2026-11-17","p":2,"mon":"Toán","cls":"s-toan","pl2a":"53","bai":"Bài 24. Luyện tập chung (Tiết 2)","dc":[],"gc":""},{"d":1,"date":"2026-11-17","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"74","bai":"Đọc: Khổ luyện thành tài","dc":[],"gc":""},{"d":1,"date":"2026-11-17","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"75","bai":"Đọc: Khổ luyện thành tài","dc":[],"gc":""},{"d":1,"date":"2026-11-17","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"22","bai":"Bài 11: Sử dụng năng lượng mặt trời, năng lượng gió, năng lượng nước chảy (tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-11-18","p":2,"mon":"Toán","cls":"s-toan","pl2a":"54","bai":"Bài 24. Luyện tập chung (Tiết 3)","dc":[],"gc":""},{"d":2,"date":"2026-11-18","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"76","bai":"Viết: Đánh giá, chỉnh sửa đoạn văn giới thiệu nhân vật trong một cuốn sách","dc":[],"gc":""},{"d":2,"date":"2026-11-18","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"77","bai":"Nói và nghe: Cuốn sách tôi yêu","dc":[],"gc":""},{"d":2,"date":"2026-11-18","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"22","bai":"Bài 9: Triều Lý và việc định đô ở Thăng Long (Tiết 2)","dc":["Tích hợp Lý tưởng cách mạng, đạo đức, lối sống: Bồi dưỡng ý thức tự hào về Thăng Long – Hà Nội nghìn năm văn hiến."],"gc":""},{"d":3,"date":"2026-11-19","p":3,"mon":"Toán","cls":"s-toan","pl2a":"55","bai":"Bài 25. Hình tam giác. Diện tích hình tam giác (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-11-19","p":4,"mon":"TC TV","cls":"s-tc","pl2a":"6","bai":"Ôn: Viết đoạn văn giới thiệu nhân vật trong một cuốn sách","dc":[],"gc":""},{"d":4,"date":"2026-11-20","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"29","bai":"Chủ đề: Biết ơn thầy cô giáo","dc":[],"gc":""},{"d":4,"date":"2026-11-20","p":2,"mon":"HĐTN","cls":"s-hdtn","pl2a":"31","bai":"Chủ đề: Biết ơn thầy cô giáo","dc":[],"gc":""},{"d":4,"date":"2026-11-20","p":3,"mon":"HĐTN","cls":"s-hdtn","pl2a":"32","bai":"Chủ đề: Biết ơn thầy cô giáo","dc":[],"gc":""},{"d":4,"date":"2026-11-20","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"33","bai":"Chủ đề: Biết ơn thầy cô giáo","dc":[],"gc":""}]},{"w":12,"title":"TUẦN 12: Từ ngày 23 tháng 11 đến ngày 27 tháng 11 năm 2026","range":"23/11 – 27/11/2026","startDate":"2026-11-23","endDate":"2026-11-27","lessons":[{"d":0,"date":"2026-11-23","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"34","bai":"SHDC: Lễ kỉ niệm ngày nhà giáo Việt Nam 20-11","dc":[],"gc":""},{"d":0,"date":"2026-11-23","p":3,"mon":"Toán","cls":"s-toan","pl2a":"56","bai":"Bài 25. Hình tam giác. Diện tích hình tam giác (Tiết 2)","dc":[],"gc":""},{"d":0,"date":"2026-11-23","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"78","bai":"Đọc: Thế giới trong trang sách","dc":[],"gc":""},{"d":0,"date":"2026-11-23","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"79","bai":"LTVC: Dấu gạch ngang","dc":[],"gc":""},{"d":0,"date":"2026-11-23","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"23","bai":"Bài 9: Triều Lý và việc định đô ở Thăng Long (Tiết 3)","dc":["QCN: HS hiểu mỗi người có quyền được tìm hiểu, gìn giữ di sản văn hóa dân tộc và có trách nhiệm bảo vệ di sản chung"],"gc":""},{"d":0,"date":"2026-11-23","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"23","bai":"Bài 11: Sử dụng năng lượng mặt trời, năng lượng gió, năng lượng nước chảy (tiết 2)","dc":[],"gc":""},{"d":1,"date":"2026-11-24","p":2,"mon":"Toán","cls":"s-toan","pl2a":"57","bai":"Bài 25. Hình tam giác. Diện tích hình tam giác (Tiết 3)","dc":[],"gc":"Dạy sáng thứ bày"},{"d":1,"date":"2026-11-24","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"80","bai":"Viết: Tìm hiểu cách viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện","dc":[],"gc":""},{"d":1,"date":"2026-11-24","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"35","bai":"Chủ đề 3: Tôn sư trọng đạo: Chuẩn bị chào mừng ngày nhà giáo Việt Nam 20-11","dc":["Tích hợp AI (5.A3.1): Vận dụng công cụ tìm kiếm thông minh để lựa chọn các bài hát, hình ảnh trang trí báo tường an toàn và hiệu quả."],"gc":""},{"d":1,"date":"2026-11-24","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"24","bai":"Bài 11: Sử dụng năng lượng mặt trời, năng lượng gió, năng lượng nước chảy (tiết 3)","dc":[],"gc":"Dạy chiều thứ sáu"},{"d":2,"date":"2026-11-25","p":2,"mon":"Toán","cls":"s-toan","pl2a":"58","bai":"Bài 25. Hình tam giác. Diện tích hình tam giác (Tiết 4)","dc":[],"gc":""},{"d":2,"date":"2026-11-25","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"81","bai":"Đọc: Từ những câu chuyện ấu thơ","dc":[],"gc":""},{"d":2,"date":"2026-11-25","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"82","bai":"Đọc: Từ những câu chuyện ấu thơ","dc":[],"gc":""},{"d":2,"date":"2026-11-25","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"24","bai":"Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông – Nguyên xâm lược (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-11-26","p":3,"mon":"Toán","cls":"s-toan","pl2a":"59","bai":"Bài 26. Hình thang. Diện tích hình thang (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-11-26","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"83","bai":"Viết: Tìm ý cho đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện","dc":[],"gc":""},{"d":4,"date":"2026-11-27","p":1,"mon":"Toán","cls":"s-toan","pl2a":"60","bai":"Bài 26. Hình thang. Diện tích hình thang (Tiết 2)","dc":[],"gc":""},{"d":4,"date":"2026-11-27","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"84","bai":"Đọc mở rộng: Đọc câu chuyện về tấm gương học tập hoặc những đóng góp của nhà khoa học.","dc":[],"gc":""},{"d":4,"date":"2026-11-27","p":3,"mon":"TC Toán","cls":"s-tc","pl2a":"6","bai":"Ôn: Diện tích hình tam giác","dc":[],"gc":""},{"d":4,"date":"2026-11-27","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"36","bai":"SHL: Chào mừng ngày nhà giáo Việt Nam 20-11","dc":[],"gc":""}]},{"w":13,"title":"TUẦN 13: Từ ngày 30 tháng 11 đến ngày 04 tháng 12 năm 2026","range":"30/11 – 04/12/2026","startDate":"2026-11-30","endDate":"2026-12-04","lessons":[{"d":0,"date":"2026-11-30","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"37","bai":"SHDC: Chủ động tham gia chi tiêu tiết kiệm","dc":[],"gc":""},{"d":0,"date":"2026-11-30","p":3,"mon":"Toán","cls":"s-toan","pl2a":"61","bai":"Bài 26. Hình thang. Diện tích hình thang (Tiết 3)","dc":[],"gc":""},{"d":0,"date":"2026-11-30","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"85","bai":"Đọc: Giới thiệu sách Dế Mèn phiêu lưu kí","dc":[],"gc":""},{"d":0,"date":"2026-11-30","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"86","bai":"LTVC: Luyện tập về dấu gạch ngang","dc":[],"gc":""},{"d":0,"date":"2026-11-30","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"25","bai":"Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông – Nguyên xâm lược (Tiết 2)","dc":["QPAN: HS nhận thức ý nghĩa của tinh thần cảnh giác, mưu trí, dũng cảm trong bảo vệ đất nước"],"gc":""},{"d":0,"date":"2026-11-30","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"25","bai":"Bài 12: Ôn tập chủ đề năng lượng","dc":[],"gc":""},{"d":1,"date":"2026-12-01","p":2,"mon":"Toán","cls":"s-toan","pl2a":"62","bai":"Bài 26. Hình thang. Diện tích hình thang (Tiết 4)","dc":[],"gc":""},{"d":1,"date":"2026-12-01","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"87","bai":"Viết: Viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện","dc":[],"gc":""},{"d":1,"date":"2026-12-01","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"38","bai":"Chủ đề 4: Quản lý chi tiêu và lập kế hoạch kinh doanh: “Sổ tay ghi chép chi tiêu trong gia đình”","dc":[],"gc":""},{"d":1,"date":"2026-12-01","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"26","bai":"Bài 13: Sinh sản của thực vật có hoa (tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-12-02","p":2,"mon":"Toán","cls":"s-toan","pl2a":"63","bai":"Bài 27. Đường tròn. Chu vi và diện tích hình tròn (Tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-12-02","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"88","bai":"Đọc: Tinh thần học tập của nhà Phi-lít","dc":[],"gc":""},{"d":2,"date":"2026-12-02","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"89","bai":"Đọc: Tinh thần học tập của nhà Phi-lít","dc":[],"gc":""},{"d":2,"date":"2026-12-02","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"26","bai":"Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông – Nguyên xâm lược (Tiết 3)","dc":["Tích hợp Lý tưởng cách mạng, đạo đức, lối sống: HS biết noi gương Trần Quốc Tuấn, Trần Quốc Toản; rèn ý chí, trách nhiệm với tập thể."],"gc":""},{"d":3,"date":"2026-12-03","p":3,"mon":"Toán","cls":"s-toan","pl2a":"64","bai":"Bài 27. Đường tròn. Chu vi và diện tích hình tròn (Tiết 2)","dc":[],"gc":""},{"d":3,"date":"2026-12-03","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"90","bai":"Viết: Đánh giá, chỉnh sửa đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện","dc":[],"gc":""},{"d":4,"date":"2026-12-04","p":1,"mon":"Toán","cls":"s-toan","pl2a":"65","bai":"Bài 27. Đường tròn. Chu vi và diện tích hình tròn (Tiết 3)","dc":[],"gc":""},{"d":4,"date":"2026-12-04","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"91","bai":"Nói và nghe: Lợi ích của tự học","dc":[],"gc":""},{"d":4,"date":"2026-12-04","p":3,"mon":"TC TV","cls":"s-tc","pl2a":"7","bai":"Ôn luyện cách viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện","dc":[],"gc":""},{"d":4,"date":"2026-12-04","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"39","bai":"SHL: Ghi chép chi tiêu","dc":[],"gc":""}]},{"w":14,"title":"TUẦN 14: Từ ngày 07 tháng 12 đến ngày 11 tháng 12 năm 2026","range":"07/12 – 11/12/2026","startDate":"2026-12-07","endDate":"2026-12-11","lessons":[{"d":0,"date":"2026-12-07","p":1,"mon":"HĐTN","cls":"s-hdtn","pl2a":"40","bai":"SHDC: Phát triển thư viện","dc":[],"gc":""},{"d":0,"date":"2026-12-07","p":3,"mon":"Toán","cls":"s-toan","pl2a":"66","bai":"Bài 27. Đường tròn. Chu vi và diện tích hình tròn (Tiết 4)","dc":[],"gc":""},{"d":0,"date":"2026-12-07","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"92","bai":"Đọc: Tiếng đàn ba-la-lai-ca trên sông Đà","dc":["TH GDĐP: Giới thiệu về nhà máy thủy điện HB, tỉnh Phú Thọ"],"gc":""},{"d":0,"date":"2026-12-07","p":5,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"93","bai":"LTVC: Biện pháp điệp từ, điệp ngữ","dc":[],"gc":""},{"d":0,"date":"2026-12-07","p":6,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"27","bai":"Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông – Nguyên xâm lược (Tiết 4)","dc":["QPAN: HS rút ra bài học giữ nước từ chiến thắng Bạch Đằng, biết trân trọng hòa bình hôm nay."],"gc":""},{"d":0,"date":"2026-12-07","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"27","bai":"Bài 13: Sinh sản của thực vật có hoa (tiết 2)","dc":[],"gc":""},{"d":1,"date":"2026-12-08","p":2,"mon":"Toán","cls":"s-toan","pl2a":"67","bai":"Bài 27. Đường tròn. Chu vi và diện tích hình tròn (Tiết 5)","dc":[],"gc":""},{"d":1,"date":"2026-12-08","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"94","bai":"Viết: Tìm hiểu cách viết đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ","dc":[],"gc":""},{"d":1,"date":"2026-12-08","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"41","bai":"Chủ đề 4: Quản lý chi tiêu và lập kế hoạch kinh doanh: “Ý tưởng kinh doanh”","dc":[],"gc":""},{"d":1,"date":"2026-12-08","p":7,"mon":"Khoa học","cls":"s-kh","pl2a":"28","bai":"Bài 14: Sự phát triển của cây con (tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-12-09","p":2,"mon":"Toán","cls":"s-toan","pl2a":"68","bai":"Bài 28. Thực hành và trải nghiệm đo, vẽ, lắp ghép, tạo hình (Tiết 1)","dc":[],"gc":""},{"d":2,"date":"2026-12-09","p":3,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"95","bai":"Đọc: Trí tưởng tượng phong phú","dc":[],"gc":""},{"d":2,"date":"2026-12-09","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"96","bai":"Đọc: Trí tưởng tượng phong phú","dc":[],"gc":""},{"d":2,"date":"2026-12-09","p":7,"mon":"LS\u0026ĐL","cls":"s-lsdl","pl2a":"28","bai":"Bài 11: Ôn tập (Tiết 1)","dc":[],"gc":""},{"d":3,"date":"2026-12-10","p":3,"mon":"Toán","cls":"s-toan","pl2a":"69","bai":"Bài 28. Thực hành và trải nghiệm đo, vẽ, lắp ghép, tạo hình (Tiết 2)","dc":[],"gc":""},{"d":3,"date":"2026-12-10","p":4,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"97","bai":"Viết: Tìm ý cho đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ","dc":[],"gc":""},{"d":4,"date":"2026-12-11","p":1,"mon":"Toán","cls":"s-toan","pl2a":"70","bai":"Bài 29. Luyện tập chung (Tiết 1)","dc":[],"gc":""},{"d":4,"date":"2026-12-11","p":2,"mon":"Tiếng Việt","cls":"s-tv","pl2a":"98","bai":"Đọc mở rộng: Đọc câu chuyện về một người làm trong lĩnh vực nghệ thuật.","dc":[],"gc":""},{"d":4,"date":"2026-12-11","p":3,"mon":"TC Toán","cls":"s-tc","pl2a":"7","bai":"Ôn: Chu vi và diện tích hình tròn","dc":[],"gc":""},{"d":4,"date":"2026-12-11","p":4,"mon":"HĐTN","cls":"s-hdtn","pl2a":"42","bai":"SHL: Thực hiện khảo sát nhu cầu khách hàng","dc":[],"gc":""}]}];
+/* __KEHOACH_DATA_END__ */
+
+const KH_DAY_NAMES = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6'];
+const KH_DAY_FULL = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const KH_NOTE_KEY = 'lop5d2_kh_notes_v1';
+
+const KH_SLOTS = [
+  { id:'prep',   p:0, s:435, e:450, label:'Truy bài sáng',   time:'07:15 – 07:30', pm:false, kind:'break', icon:'📖' },
+  { id:'p1',     p:1, s:450, e:485, label:'Tiết 1',          time:'07:30 – 08:05', pm:false, kind:'period' },
+  { id:'g1',     p:0, s:485, e:490, label:'Chuyển tiết',     time:'08:05 – 08:10', pm:false, kind:'gap',   icon:'🔔' },
+  { id:'p2',     p:2, s:490, e:525, label:'Tiết 2',          time:'08:10 – 08:45', pm:false, kind:'period' },
+  { id:'b_am',   p:0, s:525, e:545, label:'Giải lao sáng',   time:'08:45 – 09:05', pm:false, kind:'break', icon:'☕' },
+  { id:'p3',     p:3, s:545, e:580, label:'Tiết 3',          time:'09:05 – 09:40', pm:false, kind:'period' },
+  { id:'g2',     p:0, s:580, e:585, label:'Chuyển tiết',     time:'09:40 – 09:45', pm:false, kind:'gap',   icon:'🔔' },
+  { id:'p4',     p:4, s:585, e:620, label:'Tiết 4',          time:'09:45 – 10:20', pm:false, kind:'period' },
+  { id:'lunch',  p:0, s:620, e:840, label:'Nghỉ trưa',       time:'10:20 – 14:00', pm:false, kind:'lunch', icon:'🍱' },
+  { id:'p5',     p:5, s:840, e:875, label:'Tiết 5',          time:'14:00 – 14:35', pm:true,  kind:'period' },
+  { id:'g3',     p:0, s:875, e:880, label:'Chuyển tiết',     time:'14:35 – 14:40', pm:true,  kind:'gap',   icon:'🔔' },
+  { id:'p6',     p:6, s:880, e:915, label:'Tiết 6',          time:'14:40 – 15:15', pm:true,  kind:'period' },
+  { id:'b_pm',   p:0, s:915, e:935, label:'Giải lao chiều',  time:'15:15 – 15:35', pm:true,  kind:'break', icon:'☕' },
+  { id:'p7',     p:7, s:935, e:970, label:'Tiết 7',          time:'15:35 – 16:10', pm:true,  kind:'period' }
+];
+const KH_PTIME = {
+  1:'07:30 – 08:05', 2:'08:10 – 08:45', 3:'09:05 – 09:40', 4:'09:45 – 10:20',
+  5:'14:00 – 14:35', 6:'14:40 – 15:15', 7:'15:35 – 16:10'
+};
+
+function khEsc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function khPad(n){ return String(n).padStart(2,'0'); }
+function khFmtDateVN(iso){
+  if(!iso) return '';
+  const a = iso.split('-');
+  return a.length===3 ? `${a[2]}/${a[1]}/${a[0]}` : iso;
+}
+function khFmtShortDate(iso){
+  if(!iso) return '';
+  const a = iso.split('-');
+  return a.length===3 ? `${a[2]}/${a[1]}` : iso;
+}
+function khToIso(d){
+  return `${d.getFullYear()}-${khPad(d.getMonth()+1)}-${khPad(d.getDate())}`;
+}
+function khClsBadge(cls){
+  if(!cls) return 'kh-s-tc';
+  return cls.startsWith('kh-') ? cls : ('kh-' + cls);
+}
+function khLoadNotes(){
+  try{ return JSON.parse(localStorage.getItem(KH_NOTE_KEY)||'{}'); }catch(e){ return {}; }
+}
+function khSaveNotes(obj){
+  try{ localStorage.setItem(KH_NOTE_KEY, JSON.stringify(obj)); }catch(e){}
+}
+
+function khDetectLiveWeekNum(iso){
+  if(!KEHOACH_WEEKS.length) return 1;
+  for(const wk of KEHOACH_WEEKS){
+    if(iso >= wk.startDate && iso <= wk.endDate) return wk.w;
+  }
+  for(let i=0;i<KEHOACH_WEEKS.length;i++){
+    if(iso < KEHOACH_WEEKS[i].startDate) return KEHOACH_WEEKS[Math.max(0,i-1)].w;
+  }
+  return KEHOACH_WEEKS[KEHOACH_WEEKS.length-1].w;
+}
+
+function khGetNowState(){
+  const real = new Date();
+  const sim = khState.sim;
+  if(sim.enabled){
+    const wObj = KEHOACH_WEEKS.find(w=>w.w===khState.week) || KEHOACH_WEEKS[KEHOACH_WEEKS.length-1];
+    const dayLesson = wObj ? wObj.lessons.find(l=>l.d===sim.dayIdx) : null;
+    const iso = dayLesson ? dayLesson.date : khToIso(real);
+    const totalSec = sim.min * 60 + real.getSeconds();
+    return {
+      isSim:true,
+      h:Math.floor(sim.min/60), m:sim.min%60, s:real.getSeconds(),
+      sec:totalSec, min:sim.min,
+      iso, dayIdx:sim.dayIdx, jsDay:sim.dayIdx+1,
+      liveWeek: khState.week
+    };
+  }
+  const iso = khToIso(real);
+  const jsDay = real.getDay(); // 0=CN..6=T7
+  const dayIdx = (jsDay>=1 && jsDay<=5) ? jsDay-1 : -1;
+  const h = real.getHours(), m = real.getMinutes(), s = real.getSeconds();
+  return {
+    isSim:false, h, m, s,
+    sec: h*3600 + m*60 + s, min: h*60 + m,
+    iso, dayIdx, jsDay,
+    liveWeek: khDetectLiveWeekNum(iso)
+  };
+}
+
+function khMergeWeekLessons(wk, scope){
+  if(!wk) return [];
+  const base = wk.lessons.map(l=>({ ...l, isGvcn:true, gv:'GVCN (Đỗ Văn Thìn)' }));
+  if(scope !== 'all' || !Array.isArray(window.TKB)) return base;
+  const existing = new Set(base.map(l=>`${l.d}-${l.p}`));
+  const datesByDay = {};
+  base.forEach(l=>{ if(!datesByDay[l.d]) datesByDay[l.d] = l.date; });
+  for(let d=0; d<5; d++){
+    const col = window.TKB[d] || [];
+    for(let p=1; p<=7; p++){
+      const cell = col[p-1];
+      if(!cell || !cell.m) continue;
+      if(cell.g === 'GVCN') continue;
+      if(existing.has(`${d}-${p}`)) continue;
+      base.push({
+        d,
+        date: datesByDay[d] || '',
+        p,
+        mon: cell.m,
+        cls: cell.cls || 's-tc',
+        pl2a: 'TKB',
+        bai: `Tiết ${cell.m} (Giáo viên bộ môn: ${cell.g || 'Theo phân công'})`,
+        dc: [],
+        gc: 'Tiết bộ môn theo TKB cố định',
+        isGvcn: false,
+        gv: cell.g || 'GV Bộ môn'
+      });
+    }
+  }
+  base.sort((a,b)=> (a.d - b.d) || (a.p - b.p));
+  return base;
+}
+
+const khInitNow = khToIso(new Date());
+const khInitLiveWeek = khDetectLiveWeekNum(khInitNow);
+const khInitJsDay = new Date().getDay();
+
+const khState = {
+  week: khInitLiveWeek,
+  dayIdx: (khInitJsDay>=1 && khInitJsDay<=5) ? khInitJsDay-1 : 0,
+  view: 'timeline', // 'timeline' | 'table'
+  scope: 'gvcn',    // 'gvcn' | 'all'
+  subj: 'all',
+  onlyAdj: false,
+  search: '',
+  searchAll: false,
+  sim: { enabled:false, dayIdx: (khInitJsDay>=1 && khInitJsDay<=5)?khInitJsDay-1:0, min: 560 },
+  modalLessonKey: null,
+  lastRenderSig: '',
+  lastBannerSig: ''
+};
+
+const khEl = id => document.getElementById(id);
+
+function khEvalSlot(now){
+  if(now.dayIdx < 0 || now.dayIdx > 4){
+    return { kind:'weekend', slot:null, nextSlot:null, pct:0, leftSec:0 };
+  }
+  const isFri = now.dayIdx === 4;
+  const slots = KH_SLOTS.filter(sl => !(isFri && sl.pm));
+  let cur = null, next = null;
+  for(let i=0; i<slots.length; i++){
+    const sl = slots[i];
+    if(now.sec >= sl.s*60 && now.sec < sl.e*60){
+      cur = sl;
+      for(let j=i+1; j<slots.length; j++){
+        if(slots[j].kind === 'period' || slots[j].kind === 'break'){ next = slots[j]; break; }
+      }
+      break;
+    }
+  }
+  if(cur){
+    const dur = (cur.e - cur.s) * 60;
+    const elapsed = now.sec - cur.s * 60;
+    const leftSec = Math.max(0, cur.e*60 - now.sec);
+    const pct = Math.min(100, Math.max(0, Math.round((elapsed / dur) * 100)));
+    return { kind:cur.kind, slot:cur, nextSlot:next, pct, leftSec };
+  }
+  const firstStart = slots[0].s * 60;
+  const lastEnd = slots[slots.length-1].e * 60;
+  if(now.sec < firstStart){
+    return { kind:'before', slot:null, nextSlot:slots[1], pct:0, leftSec:firstStart - now.sec };
+  }
+  if(now.sec >= lastEnd){
+    return { kind:'after', slot:null, nextSlot:null, pct:100, leftSec:0 };
+  }
+  return { kind:'off', slot:null, nextSlot:null, pct:0, leftSec:0 };
+}
+
+function khFmtCountdown(sec){
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if(h > 0) return `${h}g ${khPad(m)}p`;
+  return `${khPad(m)}:${khPad(r)}`;
+}
+
+function khUpdateLiveBanner(){
+  const now = khGetNowState();
+  const evalR = khEvalSlot(now);
+  const tabDot = khEl('khTabDot');
+  const isSchoolActive = (evalR.kind === 'period' || evalR.kind === 'break' || evalR.kind === 'gap' || evalR.kind === 'lunch');
+  if(tabDot) tabDot.classList.toggle('on', isSchoolActive);
+
+  const pane = khEl('tabpane-kehoach');
+  if(pane && !pane.classList.contains('active')) return;
+
+  const liveWk = KEHOACH_WEEKS.find(w=>w.w===now.liveWeek) || KEHOACH_WEEKS[0];
+  const allLiveLessons = khMergeWeekLessons(liveWk, 'all');
+  const dayLessons = allLiveLessons.filter(l=>l.d===now.dayIdx);
+
+  khEl('khLiveClock').textContent = `${khPad(now.h)}:${khPad(now.m)}:${khPad(now.s)}`;
+  const dayLabel = (now.dayIdx>=0 && now.dayIdx<=4) ? KH_DAY_FULL[now.dayIdx+1] : KH_DAY_FULL[now.jsDay];
+  khEl('khDateChip').textContent = `${dayLabel}, ${khFmtDateVN(now.iso)} · Tuần ${liveWk?liveWk.w:'—'}`;
+
+  const pill = khEl('khStatusPill');
+  const stTxt = khEl('khStatusText');
+  const hero = khEl('khLiveHero');
+  const ringFg = khEl('khRingFg');
+  const ringPct = khEl('khRingPct');
+  const ringLeft = khEl('khRingLeft');
+  const spotBadges = khEl('khSpotBadges');
+  const spotTitle = khEl('khSpotTitle');
+  const spotSub = khEl('khSpotSub');
+  const spotDcWrap = khEl('khSpotDcWrap');
+  const upNext = khEl('khUpNext');
+
+  const circ = 263.89;
+  const setRing = (pct, leftStr, isBreak) => {
+    const off = circ - (circ * Math.min(100, Math.max(0, pct)) / 100);
+    ringFg.style.strokeDashoffset = off.toFixed(2);
+    ringFg.classList.toggle('is-break', !!isBreak);
+    ringPct.textContent = `${pct}%`;
+    ringLeft.textContent = leftStr;
+  };
+
+  let sigPeriod = 'none';
+  if(evalR.kind === 'period' && evalR.slot) sigPeriod = `p-${now.dayIdx}-${evalR.slot.p}`;
+  else if(evalR.kind === 'break' || evalR.kind === 'gap' || evalR.kind === 'lunch') sigPeriod = `b-${now.dayIdx}-${evalR.slot.id}`;
+  else sigPeriod = evalR.kind;
+
+  if(evalR.kind === 'period' && evalR.slot){
+    setRing(evalR.pct, `Còn ${khFmtCountdown(evalR.leftSec)}`, false);
+  } else if(evalR.kind === 'break' || evalR.kind === 'gap' || evalR.kind === 'lunch'){
+    setRing(evalR.pct, `Còn ${khFmtCountdown(evalR.leftSec)}`, true);
+  } else {
+    setRing(evalR.kind==='after'?100:0, evalR.kind==='before'?`Còn ${khFmtCountdown(evalR.leftSec)}`:'Nghỉ', false);
+  }
+
+  const bannerSig = `${sigPeriod}|${now.liveWeek}|${now.min}|${now.isSim?1:0}`;
+  if(bannerSig !== khState.lastBannerSig){
+    khState.lastBannerSig = bannerSig;
+    if(evalR.kind === 'period' && evalR.slot){
+      const lesson = dayLessons.find(l=>l.p===evalR.slot.p);
+      hero.classList.remove('state-break');
+      if(lesson){
+        pill.className = 'kh-status-pill';
+        stTxt.textContent = lesson.isGvcn ? 'ĐANG GIẢNG DẠY (GVCN)' : `ĐANG TIẾT BỘ MÔN (${lesson.gv})`;
+        spotBadges.innerHTML = `
+          <span class="kh-sub-badge ${khClsBadge(lesson.cls)}">${khEsc(lesson.mon)}</span>
+          <span class="kh-time-badge">Tiết ${lesson.p} · ${evalR.slot.time}</span>
+          ${lesson.pl2a ? `<span class="kh-pl-badge">Tiết PL2a: ${khEsc(lesson.pl2a)}</span>` : ''}
+        `;
+        spotTitle.textContent = lesson.bai;
+        spotSub.textContent = lesson.isGvcn
+          ? `GVCN: Đỗ Văn Thìn${lesson.gc ? ' · Ghi chú: ' + lesson.gc : ''}`
+          : `Giáo viên bộ môn: ${lesson.gv} · ${lesson.gc || 'Theo TKB cố định'}`;
+        spotDcWrap.innerHTML = (lesson.dc && lesson.dc.length)
+          ? `<div class="kh-dc-box"><strong>✨ Điều chỉnh / Tích hợp:</strong> ${lesson.dc.map(x=>khEsc(x)).join('<br>')}</div>`
+          : '';
+      } else {
+        pill.className = 'kh-status-pill is-off';
+        stTxt.textContent = `TIẾT ${evalR.slot.p} · TRỐNG`;
+        spotBadges.innerHTML = `<span class="kh-time-badge">Tiết ${evalR.slot.p} · ${evalR.slot.time}</span>`;
+        spotTitle.textContent = 'Không có tiết học xếp lịch';
+        spotSub.textContent = '';
+        spotDcWrap.innerHTML = '';
+      }
+    } else if(evalR.kind === 'break' || evalR.kind === 'gap' || evalR.kind === 'lunch'){
+      hero.classList.add('state-break');
+      pill.className = 'kh-status-pill is-break';
+      stTxt.textContent = evalR.slot.label.toUpperCase();
+      spotBadges.innerHTML = `<span class="kh-time-badge">${evalR.slot.icon || '☕'} ${evalR.slot.time}</span>`;
+      spotTitle.textContent = evalR.kind === 'lunch' ? 'Thời gian nghỉ trưa (10:20 – 14:00)' : `Đang ${evalR.slot.label.toLowerCase()}`;
+      spotSub.textContent = 'Chuẩn bị bài học và thiết bị dạy học cho tiết kế tiếp.';
+      spotDcWrap.innerHTML = '';
+    } else {
+      hero.classList.remove('state-break');
+      pill.className = 'kh-status-pill is-off';
+      const mapTxt = { weekend:'NGÀY NGHỈ CUỐI TUẦN', before:'TRƯỚC GIỜ VÀO HỌC', after:'ĐÃ KẾT THÚC BUỔI HỌC', off:'NGOÀI GIỜ HỌC' };
+      stTxt.textContent = mapTxt[evalR.kind] || 'NGOÀI GIỜ HỌC';
+      spotBadges.innerHTML = `<span class="kh-time-badge">${liveWk ? liveWk.title : ''}</span>`;
+      spotTitle.textContent = evalR.kind==='weekend'
+        ? 'Cuối tuần — Chúc Thầy cuối tuần thư giãn & chuẩn bị tuần mới!'
+        : evalR.kind==='before'
+          ? 'Sắp bắt đầu buổi học sáng (07:15 Truy bài · 07:30 Tiết 1)'
+          : 'Đã hoàn thành lịch học trong ngày';
+      spotSub.textContent = 'Thầy có thể xem trước kế hoạch từng ngày, lọc bài tích hợp hoặc dùng “Mô phỏng giờ” để kiểm tra tiến độ từng tiết.';
+      spotDcWrap.innerHTML = '';
+    }
+
+    let nextLesson = null;
+    if(evalR.nextSlot && evalR.nextSlot.kind === 'period'){
+      nextLesson = dayLessons.find(l=>l.p===evalR.nextSlot.p);
+    } else if(evalR.slot && (evalR.slot.kind==='break' || evalR.slot.kind==='gap' || evalR.slot.kind==='lunch')){
+      const nextP = KH_SLOTS.find(sl => sl.kind==='period' && sl.s >= evalR.slot.e && !(now.dayIdx===4 && sl.pm));
+      if(nextP) nextLesson = dayLessons.find(l=>l.p===nextP.p);
+    } else if(evalR.kind==='before'){
+      nextLesson = dayLessons.find(l=>l.p===1);
+    }
+    if(nextLesson){
+      const nSlot = KH_SLOTS.find(s=>s.p===nextLesson.p);
+      const waitSec = nSlot ? Math.max(0, nSlot.s*60 - now.sec) : 0;
+      upNext.style.display = 'flex';
+      upNext.innerHTML = `
+        <span>⏭ <strong>Tiếp theo (Tiết ${nextLesson.p} · ${KH_PTIME[nextLesson.p]}):</strong> ${khEsc(nextLesson.mon)} — ${khEsc(nextLesson.bai)}</span>
+        <span style="color:#fde68a;font-weight:800;font-variant-numeric:tabular-nums">${waitSec>0 ? 'Sau ' + khFmtCountdown(waitSec) : ''}</span>
+      `;
+    } else {
+      upNext.style.display = 'none';
+    }
+  }
+
+  // Update inline live progress bars without full DOM rebuild
+  document.querySelectorAll('#tabpane-kehoach .kh-inline-fill[data-live-fill]').forEach(el=>{
+    el.style.width = `${evalR.pct}%`;
+  });
+  document.querySelectorAll('#tabpane-kehoach [data-live-left]').forEach(el=>{
+    el.textContent = `${evalR.pct}% · Còn ${khFmtCountdown(evalR.leftSec)}`;
+  });
+
+  // Re-render list/table only when period state or minute crosses boundary
+  const renderSig = `${sigPeriod}|${khState.week}|${khState.dayIdx}|${khState.view}|${khState.scope}|${now.isSim?now.min:'r'}`;
+  if(renderSig !== khState.lastRenderSig){
+    khState.lastRenderSig = renderSig;
+    khRenderAll();
+  }
+}
+
+function khBuildWeekStrip(){
+  const now = khGetNowState();
+  const strip = khEl('khWeekStrip');
+  if(!strip) return;
+  strip.innerHTML = KEHOACH_WEEKS.map(wk=>{
+    const cls = ['kh-wpill'];
+    if(wk.w === khState.week) cls.push('active');
+    if(wk.w === now.liveWeek) cls.push('is-live-week');
+    return `<button type="button" class="${cls.join(' ')}" data-week="${wk.w}" title="${khEsc(wk.range)}">Tuần ${wk.w}</button>`;
+  }).join('');
+  const act = strip.querySelector('.kh-wpill.active');
+  if(act && act.scrollIntoView) act.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
+}
+
+function khBuildSubjectFilter(lessons){
+  const sel = khEl('khFilterSubj');
+  if(!sel) return;
+  const prev = khState.subj;
+  const subs = [...new Set(lessons.map(l=>l.mon))].sort((a,b)=>a.localeCompare(b,'vi'));
+  sel.innerHTML = '<option value="all">Tất cả môn học</option>' +
+    subs.map(s=>`<option value="${khEsc(s)}">${khEsc(s)}</option>`).join('');
+  sel.value = subs.includes(prev) ? prev : 'all';
+  khState.subj = sel.value;
+}
+
+function khBuildDayPills(wk, lessons){
+  const wrap = khEl('khDayPills');
+  if(!wrap) return;
+  const now = khGetNowState();
+  const show = khState.view === 'timeline' && !khState.searchAll;
+  wrap.style.display = show ? 'flex' : 'none';
+  if(!show) return;
+  wrap.innerHTML = KH_DAY_NAMES.map((dn, idx)=>{
+    const dayItem = lessons.find(l=>l.d===idx);
+    const dateStr = dayItem ? khFmtShortDate(dayItem.date) : '';
+    const isToday = (wk && wk.w === now.liveWeek && idx === now.dayIdx);
+    const cls = ['kh-dpill'];
+    if(idx === khState.dayIdx) cls.push('active');
+    if(isToday) cls.push('is-today');
+    return `<button type="button" class="${cls.join(' ')}" data-day="${idx}">
+      <span class="d-name">${dn}${isToday?' ●':''}</span>
+      <span class="d-date">${dateStr}</span>
+    </button>`;
+  }).join('');
+}
+
+function khRenderKpis(wk, gvcnLessons, allLessons){
+  const now = khGetNowState();
+  let doneCnt = 0;
+  if(wk){
+    if(wk.w < now.liveWeek){
+      doneCnt = gvcnLessons.length;
+    } else if(wk.w === now.liveWeek){
+      gvcnLessons.forEach(l=>{
+        const sl = KH_SLOTS.find(s=>s.p===l.p);
+        if(l.d < now.dayIdx || (l.d === now.dayIdx && sl && now.sec >= sl.e*60)) doneCnt++;
+      });
+    }
+  }
+  const adjCnt = gvcnLessons.filter(l=>l.dc && l.dc.length).length;
+  const pct = gvcnLessons.length ? Math.round(doneCnt / gvcnLessons.length * 100) : 0;
+  const dayGvcn = gvcnLessons.filter(l=>l.d===khState.dayIdx).length;
+  const dayAll = allLessons.filter(l=>l.d===khState.dayIdx).length;
+  const dayBom = Math.max(0, dayAll - dayGvcn);
+
+  khEl('khKpiGrid').innerHTML = `
+    <div class="kh-kpi">
+      <div class="kh-kpi-val" style="color:var(--teal2)">${gvcnLessons.length} tiết</div>
+      <div class="kh-kpi-lbl">Kế hoạch GVCN tuần ${wk?wk.w:'—'}</div>
+      <div class="kh-kpi-sub">19 tiết dạy + 1 SHDC</div>
+    </div>
+    <div class="kh-kpi">
+      <div class="kh-kpi-val" style="color:var(--lime)">${doneCnt}/${gvcnLessons.length} (${pct}%)</div>
+      <div class="kh-kpi-lbl">Tiến độ thực tế</div>
+      <div class="kh-kpi-sub">Tự cập nhật theo giờ học</div>
+    </div>
+    <div class="kh-kpi clickable" id="khKpiAdj">
+      <div class="kh-kpi-val" style="color:#fda4af">${adjCnt} bài</div>
+      <div class="kh-kpi-lbl">Bài có Tích hợp / ĐC</div>
+      <div class="kh-kpi-sub">Bấm để lọc nhanh</div>
+    </div>
+    <div class="kh-kpi">
+      <div class="kh-kpi-val" style="color:var(--amber2)">${dayGvcn} + ${dayBom}</div>
+      <div class="kh-kpi-lbl">${KH_DAY_NAMES[khState.dayIdx]} (GVCN + BM)</div>
+      <div class="kh-kpi-sub">Tổng ${dayAll} tiết trong ngày</div>
+    </div>
+  `;
+  const kpiAdj = khEl('khKpiAdj');
+  if(kpiAdj) kpiAdj.onclick = ()=>{
+    khState.onlyAdj = !khState.onlyAdj;
+    khEl('khBtnOnlyAdj').classList.toggle('warn', khState.onlyAdj);
+    khRenderContent();
+  };
+}
+
+function khMatchesFilter(l){
+  if(khState.subj !== 'all' && l.mon !== khState.subj) return false;
+  if(khState.onlyAdj && !(l.dc && l.dc.length)) return false;
+  const q = khState.search.trim().toLowerCase();
+  if(q){
+    const hay = `${l.mon} ${l.bai} ${l.pl2a} ${(l.dc||[]).join(' ')} ${l.gc||''} ${l.gv||''}`.toLowerCase();
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function khGetLessonTimingStatus(wkNum, lesson, now, evalR){
+  if(wkNum < now.liveWeek) return 'past';
+  if(wkNum > now.liveWeek) return 'future';
+  if(lesson.d < now.dayIdx) return 'past';
+  if(lesson.d > now.dayIdx) return 'future';
+  const sl = KH_SLOTS.find(s=>s.p===lesson.p);
+  if(!sl) return 'future';
+  if(now.sec >= sl.e*60) return 'past';
+  if(now.sec >= sl.s*60 && now.sec < sl.e*60) return 'now';
+  if(evalR.nextSlot && evalR.nextSlot.p === lesson.p) return 'next';
+  if(!evalR.slot && evalR.kind==='before' && lesson.p===1) return 'next';
+  if(evalR.slot && (evalR.slot.kind==='break'||evalR.slot.kind==='gap'||evalR.slot.kind==='lunch')){
+    const np = KH_SLOTS.find(x=>x.kind==='period' && x.s >= evalR.slot.e && !(now.dayIdx===4 && x.pm));
+    if(np && np.p === lesson.p) return 'next';
+  }
+  return 'future';
+}
+
+function khLessonCardHtml(wkNum, l, now, evalR, notes){
+  const st = khGetLessonTimingStatus(wkNum, l, now, evalR);
+  const sl = KH_SLOTS.find(s=>s.p===l.p);
+  const nKey = `w${wkNum}-d${l.d}-p${l.p}`;
+  const hasNote = !!notes[nKey];
+  const cls = ['kh-item'];
+  if(st === 'past') cls.push('is-past');
+  if(st === 'now') cls.push('is-now');
+  if(st === 'next') cls.push('is-next');
+  if(!l.isGvcn) cls.push('is-bom');
+
+  let stateTag = '';
+  if(st === 'now') stateTag = `<span class="kh-state-tag now">● ĐANG DẠY</span>`;
+  else if(st === 'next') stateTag = `<span class="kh-state-tag next">⏭ KẾ TIẾP</span>`;
+  else if(st === 'past') stateTag = `<span class="kh-state-tag past">✓ Đã xong</span>`;
+
+  const anchorAttr = st === 'now' ? 'id="khActiveAnchor"' : '';
+  const dcHtml = (l.dc && l.dc.length)
+    ? `<div class="kh-dc-box"><strong>Tích hợp / ĐC:</strong> ${l.dc.map(x=>khEsc(x)).join('<br>')}</div>`
+    : '';
+  const gcHtml = l.gc
+    ? `<div style="margin-top:5px;font-size:.68rem;color:#94a3b8">📌 ${khEsc(l.gc)}</div>`
+    : '';
+  const progHtml = st === 'now'
+    ? `<div class="kh-inline-prog">
+         <div class="kh-inline-prog-meta"><span>Tiến độ tiết học</span><span data-live-left>${evalR.pct}% · Còn ${khFmtCountdown(evalR.leftSec)}</span></div>
+         <div class="kh-inline-track"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>
+       </div>`
+    : '';
+
+  return `<div class="${cls.join(' ')}" ${anchorAttr} data-open-lesson="${wkNum}|${l.d}|${l.p}">
+    <div class="kh-time-col">
+      <div class="kh-p-num">Tiết ${l.p}</div>
+      <div class="kh-p-clock">${sl ? sl.time : (KH_PTIME[l.p]||'')}</div>
+      ${stateTag}
+    </div>
+    <div>
+      <div class="kh-body-top">
+        <span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
+        ${l.pl2a ? `<span class="kh-pl-badge">${l.isGvcn ? 'PL2a: '+khEsc(l.pl2a) : 'TKB cố định'}</span>` : ''}
+        <span class="kh-time-badge">${l.isGvcn ? 'GVCN' : khEsc(l.gv)}</span>
+        ${hasNote ? `<span class="kh-time-badge" style="color:#6ee7b7;border-color:rgba(52,211,153,.4)">📝 Có ghi chú</span>` : ''}
+      </div>
+      <div class="kh-lesson-title">${khEsc(l.bai)}</div>
+      ${dcHtml}
+      ${gcHtml}
+      ${progHtml}
+    </div>
+  </div>`;
+}
+
+function khRenderContent(){
+  const cont = khEl('khContent');
+  if(!cont) return;
+  const now = khGetNowState();
+  const evalR = khEvalSlot(now);
+  const notes = khLoadNotes();
+
+  // Cross-week search mode
+  if(khState.searchAll && (khState.search.trim() || khState.onlyAdj || khState.subj !== 'all')){
+    const hits = [];
+    KEHOACH_WEEKS.forEach(wk=>{
+      khMergeWeekLessons(wk, khState.scope).forEach(l=>{
+        if(khMatchesFilter(l)) hits.push({ wk, l });
+      });
+    });
+    if(!hits.length){
+      cont.innerHTML = `<div class="kh-card" style="padding:28px;text-align:center;color:var(--muted)">Không tìm thấy bài học nào khớp bộ lọc trong 14 tuần.</div>`;
+      return;
+    }
+    cont.innerHTML = `<div class="kh-session-hdr">🔎 Kết quả tìm trên cả 14 tuần (${hits.length} tiết)</div>
+      <div class="kh-timeline">${hits.map(({wk,l})=>`
+        <div style="font-size:.66rem;font-weight:800;color:var(--teal2);margin:6px 4px -4px">Tuần ${wk.w} · ${KH_DAY_NAMES[l.d]} (${khFmtDateVN(l.date)})</div>
+        ${khLessonCardHtml(wk.w, l, now, evalR, notes)}
+      `).join('')}</div>`;
+    return;
+  }
+
+  const wk = KEHOACH_WEEKS.find(w=>w.w===khState.week);
+  if(!wk){
+    cont.innerHTML = `<div class="kh-card" style="padding:24px;text-align:center;color:var(--muted)">Chưa có dữ liệu kế hoạch tuần.</div>`;
+    return;
+  }
+  const allLessons = khMergeWeekLessons(wk, khState.scope);
+  const filtered = allLessons.filter(khMatchesFilter);
+
+  if(khState.view === 'table'){
+    let rowsHtml = '';
+    for(let d=0; d<5; d++){
+      const dLessons = filtered.filter(l=>l.d===d);
+      if(!dLessons.length) continue;
+      const isToday = (wk.w === now.liveWeek && d === now.dayIdx);
+      dLessons.forEach((l, idx)=>{
+        const st = khGetLessonTimingStatus(wk.w, l, now, evalR);
+        const rCls = ['kh-row-clickable'];
+        if(idx === 0) rCls.push('kh-row-day-start');
+        if(isToday) rCls.push('kh-row-today');
+        if(st === 'now') rCls.push('kh-row-now');
+        else if(st === 'next') rCls.push('kh-row-next');
+        const anchorAttr = st === 'now' ? 'id="khActiveAnchor"' : '';
+        rowsHtml += `<tr class="${rCls.join(' ')}" ${anchorAttr} data-open-lesson="${wk.w}|${l.d}|${l.p}">
+          ${idx===0 ? `<td rowspan="${dLessons.length}" style="font-weight:850;white-space:nowrap;color:${isToday?'var(--teal2)':'#f8fafc'}">${KH_DAY_NAMES[d]}<br><span style="font-size:.66rem;font-weight:600;color:var(--muted)">${khFmtDateVN(l.date)}</span>${isToday?'<br><span style="font-size:.60rem;color:var(--lime)">● Hôm nay</span>':''}</td>` : ''}
+          <td style="white-space:nowrap;font-variant-numeric:tabular-nums"><strong>Tiết ${l.p}</strong><br><span style="font-size:.64rem;color:var(--muted)">${KH_PTIME[l.p]||''}</span>${st==='now'?'<br><span class="kh-state-tag now">● ĐANG DẠY</span>':''}</td>
+          <td><span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span></td>
+          <td style="text-align:center;font-weight:800;color:#fde68a">${khEsc(l.pl2a||'—')}</td>
+          <td style="font-weight:650;min-width:210px">${khEsc(l.bai)}${st==='now'?`<div class="kh-inline-track" style="margin-top:6px"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>`:''}</td>
+          <td style="min-width:180px;color:#fecdd3;font-style:italic">${(l.dc&&l.dc.length)?l.dc.map(x=>khEsc(x)).join('<br>'):'<span style="color:#64748b;font-style:normal">—</span>'}</td>
+          <td style="color:var(--muted)">${khEsc(l.gc||'—')}</td>
+        </tr>`;
+      });
+    }
+    cont.innerHTML = rowsHtml
+      ? `<div class="kh-table-wrap"><table class="kh-tbl">
+           <thead><tr><th>Thứ / Ngày</th><th>Tiết &amp; Giờ</th><th>Môn</th><th>PL2a</th><th>Tên bài</th><th>Điều chỉnh / Tích hợp</th><th>Ghi chú</th></tr></thead>
+           <tbody>${rowsHtml}</tbody>
+         </table></div>`
+      : `<div class="kh-card" style="padding:24px;text-align:center;color:var(--muted)">Không có tiết học phù hợp bộ lọc trong tuần này.</div>`;
+    return;
+  }
+
+  // Timeline view for selected day
+  const dayFiltered = filtered.filter(l=>l.d===khState.dayIdx);
+  const isToday = (wk.w === now.liveWeek && khState.dayIdx === now.dayIdx);
+  const isFri = khState.dayIdx === 4;
+  const hasFilter = (khState.subj !== 'all' || khState.onlyAdj || khState.search.trim() !== '');
+
+  const buildBreakHtml = (sl) => {
+    const isNowBreak = isToday && evalR.slot && evalR.slot.id === sl.id;
+    const anchor = isNowBreak ? 'id="khActiveAnchor"' : '';
+    return `<div class="kh-break-slot ${isNowBreak?'is-break-now':''}" ${anchor}>
+      <span>${sl.icon||'☕'} <strong>${sl.label}</strong> · ${sl.time}</span>
+      <span style="font-variant-numeric:tabular-nums">${isNowBreak ? '● Đang diễn ra · Còn <span data-live-left>'+khFmtCountdown(evalR.leftSec)+'</span>' : ''}</span>
+    </div>`;
+  };
+
+  let html = '';
+  const amLessons = dayFiltered.filter(l=>l.p <= 4);
+  const pmLessons = dayFiltered.filter(l=>l.p >= 5);
+
+  html += `<div class="kh-session-hdr"><span>☀️ BUỔI SÁNG · ${KH_DAY_NAMES[khState.dayIdx]} (${khFmtDateVN(allLessons.find(x=>x.d===khState.dayIdx)?.date || '')})</span><span>07:15 – 10:20</span></div>`;
+  html += `<div class="kh-timeline">`;
+  if(!hasFilter) html += buildBreakHtml(KH_SLOTS[0]); // Truy bài sáng
+  let insertedBreakAm = false;
+  amLessons.forEach(l=>{
+    if(!hasFilter && !insertedBreakAm && l.p >= 3){
+      html += buildBreakHtml(KH_SLOTS[4]); // Giải lao sáng
+      insertedBreakAm = true;
+    }
+    html += khLessonCardHtml(wk.w, l, now, evalR, notes);
+  });
+  if(!hasFilter && !insertedBreakAm && amLessons.length) html += buildBreakHtml(KH_SLOTS[4]);
+  if(!amLessons.length) html += `<div class="kh-card" style="padding:16px;text-align:center;color:var(--muted);font-size:.76rem">Không có tiết buổi sáng khớp bộ lọc.</div>`;
+  html += `</div>`;
+
+  if(!isFri){
+    if(!hasFilter){
+      html += `<div style="margin-top:10px">${buildBreakHtml(KH_SLOTS[8])}</div>`; // Nghỉ trưa
+    }
+    html += `<div class="kh-session-hdr pm"><span>🌤️ BUỔI CHIỀU · ${KH_DAY_NAMES[khState.dayIdx]}</span><span>14:00 – 16:10</span></div>`;
+    html += `<div class="kh-timeline">`;
+    let insertedBreakPm = false;
+    pmLessons.forEach(l=>{
+      if(!hasFilter && !insertedBreakPm && l.p >= 7){
+        html += buildBreakHtml(KH_SLOTS[12]); // Giải lao chiều
+        insertedBreakPm = true;
+      }
+      html += khLessonCardHtml(wk.w, l, now, evalR, notes);
+    });
+    if(!pmLessons.length) html += `<div class="kh-card" style="padding:16px;text-align:center;color:var(--muted);font-size:.76rem">Không có tiết buổi chiều khớp bộ lọc.</div>`;
+    html += `</div>`;
+  } else {
+    html += `<div class="kh-session-hdr pm"><span>🏡 BUỔI CHIỀU THỨ 6</span><span>Nghỉ học chiều</span></div>`;
+    html += `<div class="kh-card" style="padding:14px;text-align:center;color:#fde68a;font-size:.76rem;font-weight:650">Thứ 6 lớp 5D2 chỉ học 4 tiết buổi sáng (nghỉ chiều).</div>`;
+  }
+
+  cont.innerHTML = html;
+}
+
+function khRenderAll(){
+  const wk = KEHOACH_WEEKS.find(w=>w.w===khState.week) || KEHOACH_WEEKS[0];
+  if(wk){
+    khEl('khWeekTitle').textContent = wk.title;
+    khEl('khWeekRange').textContent = `Khoảng thời gian: ${wk.range}`;
+  }
+  const now = khGetNowState();
+  const todayBtn = khEl('khTodayWeek');
+  if(todayBtn) todayBtn.style.display = (wk && wk.w !== now.liveWeek) ? 'inline-flex' : 'none';
+
+  const gvcnLessons = khMergeWeekLessons(wk, 'gvcn');
+  const allLessons = khMergeWeekLessons(wk, 'all');
+  khBuildWeekStrip();
+  khBuildSubjectFilter(khState.scope==='all' ? allLessons : gvcnLessons);
+  khBuildDayPills(wk, allLessons);
+  khRenderKpis(wk, gvcnLessons, allLessons);
+  khRenderContent();
+}
+
+function khOpenLessonModal(wkNum, dayIdx, pNum){
+  const wk = KEHOACH_WEEKS.find(w=>w.w===wkNum);
+  if(!wk) return;
+  const list = khMergeWeekLessons(wk, 'all');
+  const l = list.find(x=>x.d===dayIdx && x.p===pNum);
+  if(!l) return;
+  khState.modalLessonKey = `w${wkNum}-d${dayIdx}-p${pNum}`;
+  const notes = khLoadNotes();
+  khEl('khModalBadges').innerHTML = `
+    <span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
+    <span class="kh-time-badge">Tuần ${wkNum} · ${KH_DAY_NAMES[dayIdx]} (${khFmtDateVN(l.date)})</span>
+    <span class="kh-time-badge">Tiết ${l.p} (${KH_PTIME[l.p]||''})</span>
+    ${l.pl2a ? `<span class="kh-pl-badge">PL2a: ${khEsc(l.pl2a)}</span>` : ''}
+  `;
+  khEl('khModalTitle').textContent = l.bai;
+  khEl('khModalSub').textContent = l.isGvcn ? 'Giáo viên giảng dạy: Đỗ Văn Thìn (GVCN)' : `Giáo viên bộ môn: ${l.gv}`;
+  khEl('khModalBody').innerHTML = `
+    ${(l.dc && l.dc.length) ? `<div class="kh-dc-box" style="margin-top:0;margin-bottom:10px"><strong>✨ Điều chỉnh / Tích hợp bắt buộc:</strong><br>${l.dc.map(x=>khEsc(x)).join('<br>')}</div>` : '<div style="color:#94a3b8;margin-bottom:8px">Không có nội dung điều chỉnh / tích hợp thêm.</div>'}
+    ${l.gc ? `<div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)"><strong>📌 Ghi chú kế hoạch:</strong> ${khEsc(l.gc)}</div>` : ''}
+  `;
+  khEl('khModalNote').value = notes[khState.modalLessonKey] || '';
+  khEl('khModalSavedMsg').textContent = '';
+  khEl('khModalOverlay').classList.add('open');
+}
+
+function khBindEvents(){
+  khEl('khPrevWeek').onclick = ()=>{
+    const idx = KEHOACH_WEEKS.findIndex(w=>w.w===khState.week);
+    if(idx > 0){ khState.week = KEHOACH_WEEKS[idx-1].w; khRenderAll(); }
+  };
+  khEl('khNextWeek').onclick = ()=>{
+    const idx = KEHOACH_WEEKS.findIndex(w=>w.w===khState.week);
+    if(idx >= 0 && idx < KEHOACH_WEEKS.length-1){ khState.week = KEHOACH_WEEKS[idx+1].w; khRenderAll(); }
+  };
+  khEl('khTodayWeek').onclick = ()=>{
+    const now = khGetNowState();
+    khState.week = now.liveWeek;
+    if(now.dayIdx>=0 && now.dayIdx<=4) khState.dayIdx = now.dayIdx;
+    khRenderAll();
+  };
+  khEl('khWeekStrip').addEventListener('click', e=>{
+    const b = e.target.closest('.kh-wpill'); if(!b) return;
+    khState.week = Number(b.dataset.week);
+    khRenderAll();
+  });
+  khEl('khDayPills').addEventListener('click', e=>{
+    const b = e.target.closest('.kh-dpill'); if(!b) return;
+    khState.dayIdx = Number(b.dataset.day);
+    khRenderAll();
+  });
+  khEl('khViewSeg').addEventListener('click', e=>{
+    const b = e.target.closest('.kh-seg-btn'); if(!b) return;
+    khState.view = b.dataset.view;
+    khEl('khViewSeg').querySelectorAll('.kh-seg-btn').forEach(x=>x.classList.toggle('active', x===b));
+    khRenderAll();
+  });
+  khEl('khScopeSeg').addEventListener('click', e=>{
+    const b = e.target.closest('.kh-seg-btn'); if(!b) return;
+    khState.scope = b.dataset.scope;
+    khEl('khScopeSeg').querySelectorAll('.kh-seg-btn').forEach(x=>x.classList.toggle('active', x===b));
+    khRenderAll();
+  });
+  khEl('khFilterSubj').onchange = e=>{ khState.subj = e.target.value; khRenderContent(); };
+  khEl('khBtnOnlyAdj').onclick = ()=>{
+    khState.onlyAdj = !khState.onlyAdj;
+    khEl('khBtnOnlyAdj').classList.toggle('warn', khState.onlyAdj);
+    khRenderContent();
+  };
+  khEl('khSearchInput').addEventListener('input', e=>{ khState.search = e.target.value; khRenderContent(); });
+  khEl('khSearchAllWeeks').onchange = e=>{
+    khState.searchAll = e.target.checked;
+    khBuildDayPills(KEHOACH_WEEKS.find(w=>w.w===khState.week), khMergeWeekLessons(KEHOACH_WEEKS.find(w=>w.w===khState.week), khState.scope));
+    khRenderContent();
+  };
+  khEl('khBtnJumpNow').onclick = ()=>{
+    const now = khGetNowState();
+    khState.week = now.liveWeek;
+    if(now.dayIdx>=0 && now.dayIdx<=4) khState.dayIdx = now.dayIdx;
+    khState.searchAll = false;
+    khEl('khSearchAllWeeks').checked = false;
+    khRenderAll();
+    setTimeout(()=>{
+      const anc = document.getElementById('khActiveAnchor');
+      if(anc) anc.scrollIntoView({ behavior:'smooth', block:'center' });
+    }, 60);
+  };
+  khEl('khBtnToggleSim').onclick = ()=>{
+    khEl('khSimPanel').classList.toggle('open');
+  };
+  const applySim = (dayIdx, min) => {
+    khState.sim.enabled = true;
+    khState.sim.dayIdx = Number(dayIdx);
+    khState.sim.min = Number(min);
+    khState.dayIdx = khState.sim.dayIdx;
+    khEl('khSimDay').value = String(khState.sim.dayIdx);
+    const hh = khPad(Math.floor(khState.sim.min/60)), mm = khPad(khState.sim.min%60);
+    khEl('khSimTime').value = `${hh}:${mm}`;
+    khEl('khSimRange').value = String(khState.sim.min);
+    khEl('khBtnResetReal').style.display = 'inline-flex';
+    khEl('khSimBadge').style.display = 'inline';
+    khEl('khSimBadge').textContent = `Đang mô phỏng: ${KH_DAY_NAMES[khState.sim.dayIdx]} ${hh}:${mm}`;
+    khState.lastBannerSig = '';
+    khState.lastRenderSig = '';
+    khUpdateLiveBanner();
+  };
+  khEl('khSimDay').onchange = e => applySim(e.target.value, khState.sim.min);
+  khEl('khSimTime').onchange = e => {
+    const parts = (e.target.value||'09:20').split(':');
+    applySim(khEl('khSimDay').value, Number(parts[0])*60 + Number(parts[1]));
+  };
+  khEl('khSimRange').addEventListener('input', e => applySim(khEl('khSimDay').value, e.target.value));
+  khEl('khSimPanel').addEventListener('click', e=>{
+    const p = e.target.closest('.kh-preset'); if(!p) return;
+    const parts = p.dataset.sim.split(':');
+    applySim(khEl('khSimDay').value, Number(parts[0])*60 + Number(parts[1]));
+  });
+  khEl('khBtnResetReal').onclick = ()=>{
+    khState.sim.enabled = false;
+    const now = khGetNowState();
+    khState.week = now.liveWeek;
+    if(now.dayIdx>=0 && now.dayIdx<=4) khState.dayIdx = now.dayIdx;
+    khEl('khBtnResetReal').style.display = 'none';
+    khEl('khSimBadge').style.display = 'none';
+    khState.lastRenderSig = '';
+    khState.lastBannerSig = '';
+    khUpdateLiveBanner();
+  };
+
+  khEl('khContent').addEventListener('click', e=>{
+    const card = e.target.closest('[data-open-lesson]');
+    if(!card) return;
+    const [w,d,p] = card.dataset.openLesson.split('|').map(Number);
+    khOpenLessonModal(w,d,p);
+  });
+  khEl('khModalClose').onclick = e=>{ e.stopPropagation(); khEl('khModalOverlay').classList.remove('open'); };
+  khEl('khModalOverlay').addEventListener('click', e=>{
+    if(e.target === khEl('khModalOverlay')) khEl('khModalOverlay').classList.remove('open');
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && khEl('khModalOverlay').classList.contains('open')){
+      khEl('khModalOverlay').classList.remove('open');
+    }
+  });
+  khEl('khModalSaveBtn').onclick = ()=>{
+    if(!khState.modalLessonKey) return;
+    const notes = khLoadNotes();
+    const val = khEl('khModalNote').value.trim();
+    if(val) notes[khState.modalLessonKey] = val;
+    else delete notes[khState.modalLessonKey];
+    khSaveNotes(notes);
+    khEl('khModalSavedMsg').textContent = '✓ Đã lưu ghi chú!';
+    khRenderContent();
+  };
+}
+
+window.__onShowKehoach = function(){
+  khState.lastBannerSig = '';
+  khState.lastRenderSig = '';
+  khUpdateLiveBanner();
+  khRenderAll();
+};
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', ()=>{
+    khBindEvents();
+    khRenderAll();
+    khUpdateLiveBanner();
+    setInterval(khUpdateLiveBanner, 1000);
+  });
+} else {
+  khBindEvents();
+  khRenderAll();
+  khUpdateLiveBanner();
+  setInterval(khUpdateLiveBanner, 1000);
+}
 })();
 </script>
 
