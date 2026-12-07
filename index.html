@@ -3465,19 +3465,26 @@ select option { background: #0c1c20; color: var(--text); }
 }
 #tabpane-kehoach .kh-status-pill.is-off .dot{ background: var(--muted); box-shadow: none; animation: none; }
 #tabpane-kehoach .kh-hero-meta{
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
 }
 #tabpane-kehoach .kh-date-chip{
-  font-size: 0.72rem; font-weight: 700; color: #f1f5f9;
-  padding: 5px 12px; border-radius: 999px;
+  font-size: 0.70rem; font-weight: 700; color: #f1f5f9;
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
   background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
   backdrop-filter: blur(12px);
 }
 #tabpane-kehoach .kh-clock{
-  font-size: 1.56rem; font-weight: 850; color: #f8fafc;
+  font-size: 1.24rem; font-weight: 850; color: #f8fafc;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 22px rgba(56,189,248,0.48);
-  letter-spacing: 0.03em; line-height: 1;
+  font-feature-settings: "tnum" 1;
+  text-shadow: 0 0 18px rgba(56,189,248,0.45);
+  letter-spacing: 0.02em; line-height: 1;
+  white-space: nowrap; flex-shrink: 0;
+  min-width: 7.4ch; text-align: right;
+}
+@media (max-width: 480px){
+  #tabpane-kehoach .kh-date-chip{ font-size: 0.64rem; padding: 4px 9px; }
+  #tabpane-kehoach .kh-clock{ font-size: 1.06rem; min-width: 7.2ch; }
 }
 #tabpane-kehoach .kh-cockpit{
   display: grid;
