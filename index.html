@@ -4349,35 +4349,107 @@ select option { background: #0c1c20; color: var(--text); }
   text-shadow: 0 0 18px rgba(245,197,66,0.48) !important;
 }
 @keyframes khStarGleam{
-  0%, 100%{ filter: drop-shadow(0 0 6px rgba(253,224,71,0.55)); }
-  50%{ filter: drop-shadow(0 0 13px rgba(254,240,138,0.92)); }
+  0%, 100%{ filter: drop-shadow(0 2px 5px rgba(0,0,0,0.65)) drop-shadow(0 0 7px rgba(253,224,71,0.62)); }
+  50%{ filter: drop-shadow(0 2px 6px rgba(0,0,0,0.70)) drop-shadow(0 0 16px rgba(254,240,138,0.96)); }
+}
+@keyframes khRadarSpin{
+  0%{ transform: rotate(0deg); }
+  100%{ transform: rotate(360deg); }
+}
+@keyframes khGlassSweep{
+  0%, 72%{ transform: translate(-88px, -18px) rotate(28deg); opacity: 0; }
+  80%{ opacity: 0.42; }
+  92%{ opacity: 0.36; }
+  100%{ transform: translate(96px, 24px) rotate(28deg); opacity: 0; }
+}
+@keyframes khLuckySparkle{
+  0%, 100%{ opacity: 0.38; transform: scale(0.86); }
+  50%{ opacity: 0.98; transform: scale(1.16); }
+}
+#tabpane-kehoach .kh-hero{
+  contain: layout style;
+}
+#tabpane-kehoach .kh-day-card,
+#tabpane-kehoach .kh-chart-card{
+  content-visibility: auto;
+  contain-intrinsic-size: 260px;
+}
+#tabpane-kehoach .kh-item{
+  transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#tabpane-kehoach .kh-item:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(0,0,0,0.52), 0 0 0 1px rgba(245,197,66,0.28);
 }
 #tabpane-kehoach .kh-ring-wrap{
-  width: 212px !important; height: 212px !important;
-  background: radial-gradient(circle, rgba(245,197,66,0.16) 0%, rgba(12,22,15,0.52) 58%, transparent 72%) !important;
-  box-shadow: 0 16px 38px rgba(0,0,0,0.46) !important;
+  width: 230px !important; height: 230px !important;
+  contain: layout style;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(254,240,138,0.22) 0%, transparent 46%),
+    radial-gradient(circle at 72% 76%, rgba(52,211,153,0.18) 0%, transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(15,34,26,0.58) 0%, rgba(9,16,12,0.42) 56%, transparent 72%) !important;
+  box-shadow:
+    0 22px 46px -8px rgba(0,0,0,0.62),
+    0 0 36px -6px rgba(245,197,66,0.22),
+    inset 0 1px 1px rgba(254,240,138,0.26) !important;
 }
 @media (max-width: 560px){
-  #tabpane-kehoach .kh-ring-wrap{ width: 188px !important; height: 188px !important; }
+  #tabpane-kehoach .kh-ring-wrap{ width: 198px !important; height: 198px !important; }
 }
 #tabpane-kehoach .kh-ring-svg{ transform: none !important; overflow: visible; }
 #tabpane-kehoach .kh-ring-arc-grp{ transform-origin: 50px 50px; transform: rotate(-90deg); }
-#tabpane-kehoach .kh-star-emblem{ animation: khStarGleam 3.2s ease-in-out infinite; }
-#tabpane-kehoach .kh-ring-ticks-minor{ stroke-dasharray: 0.9 4.126 !important; stroke: rgba(253,224,71,0.22) !important; }
-#tabpane-kehoach .kh-ring-ticks-major{ stroke-dasharray: 1.5 23.633 !important; stroke: rgba(254,240,138,0.55) !important; }
-#tabpane-kehoach .kh-ring-bg{ stroke-width: 5.4 !important; }
+#tabpane-kehoach .kh-star-emblem{ animation: khStarGleam 3.0s ease-in-out infinite; }
+#tabpane-kehoach .kh-radar-sweep{
+  transform-origin: 50px 50px;
+  animation: khRadarSpin 8.5s linear infinite;
+  will-change: transform;
+}
+#tabpane-kehoach .kh-glass-beam{
+  animation: khGlassSweep 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+#tabpane-kehoach .kh-sparkle{
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: khLuckySparkle 2.8s ease-in-out infinite;
+}
+#tabpane-kehoach .kh-sparkle.d2{ animation-delay: 0.9s; }
+#tabpane-kehoach .kh-sparkle.d3{ animation-delay: 1.7s; }
+#tabpane-kehoach .kh-sparkle.d4{ animation-delay: 2.3s; }
+@media (prefers-reduced-motion: reduce){
+  #tabpane-kehoach .kh-radar-sweep,
+  #tabpane-kehoach .kh-glass-beam,
+  #tabpane-kehoach .kh-sparkle,
+  #tabpane-kehoach .kh-star-emblem{ animation: none !important; }
+}
+#tabpane-kehoach .kh-ring-ticks-minor{ stroke-dasharray: 0.85 4.176 !important; stroke: rgba(253,224,71,0.26) !important; }
+#tabpane-kehoach .kh-ring-ticks-major{ stroke-dasharray: 1.6 23.533 !important; stroke: rgba(254,240,138,0.68) !important; }
+#tabpane-kehoach .kh-ring-bg{ stroke: rgba(255,255,255,0.08) !important; stroke-width: 5.4 !important; }
 #tabpane-kehoach .kh-ring-fg{ stroke-width: 5.4 !important; }
-#tabpane-kehoach .kh-ring-glow{ stroke-width: 10 !important; opacity: 0.28 !important; }
-#tabpane-kehoach .kh-ring-inner-bg{ stroke-width: 2.2 !important; }
-#tabpane-kehoach .kh-ring-inner-fg{ stroke-width: 2.2 !important; }
-#tabpane-kehoach .kh-ring-center{ padding: 34px 28px 30px !important; }
-#tabpane-kehoach .kh-ring-cap{ font-size: 0.50rem !important; letter-spacing: 0.11em !important; color: #e2e8f0 !important; }
-#tabpane-kehoach .kh-ring-left{ font-size: 1.36rem !important; color: #fffbeb !important; text-shadow: 0 0 18px rgba(245,197,66,0.58) !important; margin: 2px 0 !important; }
-#tabpane-kehoach .kh-ring-pct{ font-size: 0.59rem !important; color: #86efac !important; }
-#tabpane-kehoach .kh-ring-daypct{ font-size: 0.53rem !important; color: #fde68a !important; margin-top: 2px !important; }
+#tabpane-kehoach .kh-ring-glow{ stroke-width: 10.5 !important; opacity: 0.34 !important; }
+#tabpane-kehoach .kh-ring-inner-bg{ stroke: rgba(253,224,71,0.10) !important; stroke-width: 2.3 !important; }
+#tabpane-kehoach .kh-ring-inner-fg{ stroke-width: 2.3 !important; }
+#tabpane-kehoach .kh-ring-center{ padding: 38px 32px 34px !important; }
+#tabpane-kehoach .kh-ring-cap{
+  font-size: 0.50rem !important; letter-spacing: 0.13em !important;
+  color: #e2f5ec !important; text-shadow: 0 1px 4px rgba(0,0,0,0.85) !important;
+}
+#tabpane-kehoach .kh-ring-left{
+  font-size: 1.42rem !important; color: #fffef5 !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.82), 0 0 20px rgba(245,197,66,0.64) !important;
+  margin: 2px 0 !important;
+}
+#tabpane-kehoach .kh-ring-pct{
+  font-size: 0.60rem !important; color: #86efac !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85) !important;
+}
+#tabpane-kehoach .kh-ring-daypct{
+  font-size: 0.54rem !important; color: #fde68a !important; margin-top: 2px !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85) !important;
+}
 @media (max-width: 560px){
-  #tabpane-kehoach .kh-ring-center{ padding: 30px 24px 26px !important; }
-  #tabpane-kehoach .kh-ring-left{ font-size: 1.20rem !important; }
+  #tabpane-kehoach .kh-ring-center{ padding: 32px 26px 28px !important; }
+  #tabpane-kehoach .kh-ring-left{ font-size: 1.24rem !important; }
   #tabpane-kehoach .kh-ring-pct{ font-size: 0.54rem !important; }
   #tabpane-kehoach .kh-ring-daypct{ font-size: 0.49rem !important; }
 }
@@ -4519,95 +4591,225 @@ select option { background: #0c1c20; color: var(--text); }
       <div class="kh-cockpit-left">
         <div class="kh-hero-main">
           <div class="kh-ring-wrap">
-            <svg class="kh-ring-svg" viewBox="-22 -24 144 148" aria-hidden="true">
+            <svg class="kh-ring-svg" viewBox="-24 -26 148 152" aria-hidden="true">
               <defs>
+                <!-- 3D Relief Shadow Filters -->
+                <filter id="kh3dRelief" x="-22%" y="-22%" width="144%" height="144%">
+                  <feDropShadow dx="0" dy="2.2" stdDeviation="2.0" flood-color="#000000" flood-opacity="0.72"/>
+                </filter>
+                <filter id="kh3dDeep" x="-26%" y="-26%" width="152%" height="152%">
+                  <feDropShadow dx="0" dy="3.2" stdDeviation="3.0" flood-color="#020617" flood-opacity="0.80"/>
+                </filter>
+                <!-- Clip for Stained Glass Crystal Dome -->
+                <clipPath id="khDomeClip">
+                  <circle cx="50" cy="50" r="34.5"/>
+                </clipPath>
+                <!-- Progress Arc Gradients -->
                 <linearGradient id="khRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fffbeb"/>
-                  <stop offset="28%" stop-color="#fde047"/>
-                  <stop offset="68%" stop-color="#a3e635"/>
-                  <stop offset="100%" stop-color="#34d399"/>
+                  <stop offset="0%" stop-color="#fffef5"/>
+                  <stop offset="22%" stop-color="#fde047"/>
+                  <stop offset="56%" stop-color="#4ade80"/>
+                  <stop offset="100%" stop-color="#22d3ee"/>
                 </linearGradient>
                 <linearGradient id="khRingBreakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#fef08a"/>
-                  <stop offset="55%" stop-color="#fb923c"/>
+                  <stop offset="50%" stop-color="#fb923c"/>
                   <stop offset="100%" stop-color="#ef4444"/>
                 </linearGradient>
-                <linearGradient id="khGoldWreath" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fffbeb"/>
-                  <stop offset="40%" stop-color="#fde047"/>
-                  <stop offset="75%" stop-color="#f59e0b"/>
-                  <stop offset="100%" stop-color="#b45309"/>
+                <linearGradient id="khInnerDayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="50%" stop-color="#f5c542"/>
+                  <stop offset="100%" stop-color="#d97706"/>
                 </linearGradient>
-                <radialGradient id="khCrimsonDisc" cx="38%" cy="32%" r="68%">
-                  <stop offset="0%" stop-color="#f87171"/>
-                  <stop offset="45%" stop-color="#dc2626"/>
-                  <stop offset="100%" stop-color="#7f1d1d"/>
+                <!-- 3D Sculpted 24K Gold & Brass Bezel -->
+                <linearGradient id="khGoldWreath" x1="12%" y1="6%" x2="88%" y2="94%">
+                  <stop offset="0%" stop-color="#fffef2"/>
+                  <stop offset="26%" stop-color="#fde047"/>
+                  <stop offset="56%" stop-color="#f59e0b"/>
+                  <stop offset="82%" stop-color="#92400e"/>
+                  <stop offset="100%" stop-color="#fef08a"/>
+                </linearGradient>
+                <linearGradient id="khBezel3D" x1="15%" y1="10%" x2="85%" y2="90%">
+                  <stop offset="0%" stop-color="#fef9c3"/>
+                  <stop offset="24%" stop-color="#d6b87c"/>
+                  <stop offset="52%" stop-color="#453314"/>
+                  <stop offset="78%" stop-color="#b4832c"/>
+                  <stop offset="100%" stop-color="#fde68a"/>
+                </linearGradient>
+                <linearGradient id="khStarLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="35%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+                <linearGradient id="khStarShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d97706"/>
+                  <stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
+                <!-- Ruby Crimson 3D Enamel -->
+                <radialGradient id="khCrimsonDisc" cx="34%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fca5a5"/>
+                  <stop offset="28%" stop-color="#ef4444"/>
+                  <stop offset="68%" stop-color="#b91c1c"/>
+                  <stop offset="100%" stop-color="#450a0a"/>
                 </radialGradient>
-                <radialGradient id="khMedalFace" cx="50%" cy="35%" r="65%">
-                  <stop offset="0%" stop-color="rgba(30,54,36,0.72)"/>
-                  <stop offset="100%" stop-color="rgba(9,16,12,0.88)"/>
+                <!-- Tinted Stained-Glass Emerald-Sapphire Crystal Face -->
+                <radialGradient id="khMedalFace" cx="36%" cy="28%" r="74%">
+                  <stop offset="0%" stop-color="rgba(45,212,191,0.34)"/>
+                  <stop offset="36%" stop-color="rgba(16,62,48,0.78)"/>
+                  <stop offset="74%" stop-color="rgba(10,24,22,0.92)"/>
+                  <stop offset="100%" stop-color="rgba(6,12,15,0.96)"/>
                 </radialGradient>
+                <!-- Curved Glass Specular Reflection & Caustic -->
+                <linearGradient id="khGlassDomeShine" x1="15%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.46)"/>
+                  <stop offset="38%" stop-color="rgba(255,255,255,0.10)"/>
+                  <stop offset="62%" stop-color="rgba(255,255,255,0)"/>
+                  <stop offset="100%" stop-color="rgba(253,224,71,0.14)"/>
+                </linearGradient>
+                <linearGradient id="khSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                  <stop offset="50%" stop-color="rgba(255,254,240,0.42)"/>
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                </linearGradient>
+                <linearGradient id="khRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(74,222,128,0.24)"/>
+                  <stop offset="100%" stop-color="rgba(253,224,71,0)"/>
+                </linearGradient>
               </defs>
-              <!-- Subtle Golden Ceremonial Sunburst Aura -->
-              <circle cx="50" cy="50" r="53.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="5.5" stroke-dasharray="1.1 12.9" opacity="0.28"/>
-              <circle cx="50" cy="50" r="50.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="0.9" opacity="0.45"/>
 
-              <!-- Grand Sculpted Gold Laurel Wreath (Cành tùng quân hiệu đôi) -->
-              <g fill="url(#khGoldWreath)" stroke="#92400e" stroke-width="0.35" opacity="0.92">
-                <!-- Left Wreath Stem & Leaves -->
-                <path d="M 32 103 C -2 90, -14 54, -4 17" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.1" stroke-linecap="round"/>
-                <ellipse cx="22" cy="99" rx="5.2" ry="2.2" transform="rotate(-24 22 99)"/>
-                <ellipse cx="11" cy="91" rx="5.4" ry="2.2" transform="rotate(-38 11 91)"/>
-                <ellipse cx="2" cy="80" rx="5.5" ry="2.2" transform="rotate(-52 2 80)"/>
-                <ellipse cx="-5" cy="67" rx="5.6" ry="2.2" transform="rotate(-68 -5 67)"/>
-                <ellipse cx="-9" cy="53" rx="5.6" ry="2.2" transform="rotate(-84 -9 53)"/>
-                <ellipse cx="-9" cy="38" rx="5.4" ry="2.1" transform="rotate(-100 -9 38)"/>
-                <ellipse cx="-5" cy="24" rx="5.0" ry="2.0" transform="rotate(-116 -5 24)"/>
-                <ellipse cx="2" cy="13" rx="4.4" ry="1.8" transform="rotate(-132 2 13)"/>
-                <!-- Right Wreath Stem & Leaves -->
-                <path d="M 68 103 C 102 90, 114 54, 104 17" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.1" stroke-linecap="round"/>
-                <ellipse cx="78" cy="99" rx="5.2" ry="2.2" transform="rotate(24 78 99)"/>
-                <ellipse cx="89" cy="91" rx="5.4" ry="2.2" transform="rotate(38 89 91)"/>
-                <ellipse cx="98" cy="80" rx="5.5" ry="2.2" transform="rotate(52 98 80)"/>
-                <ellipse cx="105" cy="67" rx="5.6" ry="2.2" transform="rotate(68 105 67)"/>
-                <ellipse cx="109" cy="53" rx="5.6" ry="2.2" transform="rotate(84 109 53)"/>
-                <ellipse cx="109" cy="38" rx="5.4" ry="2.1" transform="rotate(100 109 38)"/>
-                <ellipse cx="105" cy="24" rx="5.0" ry="2.0" transform="rotate(116 105 24)"/>
-                <ellipse cx="98" cy="13" rx="4.4" ry="1.8" transform="rotate(132 98 13)"/>
+              <!-- 32-Ray Golden Sunburst & Lucky 5D2 Aura -->
+              <circle cx="50" cy="50" r="55.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="5.2" stroke-dasharray="1.0 9.9" opacity="0.28"/>
+              <circle cx="50" cy="50" r="51.6" fill="none" stroke="url(#khBezel3D)" stroke-width="1.3" opacity="0.65"/>
+
+              <!-- Lucky 5D2 4-Point Sparkling Stars in Outer Aura -->
+              <g fill="#fef08a" opacity="0.85">
+                <path class="kh-sparkle" d="M -8,4 L -6.8,7.2 L -3.6,8.4 L -6.8,9.6 L -8,12.8 L -9.2,9.6 L -12.4,8.4 L -9.2,7.2 Z"/>
+                <path class="kh-sparkle d2" d="M 108,4 L 109.2,7.2 L 112.4,8.4 L 109.2,9.6 L 108,12.8 L 106.8,9.6 L 103.6,8.4 L 106.8,7.2 Z"/>
+                <path class="kh-sparkle d3" d="M -11,88 L -10.1,90.4 L -7.7,91.3 L -10.1,92.2 L -11,94.6 L -11.9,92.2 L -14.3,91.3 L -11.9,90.4 Z"/>
+                <path class="kh-sparkle d4" d="M 111,88 L 111.9,90.4 L 114.3,91.3 L 111.9,92.2 L 111,94.6 L 110.1,92.2 L 107.7,91.3 L 110.1,90.4 Z"/>
               </g>
 
-              <!-- Ceremonial Crimson & Gold Bottom Ribbon + 5D2 Clasp -->
-              <g transform="translate(50,104)">
-                <path d="M -22,-3 L -8,-1 L -12,7 L -26,5 Z" fill="url(#khCrimsonDisc)" stroke="#f5c542" stroke-width="0.9"/>
-                <path d="M 22,-3 L 8,-1 L 12,7 L 26,5 Z" fill="url(#khCrimsonDisc)" stroke="#f5c542" stroke-width="0.9"/>
-                <rect x="-12" y="-5.5" width="24" height="12" rx="4" fill="url(#khCrimsonDisc)" stroke="url(#khGoldWreath)" stroke-width="1.3"/>
-                <text x="0" y="3" text-anchor="middle" fill="#fef08a" font-size="6.8" font-weight="900" font-family="'Be Vietnam Pro',sans-serif" letter-spacing="0.5">5D2</text>
+              <!-- 3D Sculpted Gold Laurel Wreath (Cành tùng quân hiệu nổi 3D) -->
+              <g filter="url(#kh3dRelief)" fill="url(#khGoldWreath)" stroke="#78350f" stroke-width="0.38" opacity="0.96">
+                <!-- Left Wreath Stem & Layered 3D Leaves -->
+                <path d="M 32 104 C -3 91, -15 54, -4 16" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.3" stroke-linecap="round"/>
+                <ellipse cx="22" cy="100" rx="5.5" ry="2.3" transform="rotate(-24 22 100)"/>
+                <ellipse cx="11" cy="92" rx="5.6" ry="2.3" transform="rotate(-38 11 92)"/>
+                <ellipse cx="2" cy="80" rx="5.7" ry="2.3" transform="rotate(-52 2 80)"/>
+                <ellipse cx="-5" cy="67" rx="5.8" ry="2.3" transform="rotate(-68 -5 67)"/>
+                <ellipse cx="-9.5" cy="53" rx="5.8" ry="2.3" transform="rotate(-84 -9.5 53)"/>
+                <ellipse cx="-9.5" cy="38" rx="5.6" ry="2.2" transform="rotate(-100 -9.5 38)"/>
+                <ellipse cx="-5.5" cy="24" rx="5.2" ry="2.0" transform="rotate(-116 -5.5 24)"/>
+                <ellipse cx="2" cy="12" rx="4.6" ry="1.9" transform="rotate(-132 2 12)"/>
+                <!-- Inner accent berries/buds left -->
+                <circle cx="16" cy="94" r="1.2" fill="#fffbeb"/>
+                <circle cx="0" cy="73" r="1.2" fill="#fffbeb"/>
+                <circle cx="-6" cy="45" r="1.2" fill="#fffbeb"/>
+                <circle cx="-1" cy="19" r="1.1" fill="#fffbeb"/>
+
+                <!-- Right Wreath Stem & Layered 3D Leaves -->
+                <path d="M 68 104 C 103 91, 115 54, 104 16" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.3" stroke-linecap="round"/>
+                <ellipse cx="78" cy="100" rx="5.5" ry="2.3" transform="rotate(24 78 100)"/>
+                <ellipse cx="89" cy="92" rx="5.6" ry="2.3" transform="rotate(38 89 92)"/>
+                <ellipse cx="98" cy="80" rx="5.7" ry="2.3" transform="rotate(52 98 80)"/>
+                <ellipse cx="105" cy="67" rx="5.8" ry="2.3" transform="rotate(68 105 67)"/>
+                <ellipse cx="109.5" cy="53" rx="5.8" ry="2.3" transform="rotate(84 109.5 53)"/>
+                <ellipse cx="109.5" cy="38" rx="5.6" ry="2.2" transform="rotate(100 109.5 38)"/>
+                <ellipse cx="105.5" cy="24" rx="5.2" ry="2.0" transform="rotate(116 105.5 24)"/>
+                <ellipse cx="98" cy="12" rx="4.6" ry="1.9" transform="rotate(132 98 12)"/>
+                <!-- Inner accent berries/buds right -->
+                <circle cx="84" cy="94" r="1.2" fill="#fffbeb"/>
+                <circle cx="100" cy="73" r="1.2" fill="#fffbeb"/>
+                <circle cx="106" cy="45" r="1.2" fill="#fffbeb"/>
+                <circle cx="101" cy="19" r="1.1" fill="#fffbeb"/>
               </g>
 
-              <!-- Grand Crowned Military Star Medallion (Quân hiệu Sao Vàng) -->
-              <g class="kh-star-emblem" transform="translate(50,-9)">
-                <circle cx="0" cy="0" r="13.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="1.8"/>
-                <circle cx="0" cy="0" r="11.4" fill="url(#khCrimsonDisc)" stroke="#fef08a" stroke-width="0.8"/>
-                <polygon points="0,-8.5 2.4,-2.4 8.8,-2.4 3.6,1.4 5.5,7.6 0,3.8 -5.5,7.6 -3.6,1.4 -8.8,-2.4 -2.4,-2.4" fill="url(#khGoldWreath)" stroke="#fffbeb" stroke-width="0.4"/>
-                <circle cx="-3.5" cy="-4.5" r="1.1" fill="#ffffff" opacity="0.75"/>
+              <!-- 3D Chamfered Metallic Bezel Base -->
+              <g filter="url(#kh3dDeep)">
+                <circle cx="50" cy="50" r="49.2" fill="rgba(7,14,12,0.86)" stroke="url(#khBezel3D)" stroke-width="2.6"/>
+                <circle cx="50" cy="50" r="46.9" fill="none" stroke="rgba(255,254,240,0.30)" stroke-width="0.6"/>
               </g>
 
-              <!-- Inner Enamel Medallion Face -->
-              <circle cx="50" cy="50" r="34.5" fill="url(#khMedalFace)" stroke="rgba(253,224,71,0.32)" stroke-width="0.9"/>
+              <!-- Tinted Stained-Glass Crystal Medallion Face (Kính màu nghệ thuật 3D) -->
+              <g clip-path="url(#khDomeClip)">
+                <!-- Deep Emerald-Sapphire Tinted Glass Base -->
+                <circle cx="50" cy="50" r="34.5" fill="url(#khMedalFace)"/>
+                <!-- Stained-Glass Geometric Prism Facets (subtle translucent color refraction) -->
+                <g opacity="0.16">
+                  <polygon points="50,15 74,26 50,50" fill="#34d399"/>
+                  <polygon points="74,26 85,50 50,50" fill="#22d3ee"/>
+                  <polygon points="85,50 74,74 50,50" fill="#fbbf24"/>
+                  <polygon points="74,74 50,85 50,50" fill="#f59e0b"/>
+                  <polygon points="50,85 26,74 50,50" fill="#ef4444"/>
+                  <polygon points="26,74 15,50 50,50" fill="#a855f7"/>
+                  <polygon points="15,50 26,26 50,50" fill="#38bdf8"/>
+                  <polygon points="26,26 50,15 50,50" fill="#fde047"/>
+                </g>
+                <!-- Delicate Leadlight Glass Hairlines -->
+                <g stroke="rgba(254,240,138,0.12)" stroke-width="0.45" fill="none">
+                  <circle cx="50" cy="50" r="26.5"/>
+                  <line x1="50" y1="15" x2="50" y2="85"/>
+                  <line x1="15" y1="50" x2="85" y2="50"/>
+                </g>
+                <!-- Live Data Telemetry Radar Sweep (smooth real-time updating indicator) -->
+                <g class="kh-radar-sweep">
+                  <path d="M 50,50 L 50,15.5 A 34.5,34.5 0 0,1 74.4,25.6 Z" fill="url(#khRadarGrad)"/>
+                  <line x1="50" y1="50" x2="50" y2="15.5" stroke="rgba(134,239,172,0.34)" stroke-width="0.7"/>
+                </g>
+                <!-- Soft Dark Center Vignette for Razor-Sharp Typography Contrast -->
+                <circle cx="50" cy="50" r="28" fill="rgba(5,12,10,0.44)"/>
+                <!-- Domed Sapphire Crystal Specular Glare (Top-Left Light Source) -->
+                <ellipse cx="42" cy="27" rx="22" ry="11.5" fill="url(#khGlassDomeShine)" transform="rotate(-18 42 27)"/>
+                <!-- Bottom-Right Warm Caustic Light Rim -->
+                <path d="M 27,73 A 31,31 0 0,0 74,69" fill="none" stroke="rgba(253,224,71,0.28)" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Animated Specular Light Sweep Beam -->
+                <rect class="kh-glass-beam" x="42" y="0" width="16" height="110" fill="url(#khSweepGrad)"/>
+              </g>
+              <!-- Crystal Rim Bevel Ring -->
+              <circle cx="50" cy="50" r="34.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="1.15" opacity="0.62"/>
 
               <!-- Tactical Dial & Dual Progress Rings -->
               <g class="kh-ring-arc-grp">
-                <circle class="kh-ring-ticks-minor" cx="50" cy="50" r="48"></circle>
-                <circle class="kh-ring-ticks-major" cx="50" cy="50" r="48"></circle>
+                <circle class="kh-ring-ticks-minor" cx="50" cy="50" r="47.2"></circle>
+                <circle class="kh-ring-ticks-major" cx="50" cy="50" r="47.2"></circle>
                 <circle class="kh-ring-bg" cx="50" cy="50" r="43.5"></circle>
                 <circle class="kh-ring-glow" id="khRingGlow" cx="50" cy="50" r="43.5" stroke-dasharray="273.32" stroke-dashoffset="273.32"></circle>
                 <circle class="kh-ring-fg" id="khRingFg" cx="50" cy="50" r="43.5" stroke-dasharray="273.32" stroke-dashoffset="273.32"></circle>
-                <circle class="kh-ring-inner-bg" cx="50" cy="50" r="37.2"></circle>
-                <circle class="kh-ring-inner-fg" id="khRingInnerFg" cx="50" cy="50" r="37.2" stroke-dasharray="233.73" stroke-dashoffset="233.73" stroke="#f5c542"></circle>
+                <circle class="kh-ring-inner-bg" cx="50" cy="50" r="37.4"></circle>
+                <circle class="kh-ring-inner-fg" id="khRingInnerFg" cx="50" cy="50" r="37.4" stroke-dasharray="234.99" stroke-dashoffset="234.99" stroke="url(#khInnerDayGrad)"></circle>
                 <g class="kh-ring-dot-grp" id="khRingDotGrp" style="transform:rotate(0deg)">
-                  <circle class="kh-ring-dot-halo" cx="93.5" cy="50" r="5.4"></circle>
-                  <circle class="kh-ring-dot" cx="93.5" cy="50" r="2.6"></circle>
+                  <circle class="kh-ring-dot-halo" cx="93.5" cy="50" r="5.8"></circle>
+                  <circle class="kh-ring-dot" cx="93.5" cy="50" r="2.7"></circle>
                 </g>
+              </g>
+
+              <!-- Ceremonial 3D Crimson & Gold Bottom Ribbon + Lucky 5D2 Plaque -->
+              <g filter="url(#kh3dRelief)" transform="translate(50,106)">
+                <path d="M -25,-3.5 L -10,-1.5 L -14,7.5 L -29,5.2 L -25.5,1 Z" fill="url(#khCrimsonDisc)" stroke="url(#khGoldWreath)" stroke-width="0.95"/>
+                <path d="M 25,-3.5 L 10,-1.5 L 14,7.5 L 29,5.2 L 25.5,1 Z" fill="url(#khCrimsonDisc)" stroke="url(#khGoldWreath)" stroke-width="0.95"/>
+                <!-- Fold Shadow Creases -->
+                <path d="M -11,-1.5 L -14,7.5 L -10,5.5 Z" fill="rgba(0,0,0,0.45)"/>
+                <path d="M 11,-1.5 L 14,7.5 L 10,5.5 Z" fill="rgba(0,0,0,0.45)"/>
+                <!-- Beveled 3D Shield Clasp -->
+                <rect x="-15" y="-6.5" width="30" height="13" rx="4.5" fill="url(#khCrimsonDisc)" stroke="url(#khGoldWreath)" stroke-width="1.45"/>
+                <rect x="-13.5" y="-5" width="27" height="4.5" rx="2.5" fill="rgba(255,255,255,0.18)"/>
+                <text x="0" y="2.8" text-anchor="middle" fill="#fffbeb" font-size="6.6" font-weight="900" font-family="'Be Vietnam Pro',sans-serif" letter-spacing="0.4">★ 5D2 ★</text>
+              </g>
+
+              <!-- Grand Crowned 3D Faceted Military Star Medallion (Quân hiệu Sao Vàng 3D) -->
+              <g class="kh-star-emblem" transform="translate(50,-11)">
+                <circle cx="0" cy="0" r="14.6" fill="none" stroke="url(#khBezel3D)" stroke-width="2.1"/>
+                <circle cx="0" cy="0" r="12.2" fill="url(#khCrimsonDisc)" stroke="#fef08a" stroke-width="0.9"/>
+                <!-- Glass Dome Shine on Crimson Star Medallion -->
+                <ellipse cx="-2.5" cy="-5.2" rx="7.2" ry="3.8" fill="rgba(255,255,255,0.24)" transform="rotate(-18 -2.5 -5.2)"/>
+                <!-- 3D Faceted 5-Pointed Gold Star (Bright + Shaded Facets) -->
+                <polygon points="0,-9.2 2.6,-2.6 9.4,-2.6 3.9,1.5 6.0,8.2 0,4.1 -6.0,8.2 -3.9,1.5 -9.4,-2.6 -2.6,-2.6" fill="url(#khStarLight)" stroke="#fffef2" stroke-width="0.35"/>
+                <polygon points="0,-9.2 0,0 2.6,-2.6" fill="url(#khStarShade)" opacity="0.45"/>
+                <polygon points="9.4,-2.6 0,0 3.9,1.5" fill="url(#khStarShade)" opacity="0.52"/>
+                <polygon points="6.0,8.2 0,0 0,4.1" fill="url(#khStarShade)" opacity="0.58"/>
+                <polygon points="-6.0,8.2 0,0 -3.9,1.5" fill="url(#khStarShade)" opacity="0.42"/>
+                <polygon points="-9.4,-2.6 0,0 -2.6,-2.6" fill="url(#khStarShade)" opacity="0.28"/>
+                <circle cx="-3.6" cy="-5.0" r="1.2" fill="#ffffff" opacity="0.88"/>
               </g>
             </svg>
             <div class="kh-ring-center">
@@ -8482,7 +8684,17 @@ function khRenderDayRibbon(allLiveLessons, now, evalR){
   }).join('');
 }
 
+const khWeekMergedCache = new Map();
+let khStaticDatasetLabel = '';
+let khLastViewportLabel = '';
+function khGetCachedWeekLessons(liveWk){
+  const key = liveWk ? liveWk.w : 0;
+  if(!khWeekMergedCache.has(key)) khWeekMergedCache.set(key, khMergeWeekLessons(liveWk, 'all'));
+  return khWeekMergedCache.get(key);
+}
+
 function khUpdateLiveBanner(){
+  if(document.hidden) return;
   const now = khGetNowState();
   const evalR = khEvalSlot(now);
   const tabDot = khEl('khTabDot');
@@ -8493,7 +8705,7 @@ function khUpdateLiveBanner(){
   if(pane && !pane.classList.contains('active')) return;
 
   const liveWk = KEHOACH_WEEKS.find(w=>w.w===now.liveWeek) || KEHOACH_WEEKS[0];
-  const allLiveLessons = khMergeWeekLessons(liveWk, 'all');
+  const allLiveLessons = khGetCachedWeekLessons(liveWk);
   const dayLessons = allLiveLessons.filter(l=>l.d===now.dayIdx);
 
   khEl('khLiveClock').textContent = `${khPad(now.h)}:${khPad(now.m)}:${khPad(now.s)}`;
@@ -8532,7 +8744,7 @@ function khUpdateLiveBanner(){
   }
 
   const circ = 273.32;
-  const innerCirc = 233.73;
+  const innerCirc = 234.99;
   const setRing = (pct, capTxt, leftStr, subTxt, isBreak) => {
     const clamped = Math.min(100, Math.max(0, pct));
     const off = circ - (circ * clamped / 100);
@@ -8702,17 +8914,22 @@ function khUpdateTechFooter(){
   }
   const dsEl = khEl('khItDataset');
   if(dsEl){
-    const totalPlan = KEHOACH_WEEKS.reduce((a,w)=>a + (w.lessons?w.lessons.length:0), 0);
-    dsEl.textContent = `${KEHOACH_WEEKS.length} Tuần · ${totalPlan} Tiết KHL`;
+    if(!khStaticDatasetLabel){
+      const totalPlan = KEHOACH_WEEKS.reduce((a,w)=>a + (w.lessons?w.lessons.length:0), 0);
+      khStaticDatasetLabel = `${KEHOACH_WEEKS.length} Tuần · ${totalPlan} Tiết KHL`;
+    }
+    if(dsEl.textContent !== khStaticDatasetLabel) dsEl.textContent = khStaticDatasetLabel;
   }
   const vpEl = khEl('khItViewport');
   if(vpEl){
-    vpEl.textContent = `${window.innerWidth}×${window.innerHeight} @${(window.devicePixelRatio||1).toFixed(1)}x`;
+    const vpTxt = `${window.innerWidth}×${window.innerHeight} @${(window.devicePixelRatio||1).toFixed(1)}x`;
+    if(vpTxt !== khLastViewportLabel){ khLastViewportLabel = vpTxt; vpEl.textContent = vpTxt; }
   }
   const ntEl = khEl('khItNotes');
   if(ntEl){
     const cnt = Object.keys(khLoadNotes()).length;
-    ntEl.textContent = `${cnt} ghi chú`;
+    const ntTxt = `${cnt} ghi chú`;
+    if(ntEl.textContent !== ntTxt) ntEl.textContent = ntTxt;
   }
 }
 
@@ -9495,6 +9712,9 @@ window.__onShowKehoach = function(){
   khRenderAll();
 };
 
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden) khUpdateLiveBanner();
+});
 if(document.readyState === 'loading'){
   document.addEventListener('DOMContentLoaded', ()=>{
     khBindEvents();
