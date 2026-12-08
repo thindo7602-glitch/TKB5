@@ -4348,24 +4348,6 @@ select option { background: #0c1c20; color: var(--text); }
   color: #fef08a !important;
   text-shadow: 0 0 18px rgba(245,197,66,0.48) !important;
 }
-@keyframes khStarGleam{
-  0%, 100%{ filter: drop-shadow(0 2px 5px rgba(0,0,0,0.65)) drop-shadow(0 0 7px rgba(253,224,71,0.62)); }
-  50%{ filter: drop-shadow(0 2px 6px rgba(0,0,0,0.70)) drop-shadow(0 0 16px rgba(254,240,138,0.96)); }
-}
-@keyframes khRadarSpin{
-  0%{ transform: rotate(0deg); }
-  100%{ transform: rotate(360deg); }
-}
-@keyframes khGlassSweep{
-  0%, 72%{ transform: translate(-88px, -18px) rotate(28deg); opacity: 0; }
-  80%{ opacity: 0.42; }
-  92%{ opacity: 0.36; }
-  100%{ transform: translate(96px, 24px) rotate(28deg); opacity: 0; }
-}
-@keyframes khLuckySparkle{
-  0%, 100%{ opacity: 0.38; transform: scale(0.86); }
-  50%{ opacity: 0.98; transform: scale(1.16); }
-}
 #tabpane-kehoach .kh-hero{
   contain: layout style;
 }
@@ -4382,53 +4364,31 @@ select option { background: #0c1c20; color: var(--text); }
   box-shadow: 0 12px 26px -8px rgba(0,0,0,0.52), 0 0 0 1px rgba(245,197,66,0.28);
 }
 #tabpane-kehoach .kh-ring-wrap{
-  width: 230px !important; height: 230px !important;
+  width: 234px !important; height: 234px !important;
   contain: layout style;
   background:
-    radial-gradient(circle at 30% 24%, rgba(254,240,138,0.22) 0%, transparent 46%),
-    radial-gradient(circle at 72% 76%, rgba(52,211,153,0.18) 0%, transparent 48%),
-    radial-gradient(circle at 50% 50%, rgba(15,34,26,0.58) 0%, rgba(9,16,12,0.42) 56%, transparent 72%) !important;
+    radial-gradient(circle at 30% 24%, rgba(254,240,138,0.16) 0%, transparent 48%),
+    radial-gradient(circle at 72% 76%, rgba(52,211,153,0.14) 0%, transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(15,34,26,0.56) 0%, rgba(9,16,12,0.40) 56%, transparent 72%) !important;
   box-shadow:
     0 22px 46px -8px rgba(0,0,0,0.62),
-    0 0 36px -6px rgba(245,197,66,0.22),
-    inset 0 1px 1px rgba(254,240,138,0.26) !important;
+    0 0 32px -8px rgba(245,197,66,0.18),
+    inset 0 1px 1px rgba(254,240,138,0.24) !important;
 }
 @media (max-width: 560px){
-  #tabpane-kehoach .kh-ring-wrap{ width: 198px !important; height: 198px !important; }
+  #tabpane-kehoach .kh-ring-wrap{ width: 202px !important; height: 202px !important; }
 }
 #tabpane-kehoach .kh-ring-svg{ transform: none !important; overflow: visible; }
 #tabpane-kehoach .kh-ring-arc-grp{ transform-origin: 50px 50px; transform: rotate(-90deg); }
-#tabpane-kehoach .kh-star-emblem{ animation: khStarGleam 3.0s ease-in-out infinite; }
-#tabpane-kehoach .kh-radar-sweep{
-  transform-origin: 50px 50px;
-  animation: khRadarSpin 8.5s linear infinite;
-  will-change: transform;
-}
-#tabpane-kehoach .kh-glass-beam{
-  animation: khGlassSweep 6.8s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-#tabpane-kehoach .kh-sparkle{
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: khLuckySparkle 2.8s ease-in-out infinite;
-}
-#tabpane-kehoach .kh-sparkle.d2{ animation-delay: 0.9s; }
-#tabpane-kehoach .kh-sparkle.d3{ animation-delay: 1.7s; }
-#tabpane-kehoach .kh-sparkle.d4{ animation-delay: 2.3s; }
-@media (prefers-reduced-motion: reduce){
-  #tabpane-kehoach .kh-radar-sweep,
-  #tabpane-kehoach .kh-glass-beam,
-  #tabpane-kehoach .kh-sparkle,
-  #tabpane-kehoach .kh-star-emblem{ animation: none !important; }
-}
-#tabpane-kehoach .kh-ring-ticks-minor{ stroke-dasharray: 0.85 4.176 !important; stroke: rgba(253,224,71,0.26) !important; }
-#tabpane-kehoach .kh-ring-ticks-major{ stroke-dasharray: 1.6 23.533 !important; stroke: rgba(254,240,138,0.68) !important; }
+#tabpane-kehoach .kh-star-emblem{ filter: drop-shadow(0 2px 5px rgba(0,0,0,0.68)) drop-shadow(0 0 6px rgba(253,224,71,0.42)); }
+#tabpane-kehoach .kh-ring-ticks-minor{ stroke-dasharray: 0.85 4.176 !important; stroke: rgba(253,224,71,0.24) !important; }
+#tabpane-kehoach .kh-ring-ticks-major{ stroke-dasharray: 1.6 23.533 !important; stroke: rgba(254,240,138,0.65) !important; }
 #tabpane-kehoach .kh-ring-bg{ stroke: rgba(255,255,255,0.08) !important; stroke-width: 5.4 !important; }
-#tabpane-kehoach .kh-ring-fg{ stroke-width: 5.4 !important; }
-#tabpane-kehoach .kh-ring-glow{ stroke-width: 10.5 !important; opacity: 0.34 !important; }
+#tabpane-kehoach .kh-ring-fg{ stroke-width: 5.4 !important; transition: stroke-dashoffset 0.95s linear !important; will-change: stroke-dashoffset; }
+#tabpane-kehoach .kh-ring-glow{ stroke-width: 10.5 !important; opacity: 0.30 !important; transition: stroke-dashoffset 0.95s linear !important; will-change: stroke-dashoffset; }
 #tabpane-kehoach .kh-ring-inner-bg{ stroke: rgba(253,224,71,0.10) !important; stroke-width: 2.3 !important; }
-#tabpane-kehoach .kh-ring-inner-fg{ stroke-width: 2.3 !important; }
+#tabpane-kehoach .kh-ring-inner-fg{ stroke-width: 2.3 !important; transition: stroke-dashoffset 0.95s linear !important; will-change: stroke-dashoffset; }
+#tabpane-kehoach .kh-ring-dot-grp{ transition: transform 0.95s linear !important; will-change: transform; }
 #tabpane-kehoach .kh-ring-center{ padding: 38px 32px 34px !important; }
 #tabpane-kehoach .kh-ring-cap{
   font-size: 0.50rem !important; letter-spacing: 0.13em !important;
@@ -4689,19 +4649,25 @@ select option { background: #0c1c20; color: var(--text); }
       <div class="kh-cockpit-left">
         <div class="kh-hero-main">
           <div class="kh-ring-wrap">
-            <svg class="kh-ring-svg" viewBox="-24 -26 148 152" aria-hidden="true">
+            <svg class="kh-ring-svg" viewBox="-28 -26 156 154" aria-hidden="true">
               <defs>
                 <!-- 3D Relief Shadow Filters -->
-                <filter id="kh3dRelief" x="-22%" y="-22%" width="144%" height="144%">
-                  <feDropShadow dx="0" dy="2.2" stdDeviation="2.0" flood-color="#000000" flood-opacity="0.72"/>
+                <filter id="kh3dRelief" x="-24%" y="-24%" width="148%" height="148%">
+                  <feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.72"/>
                 </filter>
                 <filter id="kh3dDeep" x="-26%" y="-26%" width="152%" height="152%">
-                  <feDropShadow dx="0" dy="3.2" stdDeviation="3.0" flood-color="#020617" flood-opacity="0.80"/>
+                  <feDropShadow dx="0" dy="3.2" stdDeviation="2.8" flood-color="#020617" flood-opacity="0.78"/>
                 </filter>
                 <!-- Clip for Stained Glass Crystal Dome -->
                 <clipPath id="khDomeClip">
                   <circle cx="50" cy="50" r="34.5"/>
                 </clipPath>
+                <!-- Reusable 3D Sculpted Golden Rice Grain (Hạt lúa vàng 3D + râu lúa) -->
+                <g id="khRiceGrain">
+                  <path d="M 0,0 C 2.35,-2.1 2.25,-6.4 0,-9.3 C -2.25,-6.4 -2.35,-2.1 0,0 Z" fill="url(#khGrainGrad)" stroke="#78350f" stroke-width="0.34"/>
+                  <path d="M -0.45,-1.6 C -1.05,-3.6 -0.95,-6.1 -0.15,-7.9" fill="none" stroke="#fffef5" stroke-width="0.48" stroke-linecap="round" opacity="0.82"/>
+                  <path d="M 0,-9.2 Q 0.45,-11.2 0,-12.5" fill="none" stroke="#fde68a" stroke-width="0.42" stroke-linecap="round" opacity="0.85"/>
+                </g>
                 <!-- Progress Arc Gradients -->
                 <linearGradient id="khRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#fffef5"/>
@@ -4719,13 +4685,19 @@ select option { background: #0c1c20; color: var(--text); }
                   <stop offset="50%" stop-color="#f5c542"/>
                   <stop offset="100%" stop-color="#d97706"/>
                 </linearGradient>
-                <!-- 3D Sculpted 24K Gold & Brass Bezel -->
+                <!-- 3D Sculpted 24K Gold & Rice Grain Gradients -->
                 <linearGradient id="khGoldWreath" x1="12%" y1="6%" x2="88%" y2="94%">
                   <stop offset="0%" stop-color="#fffef2"/>
-                  <stop offset="26%" stop-color="#fde047"/>
-                  <stop offset="56%" stop-color="#f59e0b"/>
-                  <stop offset="82%" stop-color="#92400e"/>
+                  <stop offset="28%" stop-color="#fde047"/>
+                  <stop offset="58%" stop-color="#f59e0b"/>
+                  <stop offset="84%" stop-color="#92400e"/>
                   <stop offset="100%" stop-color="#fef08a"/>
+                </linearGradient>
+                <linearGradient id="khGrainGrad" x1="15%" y1="10%" x2="85%" y2="92%">
+                  <stop offset="0%" stop-color="#fffef5"/>
+                  <stop offset="30%" stop-color="#fde047"/>
+                  <stop offset="68%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
                 </linearGradient>
                 <linearGradient id="khBezel3D" x1="15%" y1="10%" x2="85%" y2="90%">
                   <stop offset="0%" stop-color="#fef9c3"/>
@@ -4750,90 +4722,75 @@ select option { background: #0c1c20; color: var(--text); }
                   <stop offset="68%" stop-color="#b91c1c"/>
                   <stop offset="100%" stop-color="#450a0a"/>
                 </radialGradient>
-                <!-- Tinted Stained-Glass Emerald-Sapphire Crystal Face -->
+                <!-- Tinted Stained-Glass Emerald-Sapphire Crystal Face (Static Luxury 3D) -->
                 <radialGradient id="khMedalFace" cx="36%" cy="28%" r="74%">
-                  <stop offset="0%" stop-color="rgba(45,212,191,0.34)"/>
+                  <stop offset="0%" stop-color="rgba(45,212,191,0.32)"/>
                   <stop offset="36%" stop-color="rgba(16,62,48,0.78)"/>
                   <stop offset="74%" stop-color="rgba(10,24,22,0.92)"/>
                   <stop offset="100%" stop-color="rgba(6,12,15,0.96)"/>
                 </radialGradient>
-                <!-- Curved Glass Specular Reflection & Caustic -->
                 <linearGradient id="khGlassDomeShine" x1="15%" y1="0%" x2="80%" y2="100%">
-                  <stop offset="0%" stop-color="rgba(255,255,255,0.46)"/>
-                  <stop offset="38%" stop-color="rgba(255,255,255,0.10)"/>
-                  <stop offset="62%" stop-color="rgba(255,255,255,0)"/>
-                  <stop offset="100%" stop-color="rgba(253,224,71,0.14)"/>
-                </linearGradient>
-                <linearGradient id="khSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
-                  <stop offset="50%" stop-color="rgba(255,254,240,0.42)"/>
-                  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-                </linearGradient>
-                <linearGradient id="khRadarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="rgba(74,222,128,0.24)"/>
-                  <stop offset="100%" stop-color="rgba(253,224,71,0)"/>
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.40)"/>
+                  <stop offset="40%" stop-color="rgba(255,255,255,0.08)"/>
+                  <stop offset="65%" stop-color="rgba(255,255,255,0)"/>
+                  <stop offset="100%" stop-color="rgba(253,224,71,0.12)"/>
                 </linearGradient>
               </defs>
 
-              <!-- 32-Ray Golden Sunburst & Lucky 5D2 Aura -->
-              <circle cx="50" cy="50" r="55.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="5.2" stroke-dasharray="1.0 9.9" opacity="0.28"/>
-              <circle cx="50" cy="50" r="51.6" fill="none" stroke="url(#khBezel3D)" stroke-width="1.3" opacity="0.65"/>
+              <!-- Subtle Static Golden Rim Halo -->
+              <circle cx="50" cy="50" r="51.6" fill="none" stroke="url(#khBezel3D)" stroke-width="1.2" opacity="0.58"/>
 
-              <!-- Lucky 5D2 4-Point Sparkling Stars in Outer Aura -->
-              <g fill="#fef08a" opacity="0.85">
-                <path class="kh-sparkle" d="M -8,4 L -6.8,7.2 L -3.6,8.4 L -6.8,9.6 L -8,12.8 L -9.2,9.6 L -12.4,8.4 L -9.2,7.2 Z"/>
-                <path class="kh-sparkle d2" d="M 108,4 L 109.2,7.2 L 112.4,8.4 L 109.2,9.6 L 108,12.8 L 106.8,9.6 L 103.6,8.4 L 106.8,7.2 Z"/>
-                <path class="kh-sparkle d3" d="M -11,88 L -10.1,90.4 L -7.7,91.3 L -10.1,92.2 L -11,94.6 L -11.9,92.2 L -14.3,91.3 L -11.9,90.4 Z"/>
-                <path class="kh-sparkle d4" d="M 111,88 L 111.9,90.4 L 114.3,91.3 L 111.9,92.2 L 111,94.6 L 110.1,92.2 L 107.7,91.3 L 110.1,90.4 Z"/>
-              </g>
-
-              <!-- 3D Sculpted Gold Laurel Wreath (Cành tùng quân hiệu nổi 3D) -->
-              <g filter="url(#kh3dRelief)" fill="url(#khGoldWreath)" stroke="#78350f" stroke-width="0.38" opacity="0.96">
-                <!-- Left Wreath Stem & Layered 3D Leaves -->
-                <path d="M 32 104 C -3 91, -15 54, -4 16" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.3" stroke-linecap="round"/>
-                <ellipse cx="22" cy="100" rx="5.5" ry="2.3" transform="rotate(-24 22 100)"/>
-                <ellipse cx="11" cy="92" rx="5.6" ry="2.3" transform="rotate(-38 11 92)"/>
-                <ellipse cx="2" cy="80" rx="5.7" ry="2.3" transform="rotate(-52 2 80)"/>
-                <ellipse cx="-5" cy="67" rx="5.8" ry="2.3" transform="rotate(-68 -5 67)"/>
-                <ellipse cx="-9.5" cy="53" rx="5.8" ry="2.3" transform="rotate(-84 -9.5 53)"/>
-                <ellipse cx="-9.5" cy="38" rx="5.6" ry="2.2" transform="rotate(-100 -9.5 38)"/>
-                <ellipse cx="-5.5" cy="24" rx="5.2" ry="2.0" transform="rotate(-116 -5.5 24)"/>
-                <ellipse cx="2" cy="12" rx="4.6" ry="1.9" transform="rotate(-132 2 12)"/>
-                <!-- Inner accent berries/buds left -->
-                <circle cx="16" cy="94" r="1.2" fill="#fffbeb"/>
-                <circle cx="0" cy="73" r="1.2" fill="#fffbeb"/>
-                <circle cx="-6" cy="45" r="1.2" fill="#fffbeb"/>
-                <circle cx="-1" cy="19" r="1.1" fill="#fffbeb"/>
-
-                <!-- Right Wreath Stem & Layered 3D Leaves -->
-                <path d="M 68 104 C 103 91, 115 54, 104 16" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.3" stroke-linecap="round"/>
-                <ellipse cx="78" cy="100" rx="5.5" ry="2.3" transform="rotate(24 78 100)"/>
-                <ellipse cx="89" cy="92" rx="5.6" ry="2.3" transform="rotate(38 89 92)"/>
-                <ellipse cx="98" cy="80" rx="5.7" ry="2.3" transform="rotate(52 98 80)"/>
-                <ellipse cx="105" cy="67" rx="5.8" ry="2.3" transform="rotate(68 105 67)"/>
-                <ellipse cx="109.5" cy="53" rx="5.8" ry="2.3" transform="rotate(84 109.5 53)"/>
-                <ellipse cx="109.5" cy="38" rx="5.6" ry="2.2" transform="rotate(100 109.5 38)"/>
-                <ellipse cx="105.5" cy="24" rx="5.2" ry="2.0" transform="rotate(116 105.5 24)"/>
-                <ellipse cx="98" cy="12" rx="4.6" ry="1.9" transform="rotate(132 98 12)"/>
-                <!-- Inner accent berries/buds right -->
-                <circle cx="84" cy="94" r="1.2" fill="#fffbeb"/>
-                <circle cx="100" cy="73" r="1.2" fill="#fffbeb"/>
-                <circle cx="106" cy="45" r="1.2" fill="#fffbeb"/>
-                <circle cx="101" cy="19" r="1.1" fill="#fffbeb"/>
+              <!-- Grand Sculpted 3D Vietnamese Rice Sheaves (Bông lúa đối xứng 2 bên, hạt lúa xếp cặp V hướng chéo lên trên) -->
+              <g filter="url(#kh3dRelief)">
+                <!-- LEFT RICE SHEAF -->
+                <g id="khRiceLeft">
+                  <!-- Main Curved Golden Stalk -->
+                  <path d="M 32,104 C 1,94 -15,64 -9.5,31 C -6.5,14 4,1 18,-6" fill="none" stroke="url(#khGoldWreath)" stroke-width="2.1" stroke-linecap="round"/>
+                  <!-- 9 Symmetrical Pairs of Rice Grains pointing diagonally upward along the stalk -->
+                  <!-- Pair 1 (bottom) -->
+                  <use href="#khRiceGrain" transform="translate(26,102) rotate(-80) scale(0.92)"/>
+                  <use href="#khRiceGrain" transform="translate(27,99) rotate(-36) scale(0.88)"/>
+                  <!-- Pair 2 -->
+                  <use href="#khRiceGrain" transform="translate(15,96) rotate(-68) scale(0.96)"/>
+                  <use href="#khRiceGrain" transform="translate(17,93) rotate(-24) scale(0.92)"/>
+                  <!-- Pair 3 -->
+                  <use href="#khRiceGrain" transform="translate(6,87) rotate(-56) scale(0.98)"/>
+                  <use href="#khRiceGrain" transform="translate(9,84) rotate(-14) scale(0.94)"/>
+                  <!-- Pair 4 -->
+                  <use href="#khRiceGrain" transform="translate(-2,75) rotate(-44) scale(1.00)"/>
+                  <use href="#khRiceGrain" transform="translate(2,73) rotate(-2) scale(0.95)"/>
+                  <!-- Pair 5 (mid-lower) -->
+                  <use href="#khRiceGrain" transform="translate(-7.5,62) rotate(-32) scale(1.00)"/>
+                  <use href="#khRiceGrain" transform="translate(-3.5,60.5) rotate(10) scale(0.95)"/>
+                  <!-- Pair 6 (mid-upper) -->
+                  <use href="#khRiceGrain" transform="translate(-10.5,48) rotate(-20) scale(0.98)"/>
+                  <use href="#khRiceGrain" transform="translate(-6.5,47.5) rotate(22) scale(0.93)"/>
+                  <!-- Pair 7 -->
+                  <use href="#khRiceGrain" transform="translate(-9.8,34) rotate(-8) scale(0.94)"/>
+                  <use href="#khRiceGrain" transform="translate(-6.0,34.5) rotate(34) scale(0.89)"/>
+                  <!-- Pair 8 -->
+                  <use href="#khRiceGrain" transform="translate(-5.5,20.5) rotate(6) scale(0.88)"/>
+                  <use href="#khRiceGrain" transform="translate(-1.8,22.0) rotate(46) scale(0.84)"/>
+                  <!-- Pair 9 (upper) -->
+                  <use href="#khRiceGrain" transform="translate(2.5,9) rotate(20) scale(0.80)"/>
+                  <use href="#khRiceGrain" transform="translate(5.5,11) rotate(58) scale(0.76)"/>
+                  <!-- Crown Tip Grain pointing upward toward the Star -->
+                  <use href="#khRiceGrain" transform="translate(13.5,-1.5) rotate(48) scale(0.76)"/>
+                </g>
+                <!-- RIGHT RICE SHEAF (Exact Mirror Symmetry) -->
+                <use href="#khRiceLeft" transform="translate(100,0) scale(-1,1)"/>
               </g>
 
               <!-- 3D Chamfered Metallic Bezel Base -->
               <g filter="url(#kh3dDeep)">
-                <circle cx="50" cy="50" r="49.2" fill="rgba(7,14,12,0.86)" stroke="url(#khBezel3D)" stroke-width="2.6"/>
-                <circle cx="50" cy="50" r="46.9" fill="none" stroke="rgba(255,254,240,0.30)" stroke-width="0.6"/>
+                <circle cx="50" cy="50" r="49.2" fill="rgba(7,14,12,0.88)" stroke="url(#khBezel3D)" stroke-width="2.6"/>
+                <circle cx="50" cy="50" r="46.9" fill="none" stroke="rgba(255,254,240,0.28)" stroke-width="0.6"/>
               </g>
 
-              <!-- Tinted Stained-Glass Crystal Medallion Face (Kính màu nghệ thuật 3D) -->
+              <!-- Static Tinted Stained-Glass Crystal Medallion Face -->
               <g clip-path="url(#khDomeClip)">
-                <!-- Deep Emerald-Sapphire Tinted Glass Base -->
                 <circle cx="50" cy="50" r="34.5" fill="url(#khMedalFace)"/>
-                <!-- Stained-Glass Geometric Prism Facets (subtle translucent color refraction) -->
-                <g opacity="0.16">
+                <g opacity="0.14">
                   <polygon points="50,15 74,26 50,50" fill="#34d399"/>
                   <polygon points="74,26 85,50 50,50" fill="#22d3ee"/>
                   <polygon points="85,50 74,74 50,50" fill="#fbbf24"/>
@@ -4843,28 +4800,16 @@ select option { background: #0c1c20; color: var(--text); }
                   <polygon points="15,50 26,26 50,50" fill="#38bdf8"/>
                   <polygon points="26,26 50,15 50,50" fill="#fde047"/>
                 </g>
-                <!-- Delicate Leadlight Glass Hairlines -->
-                <g stroke="rgba(254,240,138,0.12)" stroke-width="0.45" fill="none">
+                <g stroke="rgba(254,240,138,0.10)" stroke-width="0.45" fill="none">
                   <circle cx="50" cy="50" r="26.5"/>
                   <line x1="50" y1="15" x2="50" y2="85"/>
                   <line x1="15" y1="50" x2="85" y2="50"/>
                 </g>
-                <!-- Live Data Telemetry Radar Sweep (smooth real-time updating indicator) -->
-                <g class="kh-radar-sweep">
-                  <path d="M 50,50 L 50,15.5 A 34.5,34.5 0 0,1 74.4,25.6 Z" fill="url(#khRadarGrad)"/>
-                  <line x1="50" y1="50" x2="50" y2="15.5" stroke="rgba(134,239,172,0.34)" stroke-width="0.7"/>
-                </g>
-                <!-- Soft Dark Center Vignette for Razor-Sharp Typography Contrast -->
-                <circle cx="50" cy="50" r="28" fill="rgba(5,12,10,0.44)"/>
-                <!-- Domed Sapphire Crystal Specular Glare (Top-Left Light Source) -->
+                <circle cx="50" cy="50" r="28" fill="rgba(5,12,10,0.46)"/>
                 <ellipse cx="42" cy="27" rx="22" ry="11.5" fill="url(#khGlassDomeShine)" transform="rotate(-18 42 27)"/>
-                <!-- Bottom-Right Warm Caustic Light Rim -->
-                <path d="M 27,73 A 31,31 0 0,0 74,69" fill="none" stroke="rgba(253,224,71,0.28)" stroke-width="1.6" stroke-linecap="round"/>
-                <!-- Animated Specular Light Sweep Beam -->
-                <rect class="kh-glass-beam" x="42" y="0" width="16" height="110" fill="url(#khSweepGrad)"/>
+                <path d="M 27,73 A 31,31 0 0,0 74,69" fill="none" stroke="rgba(253,224,71,0.24)" stroke-width="1.5" stroke-linecap="round"/>
               </g>
-              <!-- Crystal Rim Bevel Ring -->
-              <circle cx="50" cy="50" r="34.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="1.15" opacity="0.62"/>
+              <circle cx="50" cy="50" r="34.5" fill="none" stroke="url(#khGoldWreath)" stroke-width="1.15" opacity="0.60"/>
 
               <!-- Tactical Dial & Dual Progress Rings -->
               <g class="kh-ring-arc-grp">
