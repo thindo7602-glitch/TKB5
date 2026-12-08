@@ -4542,30 +4542,114 @@ select option { background: #0c1c20; color: var(--text); }
 #tabpane-kehoach .kh-item.kh-tint-tc{ background: linear-gradient(145deg, rgba(148,163,184,0.11), rgba(14,24,17,0.76)) !important; border-color: rgba(148,163,184,0.28) !important; border-left: 3px solid #94a3b8 !important; }
 #tabpane-kehoach .kh-item.kh-tint-bom{ background: linear-gradient(145deg, rgba(74,222,128,0.08), rgba(16,26,19,0.74)) !important; border-style: dashed !important; border-color: rgba(214,184,124,0.30) !important; border-left: 3px solid #d6b87c !important; }
 
-/* Modal */
+/* Modal & Smooth Lesson Plan Image Viewer */
 #khModalOverlay{
   position: fixed; inset: 0; z-index: 900;
-  background: rgba(4,8,18,0.76);
-  backdrop-filter: blur(10px);
-  display: none; align-items: center; justify-content: center; padding: 14px;
+  background: rgba(4,9,14,0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none; align-items: center; justify-content: center; padding: 12px;
 }
 #khModalOverlay.open{ display: flex; }
 #khModalOverlay .kh-modal{
-  width: min(560px, 100%); max-height: 88dvh; overflow-y: auto;
-  border-radius: 22px; padding: 18px;
-  background: linear-gradient(160deg, rgba(18,28,48,0.96) 0%, rgba(12,19,35,0.96) 100%);
-  border: 1px solid rgba(103,232,249,0.34);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.22);
+  width: min(580px, 100%); max-height: 92dvh; display: flex; flex-direction: column;
+  border-radius: 22px; padding: 16px;
+  background: linear-gradient(160deg, rgba(16,28,22,0.97) 0%, rgba(9,16,14,0.98) 100%);
+  border: 1px solid rgba(245,197,66,0.38);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.72), inset 0 1px 0 rgba(254,240,138,0.22);
   color: #f1f5f9;
+  transition: width 0.22s ease;
 }
+#khModalOverlay .kh-modal.has-ga{ width: min(940px, 100%); }
+#khModalOverlay .kh-modal.is-fs{
+  width: 100vw !important; max-width: 100vw !important; height: 98dvh !important; max-height: 98dvh !important;
+  border-radius: 12px; padding: 12px;
+}
+#khModalOverlay .kh-modal-scroll{ overflow-y: auto; flex: 1 1 auto; min-height: 0; }
 #khModalOverlay .kh-modal-head{
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(214,184,124,0.22);
+  flex-shrink: 0;
 }
 #khModalOverlay .kh-modal-close{
-  width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.08); color: #f8fafc; font-size: 1rem; cursor: pointer; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(245,197,66,0.32);
+  background: rgba(255,255,255,0.08); color: #fef3c7; font-size: 1rem; cursor: pointer; flex-shrink: 0;
 }
+#khModalOverlay .kh-modal-close:hover{ background: rgba(239,68,68,0.28); border-color: rgba(248,113,113,0.55); }
+#khModalOverlay .kh-modal-tabs{
+  display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-shrink: 0;
+}
+#khModalOverlay .kh-mtab{
+  flex: 1; padding: 8px 12px; border-radius: 12px;
+  border: 1px solid rgba(214,184,124,0.24);
+  background: rgba(255,255,255,0.05); color: #cbd5e1;
+  font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+  transition: all 0.18s ease;
+}
+#khModalOverlay .kh-mtab.active{
+  background: linear-gradient(120deg, rgba(245,197,66,0.26), rgba(74,222,128,0.20));
+  border-color: rgba(245,197,66,0.65); color: #fffbeb;
+  box-shadow: 0 4px 14px rgba(245,197,66,0.18);
+}
+#khModalOverlay .kh-ga-bar{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 8px 10px; border-radius: 14px; margin-bottom: 10px;
+  background: rgba(10,18,14,0.82); border: 1px solid rgba(214,184,124,0.22);
+}
+#khModalOverlay .kh-ga-grp{ display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+#khModalOverlay .kh-ga-btn{
+  padding: 5px 10px; border-radius: 9px;
+  border: 1px solid rgba(214,184,124,0.28);
+  background: rgba(255,255,255,0.07); color: #fef3c7;
+  font-family: inherit; font-size: 0.72rem; font-weight: 750; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+#khModalOverlay .kh-ga-btn:hover:not(:disabled){ background: rgba(245,197,66,0.22); border-color: rgba(245,197,66,0.62); }
+#khModalOverlay .kh-ga-btn:disabled{ opacity: 0.35; cursor: not-allowed; }
+#khModalOverlay .kh-ga-btn.active{ background: rgba(74,222,128,0.22); border-color: rgba(74,222,128,0.58); color: #dcfce7; }
+#khModalOverlay .kh-ga-info{ font-size: 0.72rem; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; padding: 0 4px; }
+#khModalOverlay .kh-ga-stage{
+  position: relative; overflow: auto; max-height: 60dvh;
+  border-radius: 16px; padding: 12px;
+  background: radial-gradient(circle at 50% 0%, rgba(245,197,66,0.08), rgba(4,9,11,0.92));
+  border: 1px solid rgba(214,184,124,0.20);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  scroll-behavior: smooth;
+}
+#khModalOverlay .kh-modal.is-fs .kh-ga-stage{ max-height: calc(98dvh - 210px); }
+#khModalOverlay .kh-ga-page-wrap{
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+#khModalOverlay .kh-ga-img{
+  display: block; max-width: none; height: auto; border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.62), 0 0 0 1px rgba(255,255,255,0.18);
+  transition: width 0.2s ease, opacity 0.25s ease;
+}
+#khModalOverlay .kh-ga-page-cap{
+  font-size: 0.66rem; font-weight: 700; color: #94a3b8;
+}
+#khModalOverlay .kh-ga-thumbs{
+  display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 8px 2px 2px;
+  scrollbar-width: thin;
+}
+#khModalOverlay .kh-ga-thumb{
+  flex: 0 0 auto; width: 54px; border-radius: 8px; overflow: hidden; cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.16); background: #0f172a; padding: 0;
+  transition: border-color 0.16s, transform 0.16s;
+}
+#khModalOverlay .kh-ga-thumb img{ width: 100%; height: 72px; object-fit: cover; display: block; }
+#khModalOverlay .kh-ga-thumb span{ display: block; font-size: 0.58rem; font-weight: 800; color: #cbd5e1; padding: 2px 0; text-align: center; }
+#khModalOverlay .kh-ga-thumb.active{ border-color: #f5c542; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(245,197,66,0.38); }
+#tabpane-kehoach .kh-spot-ga-btn{
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+  padding: 6px 12px; border-radius: 10px;
+  border: 1px solid rgba(245,197,66,0.55);
+  background: linear-gradient(120deg, rgba(245,197,66,0.22), rgba(74,222,128,0.18));
+  color: #fffbeb; font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+#tabpane-kehoach .kh-spot-ga-btn:hover{ transform: translateY(-1px); box-shadow: 0 6px 16px rgba(245,197,66,0.26); }
 #khModalOverlay textarea{
   width: 100%; border-radius: 12px; padding: 10px; font-family: inherit; font-size: 0.78rem;
   background: rgba(8,14,26,0.75); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
@@ -4999,22 +5083,49 @@ select option { background: #0c1c20; color: var(--text); }
 </div>
 
 <div id="khModalOverlay" role="dialog" aria-modal="true" aria-labelledby="khModalTitle">
-  <div class="kh-modal">
+  <div class="kh-modal" id="khModalBox">
     <div class="kh-modal-head">
-      <div>
+      <div style="min-width:0">
         <div id="khModalBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px"></div>
         <h3 id="khModalTitle" style="font-size:1rem;font-weight:850;line-height:1.35">Chi tiết bài học</h3>
         <div id="khModalSub" style="font-size:.74rem;color:#94a3b8;margin-top:3px"></div>
       </div>
       <button type="button" class="kh-modal-close" id="khModalClose" aria-label="Đóng">✕</button>
     </div>
-    <div id="khModalBody" style="font-size:.80rem;line-height:1.55"></div>
-    <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12)">
-      <label for="khModalNote" style="display:block;font-size:.74rem;font-weight:800;color:#67e8f9;margin-bottom:6px">📝 Ghi chú giảng dạy cá nhân (lưu trên máy):</label>
-      <textarea id="khModalNote" rows="3" placeholder="Ví dụ: Chuẩn bị đồ dùng, lưu ý HSKT làm bài 1 vào vở…"></textarea>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
-        <span id="khModalSavedMsg" style="font-size:.70rem;color:#6ee7b7;font-weight:700"></span>
-        <button type="button" id="khModalSaveBtn" style="padding:7px 14px;border-radius:10px;border:1px solid rgba(34,211,238,0.5);background:rgba(34,211,238,0.22);color:#ecfeff;font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer">💾 Lưu ghi chú</button>
+    <div class="kh-modal-tabs" id="khModalTabs" style="display:none">
+      <button type="button" class="kh-mtab active" id="khMtabGa" data-mtab="ga">📄 Giáo án (Hình ảnh)</button>
+      <button type="button" class="kh-mtab" id="khMtabInfo" data-mtab="info">📋 Chi tiết & Ghi chú</button>
+    </div>
+    <div class="kh-modal-scroll">
+      <div id="khGaViewerPane" style="display:none">
+        <div class="kh-ga-bar">
+          <div class="kh-ga-grp">
+            <button type="button" class="kh-ga-btn" id="khGaPrev">◀ Trước</button>
+            <span class="kh-ga-info" id="khGaPageInfo">Trang 1 / 1</span>
+            <button type="button" class="kh-ga-btn" id="khGaNext">Sau ▶</button>
+          </div>
+          <div class="kh-ga-grp">
+            <button type="button" class="kh-ga-btn active" id="khGaModeSingle">Từng trang</button>
+            <button type="button" class="kh-ga-btn" id="khGaModeScroll">Cuộn tất cả</button>
+            <button type="button" class="kh-ga-btn" id="khGaZoomOut" title="Thu nhỏ">−</button>
+            <span class="kh-ga-info" id="khGaZoomLbl">100%</span>
+            <button type="button" class="kh-ga-btn" id="khGaZoomIn" title="Phóng to">+</button>
+            <button type="button" class="kh-ga-btn" id="khGaFsBtn" title="Toàn màn hình">⛶</button>
+          </div>
+        </div>
+        <div class="kh-ga-stage" id="khGaStage"></div>
+        <div class="kh-ga-thumbs" id="khGaThumbs"></div>
+      </div>
+      <div id="khInfoPane">
+        <div id="khModalBody" style="font-size:.80rem;line-height:1.55"></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12)">
+          <label for="khModalNote" style="display:block;font-size:.74rem;font-weight:800;color:#67e8f9;margin-bottom:6px">📝 Ghi chú giảng dạy cá nhân (lưu trên máy):</label>
+          <textarea id="khModalNote" rows="3" placeholder="Ví dụ: Chuẩn bị đồ dùng, lưu ý HSKT làm bài 1 vào vở…"></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+            <span id="khModalSavedMsg" style="font-size:.70rem;color:#6ee7b7;font-weight:700"></span>
+            <button type="button" id="khModalSaveBtn" style="padding:7px 14px;border-radius:10px;border:1px solid rgba(34,211,238,0.5);background:rgba(34,211,238,0.22);color:#ecfeff;font-family:inherit;font-size:.74rem;font-weight:800;cursor:pointer">💾 Lưu ghi chú</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -8840,9 +8951,13 @@ function khUpdateLiveBanner(){
           : (lesson.isGvcn
             ? `GVCN: Đỗ Văn Thìn${lesson.gc ? ' · ' + lesson.gc : ''}`
             : `Phụ trách: ${lesson.gv}`);
-        spotDcWrap.innerHTML = (lesson.dc && lesson.dc.length)
-          ? `<div class="kh-dc-box"><strong>✨ Điều chỉnh / Tích hợp:</strong> ${lesson.dc.map(x=>khEsc(x)).join('<br>')}</div>`
-          : '';
+        spotDcWrap.innerHTML =
+          ((lesson.dc && lesson.dc.length)
+            ? `<div class="kh-dc-box"><strong>✨ Điều chỉnh / Tích hợp:</strong> ${lesson.dc.map(x=>khEsc(x)).join('<br>')}</div>`
+            : '') +
+          (lesson.isGvcn && liveWk && liveWk.w >= 14
+            ? `<button type="button" class="kh-spot-ga-btn" data-open-ga="${liveWk.w}|${lesson.d}|${lesson.p}">📄 Xem Giáo án tiết này</button>`
+            : '');
       } else {
         pill.className = 'kh-status-pill is-off';
         stTxt.textContent = `TIẾT ${evalR.slot.p} · TRỐNG`;
@@ -9503,7 +9618,85 @@ function khRenderAll(){
   khRenderContent();
 }
 
-function khOpenLessonModal(wkNum, dayIdx, pNum){
+let khGaManifest = null;
+let khGaManifestPromise = null;
+const khGaState = { pages: [], idx: 0, mode: 'single', zoom: 100, dir: '', startPg: 1, endPg: 1 };
+
+function khLoadGaManifest(){
+  if(khGaManifest) return Promise.resolve(khGaManifest);
+  if(!khGaManifestPromise){
+    khGaManifestPromise = fetch('giaoan/manifest.json?v=1', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { khGaManifest = data; return data; })
+      .catch(() => null);
+  }
+  return khGaManifestPromise;
+}
+
+function khGaRenderStage(){
+  const stage = khEl('khGaStage');
+  const thumbs = khEl('khGaThumbs');
+  const info = khEl('khGaPageInfo');
+  const prevBtn = khEl('khGaPrev');
+  const nextBtn = khEl('khGaNext');
+  const zoomLbl = khEl('khGaZoomLbl');
+  const total = khGaState.pages.length;
+  if(!total || !stage) return;
+
+  zoomLbl.textContent = `${khGaState.zoom}%`;
+  khEl('khGaModeSingle').classList.toggle('active', khGaState.mode === 'single');
+  khEl('khGaModeScroll').classList.toggle('active', khGaState.mode === 'scroll');
+
+  const imgW = khGaState.zoom === 100 ? '100%' : `${khGaState.zoom}%`;
+  if(khGaState.mode === 'single'){
+    const pNum = khGaState.pages[khGaState.idx];
+    const pFile = `${khGaState.dir}/p${String(pNum).padStart(2,'0')}.jpg`;
+    info.textContent = `Trang ${khGaState.idx + 1} / ${total} (GA tr.${pNum})`;
+    prevBtn.disabled = khGaState.idx <= 0;
+    nextBtn.disabled = khGaState.idx >= total - 1;
+    stage.innerHTML = `
+      <div class="kh-ga-page-wrap">
+        <img class="kh-ga-img" src="${pFile}" alt="Trang giáo án ${pNum}" style="width:${imgW}" decoding="async"/>
+        <div class="kh-ga-page-cap">Trang ${khGaState.idx + 1}/${total} · Trang ${pNum} trong Giáo án tuần</div>
+      </div>`;
+    stage.scrollTop = 0;
+  } else {
+    info.textContent = `${total} trang (GA tr.${khGaState.startPg}–${khGaState.endPg})`;
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    stage.innerHTML = khGaState.pages.map((pNum, i) => {
+      const pFile = `${khGaState.dir}/p${String(pNum).padStart(2,'0')}.jpg`;
+      return `<div class="kh-ga-page-wrap" data-ga-pgidx="${i}">
+        <img class="kh-ga-img" src="${pFile}" alt="Trang giáo án ${pNum}" style="width:${imgW}" loading="lazy" decoding="async"/>
+        <div class="kh-ga-page-cap">Trang ${i + 1}/${total} · Trang ${pNum} trong Giáo án tuần</div>
+      </div>`;
+    }).join('');
+  }
+
+  if(total > 1){
+    thumbs.style.display = 'flex';
+    thumbs.innerHTML = khGaState.pages.map((pNum, i) => {
+      const pFile = `${khGaState.dir}/p${String(pNum).padStart(2,'0')}.jpg`;
+      return `<button type="button" class="kh-ga-thumb ${i===khGaState.idx?'active':''}" data-ga-thumb="${i}">
+        <img src="${pFile}" alt="Tr.${pNum}" loading="lazy" decoding="async"/>
+        <span>Tr.${pNum}</span>
+      </button>`;
+    }).join('');
+  } else {
+    thumbs.style.display = 'none';
+    thumbs.innerHTML = '';
+  }
+}
+
+function khSetModalTab(tab){
+  const isGa = (tab === 'ga');
+  khEl('khMtabGa').classList.toggle('active', isGa);
+  khEl('khMtabInfo').classList.toggle('active', !isGa);
+  khEl('khGaViewerPane').style.display = isGa ? 'block' : 'none';
+  khEl('khInfoPane').style.display = isGa ? 'none' : 'block';
+}
+
+async function khOpenLessonModal(wkNum, dayIdx, pNum){
   const wk = KEHOACH_WEEKS.find(w=>w.w===wkNum);
   if(!wk) return;
   const list = khMergeWeekLessons(wk, 'all');
@@ -9527,7 +9720,37 @@ function khOpenLessonModal(wkNum, dayIdx, pNum){
   `;
   khEl('khModalNote').value = notes[khState.modalLessonKey] || '';
   khEl('khModalSavedMsg').textContent = '';
+
+  const modalBox = khEl('khModalBox');
+  modalBox.classList.remove('has-ga', 'is-fs');
+  khEl('khModalTabs').style.display = 'none';
+  khEl('khGaViewerPane').style.display = 'none';
+  khEl('khInfoPane').style.display = 'block';
   khEl('khModalOverlay').classList.add('open');
+
+  // Check if Giáo án images exist for this week (>= 14) & slot
+  if(l.isGvcn && wkNum >= 14){
+    const mf = await khLoadGaManifest();
+    const wData = mf && mf.weeks && mf.weeks[String(wkNum)];
+    const slotKey = `${dayIdx}|${pNum}`;
+    const slotInfo = wData && wData.slots && wData.slots[slotKey];
+    if(slotInfo && slotInfo.start && slotInfo.end){
+      const pages = [];
+      for(let pg = slotInfo.start; pg <= slotInfo.end; pg++) pages.push(pg);
+      khGaState.pages = pages;
+      khGaState.idx = 0;
+      khGaState.mode = 'single';
+      khGaState.zoom = 100;
+      khGaState.dir = wData.dir;
+      khGaState.startPg = slotInfo.start;
+      khGaState.endPg = slotInfo.end;
+      modalBox.classList.add('has-ga');
+      khEl('khModalTabs').style.display = 'flex';
+      khEl('khMtabGa').textContent = `📄 Giáo án (${pages.length} trang)`;
+      khSetModalTab('ga');
+      khGaRenderStage();
+    }
+  }
 }
 
 function khBindEvents(){
@@ -9684,13 +9907,63 @@ function khBindEvents(){
     const target = document.querySelector(`#khContent [data-scroll-id="${sid}"]`);
     if(target) target.scrollIntoView({ behavior:'smooth', block:'center' });
   });
+  khEl('khSpotDcWrap').addEventListener('click', e=>{
+    const btn = e.target.closest('[data-open-ga]');
+    if(!btn) return;
+    const [w,d,p] = btn.dataset.openGa.split('|').map(Number);
+    khOpenLessonModal(w,d,p);
+  });
+  khEl('khModalTabs').addEventListener('click', e=>{
+    const b = e.target.closest('[data-mtab]');
+    if(!b) return;
+    khSetModalTab(b.dataset.mtab);
+  });
+  khEl('khGaPrev').onclick = ()=>{
+    if(khGaState.idx > 0){ khGaState.idx--; khGaRenderStage(); }
+  };
+  khEl('khGaNext').onclick = ()=>{
+    if(khGaState.idx < khGaState.pages.length - 1){ khGaState.idx++; khGaRenderStage(); }
+  };
+  khEl('khGaModeSingle').onclick = ()=>{ khGaState.mode = 'single'; khGaRenderStage(); };
+  khEl('khGaModeScroll').onclick = ()=>{ khGaState.mode = 'scroll'; khGaRenderStage(); };
+  khEl('khGaZoomOut').onclick = ()=>{ khGaState.zoom = Math.max(70, khGaState.zoom - 15); khGaRenderStage(); };
+  khEl('khGaZoomIn').onclick = ()=>{ khGaState.zoom = Math.min(220, khGaState.zoom + 15); khGaRenderStage(); };
+  khEl('khGaFsBtn').onclick = ()=>{ khEl('khModalBox').classList.toggle('is-fs'); };
+  khEl('khGaThumbs').addEventListener('click', e=>{
+    const th = e.target.closest('[data-ga-thumb]');
+    if(!th) return;
+    khGaState.idx = Number(th.dataset.gaThumb);
+    if(khGaState.mode === 'scroll'){
+      const target = khEl('khGaStage').querySelector(`[data-ga-pgidx="${khGaState.idx}"]`);
+      if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+      khEl('khGaThumbs').querySelectorAll('.kh-ga-thumb').forEach((el,i)=>el.classList.toggle('active', i===khGaState.idx));
+    } else {
+      khGaRenderStage();
+    }
+  });
+  // Touch swipe left/right on mobile for smooth page turning
+  let khTouchX = 0;
+  khEl('khGaStage').addEventListener('touchstart', e=>{ if(e.touches.length===1) khTouchX = e.touches[0].clientX; }, { passive:true });
+  khEl('khGaStage').addEventListener('touchend', e=>{
+    if(khGaState.mode !== 'single' || khGaState.zoom > 105 || !khTouchX) return;
+    const dx = e.changedTouches[0].clientX - khTouchX;
+    khTouchX = 0;
+    if(Math.abs(dx) > 54){
+      if(dx < 0 && khGaState.idx < khGaState.pages.length - 1){ khGaState.idx++; khGaRenderStage(); }
+      else if(dx > 0 && khGaState.idx > 0){ khGaState.idx--; khGaRenderStage(); }
+    }
+  }, { passive:true });
   khEl('khModalClose').onclick = e=>{ e.stopPropagation(); khEl('khModalOverlay').classList.remove('open'); };
   khEl('khModalOverlay').addEventListener('click', e=>{
     if(e.target === khEl('khModalOverlay')) khEl('khModalOverlay').classList.remove('open');
   });
   document.addEventListener('keydown', e=>{
-    if(e.key === 'Escape' && khEl('khModalOverlay').classList.contains('open')){
+    if(!khEl('khModalOverlay').classList.contains('open')) return;
+    if(e.key === 'Escape'){
       khEl('khModalOverlay').classList.remove('open');
+    } else if(khEl('khGaViewerPane').style.display === 'block' && khGaState.mode === 'single'){
+      if(e.key === 'ArrowRight' && khGaState.idx < khGaState.pages.length - 1){ khGaState.idx++; khGaRenderStage(); }
+      else if(e.key === 'ArrowLeft' && khGaState.idx > 0){ khGaState.idx--; khGaRenderStage(); }
     }
   });
   khEl('khModalSaveBtn').onclick = ()=>{
