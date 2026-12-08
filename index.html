@@ -8969,7 +8969,7 @@ function khUpdateLiveBanner(){
           ((lesson.dc && lesson.dc.length)
             ? `<div class="kh-dc-box"><strong>✨ Điều chỉnh / Tích hợp:</strong> ${lesson.dc.map(x=>khEsc(x)).join('<br>')}</div>`
             : '') +
-          (lesson.isGvcn && liveWk && liveWk.w >= 14
+          (lesson.isGvcn && liveWk && liveWk.w === 14
             ? `<button type="button" class="kh-spot-ga-btn" data-open-ga="${liveWk.w}|${lesson.d}|${lesson.p}">📄 Xem Giáo án tiết này</button>`
             : '');
       } else {
@@ -9214,7 +9214,7 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
   const nKey = `w${wkNum}-d${l.d}-p${l.p}`;
   const hasNote = !!notes[nKey];
 
-  const hasGa = !!(l.isGvcn && wkNum >= 14);
+  const hasGa = !!(l.isGvcn && wkNum === 14);
   if(st === 'past' && khState.compactPast){
     return `<div class="kh-rail-entry is-past" data-scroll-id="p-${l.p}">
       <span class="kh-rail-node">✓</span>
@@ -9522,7 +9522,7 @@ function khRenderContent(){
           <td style="white-space:nowrap;font-variant-numeric:tabular-nums"><strong>Tiết ${l.p}</strong><br><span style="font-size:.64rem;color:var(--muted)">${KH_PTIME[l.p]||''}</span>${st==='now'?'<br><span class="kh-state-tag now">● ĐANG DẠY</span>':''}</td>
           <td><span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span><div style="font-size:.60rem;color:var(--muted);margin-top:3px">${khEsc(l.gv)}</div></td>
           <td style="text-align:center;font-weight:800;color:#fde68a">${khEsc(l.pl2a||'—')}</td>
-          <td style="font-weight:650;min-width:210px">${khEsc(l.bai)}${(l.isGvcn && wk.w >= 14)?` <span class="kh-ga-pill" style="margin-left:6px;vertical-align:middle">📄 Giáo án</span>`:''}${st==='now'?`<div class="kh-inline-track" style="margin-top:6px"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>`:''}</td>
+          <td style="font-weight:650;min-width:210px">${khEsc(l.bai)}${(l.isGvcn && wk.w === 14)?` <span class="kh-ga-pill" style="margin-left:6px;vertical-align:middle">📄 Giáo án</span>`:''}${st==='now'?`<div class="kh-inline-track" style="margin-top:6px"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>`:''}</td>
           <td style="min-width:180px;color:#fecdd3;font-style:italic">${(l.dc&&l.dc.length)?l.dc.map(x=>khEsc(x)).join('<br>'):'<span style="color:#64748b;font-style:normal">—</span>'}</td>
           <td style="color:var(--muted)">${khEsc(l.gc||'—')}</td>
         </tr>`;
@@ -9747,8 +9747,8 @@ async function khOpenLessonModal(wkNum, dayIdx, pNum){
   khEl('khInfoPane').style.display = 'block';
   khEl('khModalOverlay').classList.add('open');
 
-  // Check if Giáo án images exist for this week (>= 14) & slot
-  if(l.isGvcn && wkNum >= 14){
+  // Check if Giáo án images exist for demo Week 14 only
+  if(l.isGvcn && wkNum === 14){
     const mf = await khLoadGaManifest();
     const wData = mf && mf.weeks && mf.weeks[String(wkNum)];
     const slotKey = `${dayIdx}|${pNum}`;

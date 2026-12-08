@@ -22,17 +22,10 @@ if ($LASTEXITCODE -ne 0) {
   throw "git pull --ff-only origin main thất bại (mã thoát $LASTEXITCODE)."
 }
 
-Write-Host "[2/4] Quét thư mục kế hoạch và giáo án (từ Tuần 14) để cập nhật..."
+Write-Host "[2/4] Quét thư mục kế hoạch và cập nhật index.html..."
 & $syncScript -SourceDir $SourceDir -HtmlPath $htmlPath
 if ($LASTEXITCODE -ne 0) {
   throw "sync_kehoach.ps1 thất bại (mã thoát $LASTEXITCODE)."
-}
-$gaScript = Join-Path $RepoDir "sync_giaoan.ps1"
-if (Test-Path -LiteralPath $gaScript) {
-  & $gaScript -MinWeek 14
-  if ($LASTEXITCODE -ne 0) {
-    throw "sync_giaoan.ps1 thất bại (mã thoát $LASTEXITCODE)."
-  }
 }
 
 Write-Host "[3/4] Kiểm tra an toàn dữ liệu và cấu trúc 5 tab..."
@@ -66,14 +59,14 @@ foreach ($wk in $weeks) {
 }
 
 Write-Host "[4/4] Kiểm tra thay đổi Git và xuất bản lên origin main..."
-$changed = git -C $RepoDir status --porcelain index.html giaoan
+$changed = git -C $RepoDir status --porcelain index.html
 if ([string]::IsNullOrWhiteSpace(($changed -join ""))) {
   Write-Host ("NO_CHANGES: Đã đồng bộ mới nhất (Tuần 1..{0}, tổng {1} tiết). Không cần push." -f $maxWeek, $totalLessons)
   exit 0
 }
 
-git -C $RepoDir add index.html giaoan
-if ($LASTEXITCODE -ne 0) { throw "git add index.html giaoan thất bại." }
+git -C $RepoDir add index.html
+if ($LASTEXITCODE -ne 0) { throw "git add index.html thất bại." }
 
 $commitMsg = "chore(kehoach): auto-sync weekly plans (W1-W$maxWeek, $totalLessons lessons)"
 git -C $RepoDir commit -m $commitMsg
