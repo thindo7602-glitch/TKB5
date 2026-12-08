@@ -4650,6 +4650,20 @@ select option { background: #0c1c20; color: var(--text); }
   transition: transform 0.15s, box-shadow 0.15s;
 }
 #tabpane-kehoach .kh-spot-ga-btn:hover{ transform: translateY(-1px); box-shadow: 0 6px 16px rgba(245,197,66,0.26); }
+#tabpane-kehoach .kh-ga-pill{
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 999px;
+  background: linear-gradient(120deg, rgba(245,197,66,0.24), rgba(74,222,128,0.20));
+  border: 1px solid rgba(245,197,66,0.58);
+  color: #fef08a; font-size: 0.65rem; font-weight: 850;
+  white-space: nowrap; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(245,197,66,0.18);
+  transition: transform 0.14s, background 0.14s;
+}
+#tabpane-kehoach .kh-ga-pill:hover{
+  background: linear-gradient(120deg, rgba(245,197,66,0.38), rgba(74,222,128,0.28));
+  transform: translateY(-1px);
+}
 #khModalOverlay textarea{
   width: 100%; border-radius: 12px; padding: 10px; font-family: inherit; font-size: 0.78rem;
   background: rgba(8,14,26,0.75); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
@@ -9200,6 +9214,7 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
   const nKey = `w${wkNum}-d${l.d}-p${l.p}`;
   const hasNote = !!notes[nKey];
 
+  const hasGa = !!(l.isGvcn && wkNum >= 14);
   if(st === 'past' && khState.compactPast){
     return `<div class="kh-rail-entry is-past" data-scroll-id="p-${l.p}">
       <span class="kh-rail-node">✓</span>
@@ -9209,7 +9224,10 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
           <span class="kh-sub-badge ${khClsBadge(l.cls)}" style="padding:2px 7px;font-size:.64rem">${khEsc(l.mon)}</span>
           <span style="font-size:.76rem;font-weight:650;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${khEsc(l.bai)}</span>
         </div>
-        <span style="font-size:.64rem;color:#6ee7b7;font-weight:750;white-space:nowrap">✓ ${sl?sl.time:''}</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          ${hasGa ? `<span class="kh-ga-pill">📄 Giáo án</span>` : ''}
+          <span style="font-size:.64rem;color:#6ee7b7;font-weight:750;white-space:nowrap">✓ ${sl?sl.time:''}</span>
+        </div>
       </div>
     </div>`;
   }
@@ -9265,6 +9283,7 @@ function khLessonCardHtml(wkNum, l, now, evalR, notes){
           <span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span>
           ${l.pl2a ? `<span class="kh-pl-badge">${l.inPlan ? 'PL2a: '+khEsc(l.pl2a) : 'TKB cố định'}</span>` : ''}
           ${l.isTpt ? `<span class="kh-tpt-badge">🎖️ GV Tổng phụ trách Đội</span>` : `<span class="kh-time-badge">${l.isGvcn ? 'GVCN · Đỗ Văn Thìn' : khEsc(l.gv)}</span>`}
+          ${hasGa ? `<span class="kh-ga-pill">📄 Xem Giáo án</span>` : ''}
           ${hasNote ? `<span class="kh-time-badge" style="color:#6ee7b7;border-color:rgba(52,211,153,.4)">📝 Ghi chú</span>` : ''}
           ${rightChip}
         </div>
@@ -9503,7 +9522,7 @@ function khRenderContent(){
           <td style="white-space:nowrap;font-variant-numeric:tabular-nums"><strong>Tiết ${l.p}</strong><br><span style="font-size:.64rem;color:var(--muted)">${KH_PTIME[l.p]||''}</span>${st==='now'?'<br><span class="kh-state-tag now">● ĐANG DẠY</span>':''}</td>
           <td><span class="kh-sub-badge ${khClsBadge(l.cls)}">${khEsc(l.mon)}</span><div style="font-size:.60rem;color:var(--muted);margin-top:3px">${khEsc(l.gv)}</div></td>
           <td style="text-align:center;font-weight:800;color:#fde68a">${khEsc(l.pl2a||'—')}</td>
-          <td style="font-weight:650;min-width:210px">${khEsc(l.bai)}${st==='now'?`<div class="kh-inline-track" style="margin-top:6px"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>`:''}</td>
+          <td style="font-weight:650;min-width:210px">${khEsc(l.bai)}${(l.isGvcn && wk.w >= 14)?` <span class="kh-ga-pill" style="margin-left:6px;vertical-align:middle">📄 Giáo án</span>`:''}${st==='now'?`<div class="kh-inline-track" style="margin-top:6px"><div class="kh-inline-fill" data-live-fill style="width:${evalR.pct}%"></div></div>`:''}</td>
           <td style="min-width:180px;color:#fecdd3;font-style:italic">${(l.dc&&l.dc.length)?l.dc.map(x=>khEsc(x)).join('<br>'):'<span style="color:#64748b;font-style:normal">—</span>'}</td>
           <td style="color:var(--muted)">${khEsc(l.gc||'—')}</td>
         </tr>`;
