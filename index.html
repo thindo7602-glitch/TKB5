@@ -4274,82 +4274,57 @@ select option { background: #0c1c20; color: var(--text); }
 }
 #tabpane-kehoach .kh-it-author strong{ color: #f8fafc; }
 
-/* ===== MILITARY TACTICAL LIQUID GLASS THEME (v2.8) ===== */
-:root{
-  --mil-gold: #f5c542;
-  --mil-gold2: #fde68a;
-  --mil-brass: #d6b87c;
-  --mil-crimson: #dc2626;
-  --mil-olive: #4ade80;
-  --mil-moss: #223626;
-}
-.hero-badge{
-  background: rgba(20,32,23,0.72) !important;
-  border-color: rgba(245,197,66,0.38) !important;
-  color: #fde68a !important;
-  box-shadow: 0 4px 18px rgba(245,197,66,0.16), inset 0 1px 0 rgba(253,224,71,0.28) !important;
-}
-.hero-main{
-  background: linear-gradient(115deg, #fffbeb 6%, #fde047 34%, #f5c542 58%, #86efac 95%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 0 12px rgba(245,197,66,0.42)) drop-shadow(0 2px 5px rgba(0,0,0,0.55)) !important;
-}
-.hero-class{
-  background: linear-gradient(115deg, #fde68a 10%, #d6b87c 55%, #86efac 95%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
-}
-.maintabs{
-  background: rgba(11,19,13,0.90) !important;
-  border-bottom: 1px solid rgba(214,184,124,0.24) !important;
-}
-.maintab{
-  background: rgba(24,38,27,0.68) !important;
-  border-color: rgba(214,184,124,0.22) !important;
-  color: #cbd5c0 !important;
-}
-.maintab.active{
-  color: #0b160e !important;
-  background: linear-gradient(118deg, #fde047 0%, #f5c542 52%, #c99d3b 100%) !important;
-  border-color: rgba(254,240,138,0.75) !important;
-  box-shadow: 0 8px 22px rgba(245,197,66,0.32), inset 0 1px 0 rgba(255,255,255,0.65) !important;
-}
-/* Military Tactical Cards & Hero inside #tabpane-kehoach */
+/* ===== DASHBOARD CRYSTAL GLASS PALETTE FOR TAB KẾ HOẠCH (v3.0) ===== */
 #tabpane-kehoach .kh-card{
-  background: linear-gradient(155deg, rgba(24,38,27,0.78) 0%, rgba(13,22,16,0.82) 100%);
-  border: 1px solid rgba(214,184,124,0.22);
-  border-top-color: rgba(253,224,71,0.32);
-  box-shadow: 0 14px 34px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(253,224,71,0.16);
-}
-#tabpane-kehoach .kh-hero{
   background:
-    linear-gradient(90deg, rgba(245,197,66,0.55) 14px, transparent 14px) 0 0 / 100% 2px no-repeat,
-    linear-gradient(180deg, rgba(245,197,66,0.55) 14px, transparent 14px) 0 0 / 2px 100% no-repeat,
-    linear-gradient(270deg, rgba(245,197,66,0.55) 14px, transparent 14px) 100% 0 / 100% 2px no-repeat,
-    linear-gradient(180deg, rgba(245,197,66,0.55) 14px, transparent 14px) 100% 0 / 2px 100% no-repeat,
-    radial-gradient(ellipse 64% 54% at 14% 12%, rgba(245,197,66,0.18) 0%, transparent 56%),
-    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(74,222,128,0.15) 0%, transparent 54%),
-    radial-gradient(ellipse 50% 45% at 50% 96%, rgba(185,28,28,0.10) 0%, transparent 55%),
-    linear-gradient(155deg, rgba(22,36,25,0.82) 0%, rgba(12,20,14,0.88) 100%) !important;
-  border-color: rgba(245,197,66,0.34) !important;
-  border-top-color: rgba(254,240,138,0.52) !important;
-}
-#tabpane-kehoach .kh-hero::after{
-  background: linear-gradient(90deg, transparent, rgba(253,224,71,0.72), transparent) !important;
-}
-#tabpane-kehoach .kh-cockpit-left{
-  background: linear-gradient(155deg, rgba(255,255,255,0.06) 0%, rgba(12,21,15,0.46) 100%) !important;
-  border-color: rgba(214,184,124,0.22) !important;
-}
-#tabpane-kehoach .kh-queue-panel{
-  background: rgba(10,17,12,0.58) !important;
-  border-color: rgba(214,184,124,0.20) !important;
-}
-#tabpane-kehoach .kh-clock{
-  color: #fef08a !important;
-  text-shadow: 0 0 18px rgba(245,197,66,0.48) !important;
+    linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 55%, rgba(34,211,238,0.04) 100%),
+    rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.30) !important;
+  backdrop-filter: blur(28px) saturate(215%) brightness(1.08);
+  -webkit-backdrop-filter: blur(28px) saturate(215%) brightness(1.08);
+  box-shadow:
+    0 18px 38px rgba(0,0,0,0.28),
+    0 4px 12px rgba(0,0,0,0.14),
+    inset 0 1.5px 0 rgba(255,255,255,0.46),
+    inset 0 -1px 0 rgba(0,0,0,0.20) !important;
 }
 #tabpane-kehoach .kh-hero{
   contain: layout style;
+  background:
+    radial-gradient(ellipse 64% 54% at 14% 12%, rgba(34,211,238,0.16) 0%, transparent 56%),
+    radial-gradient(ellipse 58% 50% at 88% 12%, rgba(96,165,250,0.15) 0%, transparent 54%),
+    radial-gradient(ellipse 50% 45% at 50% 96%, rgba(192,132,252,0.10) 0%, transparent 55%),
+    linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 100%),
+    rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.34) !important;
+  backdrop-filter: blur(32px) saturate(225%) brightness(1.08);
+  -webkit-backdrop-filter: blur(32px) saturate(225%) brightness(1.08);
+  box-shadow:
+    0 22px 46px rgba(0,0,0,0.30),
+    0 0 36px rgba(34,211,238,0.12),
+    inset 0 1.5px 0 rgba(255,255,255,0.50),
+    inset 0 -1px 0 rgba(0,0,0,0.22) !important;
+}
+#tabpane-kehoach .kh-hero::after{
+  background: linear-gradient(90deg, transparent, #22d3ee, #67e8f9, #60a5fa, transparent) !important;
+}
+#tabpane-kehoach .kh-cockpit-left{
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%),
+    rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.26) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.40), inset 0 -1px 0 rgba(0,0,0,0.18) !important;
+}
+#tabpane-kehoach .kh-queue-panel{
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%),
+    rgba(15,23,42,0.26) !important;
+  border: 1px solid rgba(255,255,255,0.26) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.36), inset 0 -1px 0 rgba(0,0,0,0.18) !important;
+}
+#tabpane-kehoach .kh-clock{
+  color: var(--teal2) !important;
+  text-shadow: 0 0 16px rgba(34,211,238,0.50) !important;
 }
 #tabpane-kehoach .kh-day-card,
 #tabpane-kehoach .kh-chart-card{
@@ -4357,23 +4332,34 @@ select option { background: #0c1c20; color: var(--text); }
   contain-intrinsic-size: 260px;
 }
 #tabpane-kehoach .kh-item{
+  backdrop-filter: blur(26px) saturate(215%) brightness(1.07);
+  -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.07);
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.22),
+    0 2px 6px rgba(0,0,0,0.10),
+    inset 0 1.5px 0 rgba(255,255,255,0.42),
+    inset 0 -1px 0 rgba(0,0,0,0.18);
   transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 #tabpane-kehoach .kh-item:hover{
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px -8px rgba(0,0,0,0.52), 0 0 0 1px rgba(245,197,66,0.28);
+  border-color: rgba(103,232,249,0.52) !important;
+  box-shadow:
+    0 16px 34px rgba(0,0,0,0.28),
+    0 0 24px rgba(34,211,238,0.16),
+    inset 0 1.5px 0 rgba(255,255,255,0.52);
 }
 #tabpane-kehoach .kh-ring-wrap{
   width: 234px !important; height: 234px !important;
   contain: layout style;
   background:
     radial-gradient(circle at 30% 24%, rgba(254,240,138,0.16) 0%, transparent 48%),
-    radial-gradient(circle at 72% 76%, rgba(52,211,153,0.14) 0%, transparent 48%),
-    radial-gradient(circle at 50% 50%, rgba(15,34,26,0.56) 0%, rgba(9,16,12,0.40) 56%, transparent 72%) !important;
+    radial-gradient(circle at 72% 76%, rgba(34,211,238,0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(15,34,42,0.52) 0%, rgba(12,20,34,0.38) 56%, transparent 72%) !important;
   box-shadow:
-    0 22px 46px -8px rgba(0,0,0,0.62),
-    0 0 32px -8px rgba(245,197,66,0.18),
-    inset 0 1px 1px rgba(254,240,138,0.24) !important;
+    0 22px 46px -8px rgba(0,0,0,0.54),
+    0 0 32px -8px rgba(34,211,238,0.22),
+    inset 0 1px 1px rgba(255,255,255,0.30) !important;
 }
 @media (max-width: 560px){
   #tabpane-kehoach .kh-ring-wrap{ width: 202px !important; height: 202px !important; }
@@ -4396,11 +4382,11 @@ select option { background: #0c1c20; color: var(--text); }
 }
 #tabpane-kehoach .kh-ring-left{
   font-size: 1.42rem !important; color: #fffef5 !important;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.82), 0 0 20px rgba(245,197,66,0.64) !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.82), 0 0 20px rgba(34,211,238,0.55) !important;
   margin: 2px 0 !important;
 }
 #tabpane-kehoach .kh-ring-pct{
-  font-size: 0.60rem !important; color: #86efac !important;
+  font-size: 0.60rem !important; color: #67e8f9 !important;
   text-shadow: 0 1px 4px rgba(0,0,0,0.85) !important;
 }
 #tabpane-kehoach .kh-ring-daypct{
@@ -4413,110 +4399,192 @@ select option { background: #0c1c20; color: var(--text); }
   #tabpane-kehoach .kh-ring-pct{ font-size: 0.54rem !important; }
   #tabpane-kehoach .kh-ring-daypct{ font-size: 0.49rem !important; }
 }
-#tabpane-kehoach .kh-ring-dot-halo{ fill: rgba(245,197,66,0.45) !important; }
-#tabpane-kehoach .kh-ring-dot{ fill: #fffbeb !important; filter: drop-shadow(0 0 4px #f5c542) !important; }
-#tabpane-kehoach .kh-phase-seg-fill{ background: linear-gradient(90deg, #f5c542, #4ade80) !important; }
-#tabpane-kehoach .kh-phase-labels span.is-active{ color: #fde047 !important; }
+#tabpane-kehoach .kh-ring-dot-halo{ fill: rgba(34,211,238,0.45) !important; }
+#tabpane-kehoach .kh-ring-dot{ fill: #ffffff !important; filter: drop-shadow(0 0 4px #22d3ee) !important; }
+#tabpane-kehoach .kh-phase-seg-fill{ background: linear-gradient(90deg, #22d3ee, #60a5fa, #a3e635) !important; }
+#tabpane-kehoach .kh-phase-labels span.is-active{ color: var(--teal2) !important; }
+#tabpane-kehoach .kh-btn,
+#tabpane-kehoach .kh-wpill,
+#tabpane-kehoach .kh-dpill{
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 100%),
+    rgba(255,255,255,0.05) !important;
+  border-color: rgba(255,255,255,0.30) !important;
+  backdrop-filter: blur(24px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter: blur(24px) saturate(210%) brightness(1.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18), inset 0 1.5px 0 rgba(255,255,255,0.38), inset 0 -1px 0 rgba(0,0,0,0.16);
+}
 #tabpane-kehoach .kh-btn.primary{
-  background: linear-gradient(120deg, rgba(245,197,66,0.28), rgba(74,222,128,0.22)) !important;
-  border-color: rgba(245,197,66,0.55) !important; color: #fffbeb !important;
+  background: linear-gradient(135deg, rgba(34,211,238,0.32), rgba(96,165,250,0.24)) !important;
+  border-color: rgba(34,211,238,0.58) !important; color: var(--teal2) !important;
+  box-shadow: 0 10px 26px rgba(34,211,238,0.24), inset 0 1.5px 0 rgba(255,255,255,0.46) !important;
 }
 #tabpane-kehoach .kh-wpill.active{
-  color: #0b160e !important;
-  background: linear-gradient(120deg, #fde047, #f5c542) !important;
-  border-color: rgba(254,240,138,0.8) !important;
+  color: #ecfeff !important;
+  background: linear-gradient(135deg, rgba(34,211,238,0.40), rgba(96,165,250,0.32)) !important;
+  border-color: rgba(103,232,249,0.72) !important;
+  box-shadow: 0 10px 26px rgba(34,211,238,0.30), inset 0 1.5px 0 rgba(255,255,255,0.52) !important;
 }
 #tabpane-kehoach .kh-seg-btn.active{
-  background: linear-gradient(120deg, rgba(245,197,66,0.28), rgba(74,222,128,0.22)) !important;
-  color: #fffbeb !important;
+  background: linear-gradient(135deg, rgba(34,211,238,0.32), rgba(96,165,250,0.24)) !important;
+  color: var(--teal2) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42);
 }
 #tabpane-kehoach .kh-dpill.active{
-  background: linear-gradient(135deg, rgba(245,197,66,0.26), rgba(74,222,128,0.20)) !important;
-  border-color: rgba(245,197,66,0.72) !important;
+  background: linear-gradient(135deg, rgba(34,211,238,0.30), rgba(96,165,250,0.22)) !important;
+  border-color: rgba(34,211,238,0.62) !important;
+  box-shadow: 0 10px 24px rgba(34,211,238,0.24), inset 0 1.5px 0 rgba(255,255,255,0.46) !important;
 }
 #tabpane-kehoach .kh-session-hdr{
-  border-left-color: #f5c542 !important; color: #fef3c7 !important;
+  border-left-color: var(--teal) !important; color: var(--teal2) !important;
 }
 #tabpane-kehoach .kh-session-hdr::before{
-  content: '» '; color: #f5c542; font-weight: 900; margin-right: 4px;
+  content: '✦ '; color: var(--teal); font-weight: 900; margin-right: 4px;
 }
-#tabpane-kehoach .kh-session-hdr.pm{ border-left-color: #4ade80 !important; color: #dcfce7 !important; }
-#tabpane-kehoach .kh-session-hdr.pm::before{ color: #4ade80; }
+#tabpane-kehoach .kh-session-hdr.pm{ border-left-color: var(--amber) !important; color: var(--amber2) !important; }
+#tabpane-kehoach .kh-session-hdr.pm::before{ color: var(--amber); }
 #tabpane-kehoach .kh-rail::before{
-  background: linear-gradient(180deg, rgba(245,197,66,0.55), rgba(74,222,128,0.40), rgba(214,184,124,0.35)) !important;
+  background: linear-gradient(180deg, rgba(34,211,238,0.58), rgba(96,165,250,0.45), rgba(192,132,252,0.40)) !important;
 }
 #tabpane-kehoach .kh-rail-entry.is-now .kh-rail-node{
-  background: #fde047 !important; border-color: #142618 !important;
-  box-shadow: 0 0 0 3px rgba(245,197,66,0.45), 0 0 16px rgba(245,197,66,0.85) !important;
+  background: var(--teal2) !important; border-color: #0c192c !important;
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.42), 0 0 18px rgba(34,211,238,0.85) !important;
 }
 #tabpane-kehoach .kh-item.is-now{
-  border-color: rgba(245,197,66,0.82) !important;
+  border-color: rgba(34,211,238,0.78) !important;
   background:
-    radial-gradient(circle at 8% 20%, rgba(245,197,66,0.20) 0%, transparent 55%),
-    radial-gradient(circle at 92% 85%, rgba(74,222,128,0.16) 0%, transparent 55%),
-    linear-gradient(145deg, rgba(24,42,27,0.94) 0%, rgba(16,28,19,0.90) 100%) !important;
+    radial-gradient(circle at 8% 20%, rgba(34,211,238,0.22) 0%, transparent 55%),
+    radial-gradient(circle at 92% 85%, rgba(96,165,250,0.18) 0%, transparent 55%),
+    linear-gradient(165deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%),
+    rgba(255,255,255,0.06) !important;
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.32),
+    0 0 32px rgba(34,211,238,0.22),
+    inset 0 1.5px 0 rgba(255,255,255,0.56) !important;
 }
 #tabpane-kehoach .kh-item.is-now::before{
-  background: linear-gradient(180deg, #fde047, #f5c542, #4ade80) !important;
-  box-shadow: 0 0 14px rgba(245,197,66,0.75) !important;
+  background: linear-gradient(180deg, #67e8f9, #22d3ee, #60a5fa) !important;
+  box-shadow: 0 0 14px rgba(34,211,238,0.75) !important;
 }
 #tabpane-kehoach .kh-inline-fill{
-  background: linear-gradient(90deg, #f5c542, #a3e635, #34d399) !important;
+  background: linear-gradient(90deg, #22d3ee, #60a5fa, #a3e635) !important;
+}
+#tabpane-kehoach .kh-rseg{
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%),
+    rgba(255,255,255,0.04) !important;
+  border-color: rgba(255,255,255,0.24) !important;
 }
 #tabpane-kehoach .kh-rseg.is-now{
-  border-color: rgba(245,197,66,0.85) !important;
-  background: rgba(245,197,66,0.15) !important;
-  box-shadow: 0 0 14px rgba(245,197,66,0.28) !important;
+  border-color: rgba(34,211,238,0.82) !important;
+  background: linear-gradient(135deg, rgba(34,211,238,0.24), rgba(96,165,250,0.16)) !important;
+  box-shadow: 0 0 18px rgba(34,211,238,0.28), inset 0 1px 0 rgba(255,255,255,0.45) !important;
 }
 #tabpane-kehoach .kh-rseg-fill{
-  background: linear-gradient(90deg, rgba(245,197,66,0.28), rgba(74,222,128,0.22)) !important;
+  background: linear-gradient(90deg, rgba(34,211,238,0.30), rgba(96,165,250,0.24)) !important;
 }
 #tabpane-kehoach .kh-tbl th{
-  background: linear-gradient(180deg, rgba(32,52,35,0.98), rgba(20,34,23,0.98)) !important;
-  color: #fef3c7 !important; border-bottom-color: rgba(245,197,66,0.40) !important;
+  background: linear-gradient(180deg, rgba(30,45,76,0.92), rgba(18,28,50,0.92)) !important;
+  color: var(--teal2) !important; border-bottom-color: rgba(34,211,238,0.38) !important;
 }
 #tabpane-kehoach .kh-chart-card{
   background:
-    linear-gradient(90deg, rgba(245,197,66,0.45) 10px, transparent 10px) 0 0 / 100% 1.5px no-repeat,
-    linear-gradient(180deg, rgba(245,197,66,0.45) 10px, transparent 10px) 0 0 / 1.5px 100% no-repeat,
-    linear-gradient(155deg, rgba(24,38,27,0.80) 0%, rgba(12,20,14,0.82) 100%) !important;
-  border-color: rgba(214,184,124,0.22) !important;
+    linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 100%),
+    rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.32) !important;
+  backdrop-filter: blur(28px) saturate(215%) brightness(1.08);
+  -webkit-backdrop-filter: blur(28px) saturate(215%) brightness(1.08);
+  box-shadow:
+    0 18px 36px rgba(0,0,0,0.26),
+    inset 0 1.5px 0 rgba(255,255,255,0.46),
+    inset 0 -1px 0 rgba(0,0,0,0.20) !important;
 }
-#tabpane-kehoach .kh-chart-card h4{ color: #fef3c7 !important; }
+#tabpane-kehoach .kh-chart-card h4{ color: var(--teal2) !important; }
 #tabpane-kehoach .kh-tech-footer{
-  background: linear-gradient(160deg, rgba(12,20,14,0.90) 0%, rgba(18,30,21,0.86) 100%) !important;
-  border-color: rgba(214,184,124,0.26) !important;
-  border-top-color: rgba(245,197,66,0.42) !important;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 100%),
+    rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.28) !important;
+  border-top-color: rgba(34,211,238,0.46) !important;
+  backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+  -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.06);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.24), inset 0 1.5px 0 rgba(255,255,255,0.40) !important;
 }
-/* Harmonized Military Subject Tints */
-#tabpane-kehoach .kh-kpi.t-cyan{ background: linear-gradient(155deg, rgba(45,212,191,0.13), rgba(14,24,17,0.75)) !important; border-color: rgba(45,212,191,0.30) !important; }
-#tabpane-kehoach .kh-kpi.t-violet{ background: linear-gradient(155deg, rgba(245,197,66,0.13), rgba(14,24,17,0.75)) !important; border-color: rgba(245,197,66,0.32) !important; }
-#tabpane-kehoach .kh-kpi.t-coral{ background: linear-gradient(155deg, rgba(239,68,68,0.13), rgba(14,24,17,0.75)) !important; border-color: rgba(248,113,113,0.32) !important; }
-#tabpane-kehoach .kh-kpi.t-emerald{ background: linear-gradient(155deg, rgba(74,222,128,0.13), rgba(14,24,17,0.75)) !important; border-color: rgba(74,222,128,0.32) !important; }
-#tabpane-kehoach .kh-item.kh-tint-toan{ background: linear-gradient(145deg, rgba(45,212,191,0.11), rgba(14,24,17,0.76)) !important; border-color: rgba(45,212,191,0.26) !important; border-left: 3px solid #2dd4bf !important; }
-#tabpane-kehoach .kh-item.kh-tint-tv{ background: linear-gradient(145deg, rgba(96,165,250,0.11), rgba(14,24,17,0.76)) !important; border-color: rgba(96,165,250,0.26) !important; border-left: 3px solid #60a5fa !important; }
-#tabpane-kehoach .kh-item.kh-tint-kh{ background: linear-gradient(145deg, rgba(132,204,22,0.11), rgba(14,24,17,0.76)) !important; border-color: rgba(163,230,53,0.26) !important; border-left: 3px solid #a3e635 !important; }
-#tabpane-kehoach .kh-item.kh-tint-lsdl{ background: linear-gradient(145deg, rgba(245,197,66,0.11), rgba(14,24,17,0.76)) !important; border-color: rgba(245,197,66,0.28) !important; border-left: 3px solid #f5c542 !important; }
-#tabpane-kehoach .kh-item.kh-tint-hdtn{ background: linear-gradient(145deg, rgba(214,184,124,0.12), rgba(14,24,17,0.76)) !important; border-color: rgba(214,184,124,0.30) !important; border-left: 3px solid #d6b87c !important; }
-#tabpane-kehoach .kh-item.kh-tint-tpt{ background: linear-gradient(145deg, rgba(220,38,38,0.14), rgba(245,197,66,0.08) 55%, rgba(14,24,17,0.78)) !important; border-color: rgba(245,197,66,0.42) !important; border-left: 3px solid #ef4444 !important; }
-#tabpane-kehoach .kh-item.kh-tint-tc{ background: linear-gradient(145deg, rgba(148,163,184,0.11), rgba(14,24,17,0.76)) !important; border-color: rgba(148,163,184,0.28) !important; border-left: 3px solid #94a3b8 !important; }
-#tabpane-kehoach .kh-item.kh-tint-bom{ background: linear-gradient(145deg, rgba(74,222,128,0.08), rgba(16,26,19,0.74)) !important; border-style: dashed !important; border-color: rgba(214,184,124,0.30) !important; border-left: 3px solid #d6b87c !important; }
+/* Dashboard Crystal Glass KPI Cards (4-Color Palette: Teal, Violet, Pink, Lime) */
+#tabpane-kehoach .kh-kpi{
+  backdrop-filter: blur(30px) saturate(225%) brightness(1.08);
+  -webkit-backdrop-filter: blur(30px) saturate(225%) brightness(1.08);
+  border: 1px solid rgba(255,255,255,0.32) !important;
+}
+#tabpane-kehoach .kh-kpi.t-cyan{
+  background: linear-gradient(165deg, rgba(255,255,255,0.14) 0%, rgba(34,211,238,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(34,211,238,0.42) !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.24), 0 0 32px rgba(34,211,238,0.14), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(0,0,0,0.20) !important;
+}
+#tabpane-kehoach .kh-kpi.t-violet{
+  background: linear-gradient(165deg, rgba(255,255,255,0.14) 0%, rgba(192,132,252,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(192,132,252,0.42) !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.24), 0 0 32px rgba(192,132,252,0.14), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(0,0,0,0.20) !important;
+}
+#tabpane-kehoach .kh-kpi.t-coral{
+  background: linear-gradient(165deg, rgba(255,255,255,0.14) 0%, rgba(244,114,182,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(244,114,182,0.42) !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.24), 0 0 32px rgba(244,114,182,0.14), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(0,0,0,0.20) !important;
+}
+#tabpane-kehoach .kh-kpi.t-emerald{
+  background: linear-gradient(165deg, rgba(255,255,255,0.14) 0%, rgba(163,230,53,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(163,230,53,0.40) !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.24), 0 0 32px rgba(163,230,53,0.12), inset 0 1.5px 0 rgba(255,255,255,0.48), inset 0 -1px 0 rgba(0,0,0,0.20) !important;
+}
+/* Dashboard Crystal Glass Subject Cards (Translucent Frosted Glass + Dashboard Palette) */
+#tabpane-kehoach .kh-item.kh-tint-toan{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(34,211,238,0.09) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(34,211,238,0.34) !important; border-left: 3.5px solid #22d3ee !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-tv{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(96,165,250,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(96,165,250,0.34) !important; border-left: 3.5px solid #60a5fa !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-kh{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(163,230,53,0.09) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(163,230,53,0.34) !important; border-left: 3.5px solid #a3e635 !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-lsdl{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(251,191,36,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(251,191,36,0.36) !important; border-left: 3.5px solid #fbbf24 !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-hdtn{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(192,132,252,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(192,132,252,0.36) !important; border-left: 3.5px solid #c084fc !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-tpt{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(244,114,182,0.12) 60%, rgba(251,191,36,0.05) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(244,114,182,0.42) !important; border-left: 3.5px solid #f472b6 !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-tc{
+  background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(251,146,60,0.10) 60%, rgba(255,255,255,0.04) 100%), rgba(255,255,255,0.05) !important;
+  border-color: rgba(251,146,60,0.36) !important; border-left: 3.5px solid #fb923c !important;
+}
+#tabpane-kehoach .kh-item.kh-tint-bom{
+  background: linear-gradient(165deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%), rgba(255,255,255,0.04) !important;
+  border-style: dashed !important; border-color: rgba(255,255,255,0.30) !important; border-left: 3.5px solid #67e8f9 !important;
+}
 
-/* Modal & Smooth Lesson Plan Image Viewer */
+/* Modal & Smooth Lesson Plan Image Viewer (Dashboard Crystal Glass) */
 #khModalOverlay{
   position: fixed; inset: 0; z-index: 900;
-  background: rgba(4,9,14,0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(6,12,24,0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   display: none; align-items: center; justify-content: center; padding: 12px;
 }
 #khModalOverlay.open{ display: flex; }
 #khModalOverlay .kh-modal{
   width: min(580px, 100%); max-height: 92dvh; display: flex; flex-direction: column;
   border-radius: 22px; padding: 16px;
-  background: linear-gradient(160deg, rgba(16,28,22,0.97) 0%, rgba(9,16,14,0.98) 100%);
-  border: 1px solid rgba(245,197,66,0.38);
-  box-shadow: 0 28px 70px rgba(0,0,0,0.72), inset 0 1px 0 rgba(254,240,138,0.22);
+  background: linear-gradient(165deg, rgba(20,32,56,0.94) 0%, rgba(12,20,38,0.96) 100%);
+  border: 1px solid rgba(103,232,249,0.38);
+  box-shadow: 0 28px 70px rgba(0,0,0,0.68), 0 0 36px rgba(34,211,238,0.14), inset 0 1.5px 0 rgba(255,255,255,0.34);
   color: #f1f5f9;
   transition: width 0.22s ease;
 }
@@ -4528,39 +4596,39 @@ select option { background: #0c1c20; color: var(--text); }
 #khModalOverlay .kh-modal-scroll{ overflow-y: auto; flex: 1 1 auto; min-height: 0; }
 #khModalOverlay .kh-modal-head{
   display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
-  margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(214,184,124,0.22);
+  margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.14);
   flex-shrink: 0;
 }
 #khModalOverlay .kh-modal-close{
-  width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(245,197,66,0.32);
-  background: rgba(255,255,255,0.08); color: #fef3c7; font-size: 1rem; cursor: pointer; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.08); color: #e0f2fe; font-size: 1rem; cursor: pointer; flex-shrink: 0;
 }
-#khModalOverlay .kh-modal-close:hover{ background: rgba(239,68,68,0.28); border-color: rgba(248,113,113,0.55); }
+#khModalOverlay .kh-modal-close:hover{ background: rgba(244,114,182,0.28); border-color: rgba(244,114,182,0.55); }
 #khModalOverlay .kh-modal-tabs{
   display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-shrink: 0;
 }
 #khModalOverlay .kh-mtab{
   flex: 1; padding: 8px 12px; border-radius: 12px;
-  border: 1px solid rgba(214,184,124,0.24);
-  background: rgba(255,255,255,0.05); color: #cbd5e1;
+  border: 1px solid rgba(255,255,255,0.24);
+  background: rgba(255,255,255,0.06); color: #cbd5e1;
   font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
   transition: all 0.18s ease;
 }
 #khModalOverlay .kh-mtab.active{
-  background: linear-gradient(120deg, rgba(245,197,66,0.26), rgba(74,222,128,0.20));
-  border-color: rgba(245,197,66,0.65); color: #fffbeb;
-  box-shadow: 0 4px 14px rgba(245,197,66,0.18);
+  background: linear-gradient(135deg, rgba(34,211,238,0.30), rgba(96,165,250,0.22));
+  border-color: rgba(103,232,249,0.62); color: #ecfeff;
+  box-shadow: 0 4px 16px rgba(34,211,238,0.22);
 }
 #khModalOverlay .kh-ga-bar{
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
   padding: 8px 10px; border-radius: 14px; margin-bottom: 10px;
-  background: rgba(10,18,14,0.82); border: 1px solid rgba(214,184,124,0.22);
+  background: rgba(15,23,42,0.68); border: 1px solid rgba(255,255,255,0.20);
 }
 #khModalOverlay .kh-ga-grp{ display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 #khModalOverlay .kh-ga-btn{
   padding: 5px 10px; border-radius: 9px;
-  border: 1px solid rgba(214,184,124,0.28);
-  background: rgba(255,255,255,0.07); color: #fef3c7;
+  border: 1px solid rgba(255,255,255,0.24);
+  background: rgba(255,255,255,0.08); color: #e0f2fe;
   font-family: inherit; font-size: 0.72rem; font-weight: 750; cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
